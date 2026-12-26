@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 虚拟手机</title>
+<meta name="claude:search" content="一个仿真手机桌面网页应用，冬日窗景与粉蓝毛玻璃风格。可以左右滑动两页、长按拖动图标、编辑纪念卡片与拍立得照片、更换壁纸和图标。">
+<style>
+:root{--ink:#4d5a8a;--card:.55;--blur:14px;--icon:56px;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#cdd6f2;color:var(--ink);font:14px/1.4 -apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+#phone{position:relative;max-width:430px;height:100%;margin:auto;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#phone>:not(#wall):not(#modal):not(#toast){position:relative}
+#status{display:flex;justify-content:space-between;padding:6px 22px 0;font-size:13px;font-weight:600}
+#pages{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;scrollbar-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(84px,1fr));grid-auto-rows:minmax(84px,1fr);grid-auto-flow:row dense;gap:8px;padding:10px 14px}
+.item{min-width:0;min-height:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.item:active{transform:scale(.95);transition-duration:.08s}
+.item img{pointer-events:none}
+.app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px}
+.ico{width:var(--icon);height:var(--icon);flex:none;display:grid;place-items:center;border-radius:var(--radius);overflow:hidden}
+.ico svg{width:56%;height:56%;fill:#dbe4ff;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico img{width:100%;height:100%;object-fit:cover}
+.glass,.ico,#dock{background:rgba(255,255,255,var(--card));border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 18px rgba(90,105,160,.16);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))}
+.widget{border-radius:24px;overflow:hidden;position:relative;background-size:cover;background-position:center}
+#clock{grid-column:span 4;grid-row:span 2;display:flex;align-items:center;padding:10px 14px;gap:10px}
+#clock>div:first-child{flex:1;min-width:0;text-align:center;position:relative}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+#clock .time{font-size:clamp(40px,13vw,54px);line-height:1.1;font-weight:600;letter-spacing:1px}
+#clock small{display:block;font-size:11px}
+#cal{position:relative;width:45%;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10px;line-height:1.7}
+#cal b.m{grid-column:span 7;font-size:13px}
+.today{background:var(--ink);color:#fff;border-radius:50%}
+#love,#polaroid{grid-column:span 2;grid-row:span 2}
+#love{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;gap:3px}
+#love>*{position:relative}
+.pair{display:flex;align-items:center;gap:6px}
+.av{width:48px;height:48px;border-radius:50%;background:#fff center/cover;border:2px solid #fff;display:grid;place-items:center;font-size:18px;box-shadow:0 3px 8px #6a74a033}
+.heart{color:#f29bbd;font-size:22px}
+#love b{font-size:26px;line-height:1.1}
+#love span.t,#love span.s{font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#polaroid{background:#fffffff0;margin:6px 10px;rotate:4deg;padding:8px 8px 4px;display:flex;flex-direction:column;box-shadow:0 8px 20px #5a69a044;border-radius:6px}
+.photo{flex:1;min-height:0;background:radial-gradient(ellipse at 30% 75%,#fff 0 12%,#fff0 35%),radial-gradient(ellipse at 70% 85%,#fde3ef 0 18%,#fff0 45%),linear-gradient(#a9c4f5,#e4e6fa) center/cover}
+#polaroid p{font-size:11px;text-align:center;padding-top:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nolabel .app span{display:none}
+#dots{display:flex;justify-content:center;gap:8px;padding:4px}
+#dots button{width:7px;height:7px;border-radius:9px;background:#fff9;transition:width .2s}
+#dots button.on{width:22px;background:#fff}
+#dock{display:flex;justify-content:space-around;margin:4px 14px 10px;padding:9px 0;border-radius:28px}
+#dock .app span{display:none}
+#dock .ico{--icon:50px}
+.drag{opacity:.35}
+#ghost{position:fixed;z-index:9;pointer-events:none;opacity:.9;scale:1.06}
+#modal{position:absolute;inset:0;z-index:5;background:#38406544;display:none;align-items:flex-end}
+#modal.on{display:flex}
+#sheet{width:100%;max-height:90%;display:flex;flex-direction:column;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -10px 40px #3a457033}
+#sheet h2{font-size:17px;padding:16px 20px 8px;display:flex;justify-content:space-between}
+#body{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 16px}
+#foot{display:flex;gap:10px;padding:10px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #eef0fa}
+#foot:empty{display:none}
+.btn,.file{position:relative;display:block;width:100%;text-align:center;padding:11px;border-radius:14px;background:#eef1fd}
+.btn.main{background:#7f8fd0;color:#fff}
+.file{overflow:hidden;margin-top:6px}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+label.f{display:block;margin:12px 0 0;font-size:13px}
+input[type=text],input[type=date],input[type=url],input[type=password],select,textarea{width:100%;margin-top:5px;padding:10px 12px;border:1px solid #dde1f3;border-radius:12px;background:#f9faff}
+textarea{min-height:120px;resize:vertical}
+input[type=range]{width:100%}
+.check{display:flex;gap:8px;align-items:center;margin-top:14px}
+.check input{width:20px;height:20px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.row>*{flex:1;min-width:0;text-align:center}
+.row .av{margin:auto;width:64px;height:64px}
+.big{height:240px;border-radius:14px;margin-top:6px}
+.sw{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;align-items:center}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid #dde1f3}
+.sw button.on{border-color:var(--ink);scale:1.15}
+.note{font-size:12px;color:#8a91b4;margin-top:8px}
+#toast{position:absolute;left:30px;right:30px;bottom:110px;z-index:8;background:#3f4870ee;color:#fff;padding:10px 14px;border-radius:14px;text-align:center;display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#body .av{position:relative;overflow:hidden}
+#body .av input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0}
+#body .av.has{color:transparent!important;-webkit-text-fill-color:transparent!important}
+#modal.full #sheet{height:100%;max-height:100%;border-radius:0;padding-top:env(safe-area-inset-top);background:#f4f5fd}
+.full #body{flex:1;min-height:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px}
+.grid button{aspect-ratio:1;border-radius:8px;background:#dde1f3 center/cover}
+.shot{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:14px}
+#view{width:100%;aspect-ratio:3/4;max-height:55vh;object-fit:cover;background:#232844;border-radius:18px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.shutter{display:block;width:66px;height:66px;margin:10px auto 0;border-radius:50%;background:#fff;border:6px solid #7f8fd0}
+.li{display:flex;gap:10px;width:100%;padding:10px 0;border-bottom:1px solid #e3e6f5;text-align:left;align-items:center}
+.li>:last-child{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.li .av{width:44px;height:44px;flex:none}
+.msg{display:flex;margin:8px 0}.msg.me{justify-content:flex-end}
+.msg p{max-width:78%;padding:9px 12px;border-radius:14px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me p{background:#cfd8ff}
+.msg img{max-width:60%;max-height:220px;border-radius:12px}
+.bar{display:flex;flex-direction:column;gap:6px;width:100%}
+.bar>div{display:flex;gap:6px}
+.bar input{flex:1;min-width:0;margin:0!important}
+.bar .btn{width:auto;flex:none;padding:10px 12px}
+.bar .grow{flex:1}.bar .file{margin:0}
+</style>
+<style id="user"></style>
+<meta name="color-scheme" content="only light">
+<style>
+:root{color-scheme:only light}
+#phone{color:var(--ink)!important}
+#phone :is(main,section,nav,div,span,small,b,p,label,h2){color:inherit!important;-webkit-text-fill-color:currentColor!important}
+#phone .heart{color:#f29bbd!important}
+#phone .today,#phone #toast{color:#fff!important}
+#pages{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#pages>.page{flex:0 0 100%!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;padding:10px 14px!important}
+</style>
+</head>
+<body>
+<div id="phone">
+<svg id="wall" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="s" x2=".4" y2="1"><stop stop-color="#b4c6f0"/><stop offset=".55" stop-color="#d9dcf6"/><stop offset=".8" stop-color="#f1dfee"/><stop offset="1" stop-color="#c3cdee"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<path fill="url(#s)" d="M0 0h390v844H0z"/>
+<g filter="url(#b)" fill="#fff" opacity=".55"><circle cx="10" cy="180" r="55"/><circle cx="48" cy="250" r="38"/><circle cx="5" cy="330" r="62"/><circle cx="35" cy="430" r="46"/><circle cx="0" cy="520" r="60"/><path d="M28 640L40 200l7 440z" stroke="#fff" stroke-width="4"/></g>
+<g stroke="#f7f8ff" fill="none" opacity=".85"><path stroke-width="11" d="M108 0V660M0 62L260 165M0 655L260 610"/><path stroke-width="4" d="M122 0V655M0 82L260 180"/></g>
+<g fill="#fff"><path opacity=".35" d="M215 0q25 300-5 690h60q-18-380 5-690z"/><path opacity=".25" d="M285 0q-20 420 8 700h45q-30-300-8-700z"/><path opacity=".4" d="M348 0q18 300-6 720h48V0z"/></g>
+<g filter="url(#b)"><path fill="#f4f4ff" d="M-20 700q70-55 160-20 90-50 160-5 60-20 110 15v170H-20z"/><path fill="#dfe3f8" d="M-20 770q110-50 210-5 110-35 220 5v90H-20z"/></g>
+</svg>
+<div id="status"><span id="st"></span><span id="batt"></span></div>
+<main id="pages"><section class="page"></section><section class="page"></section></main>
+<div id="dots"><button aria-label="第1页"></button><button aria-label="第2页"></button></div>
+<nav id="dock"></nav>
+<div id="modal"><div id="sheet"><h2><span id="title"></span><button id="x" aria-label="关闭">✕</button></h2><div id="body"></div><div id="foot"></div></div></div>
+<div id="toast"></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const P={chat:'<path d="M21 11.500a8.500 8 0 0 1-12.500 7L3 20l1.700-4.500A8.500 8 0 1 1 21 11.500z"/><path d="M8 11.500h.010M12 11.500h.010M16 11.500h.010" stroke-width="2.600"/>',
+moments:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.500"/><path d="M12 3v5.500M21 12h-5.500M12 21v-5.500M3 12h5.500"/>',
+book:'<path d="M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1zm0 0v14"/>',
+user:'<circle cx="12" cy="8" r="4.500"/><path d="M4 21q1-7 8-7t8 7z"/>',
+bag:'<path d="M5 8h14l1 13H4zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/>',
+gear:'<path d="M10 3h4l.600 2.500 2 1 2.400-.900 2 3.500-1.900 1.700v2.400l1.900 1.700-2 3.500-2.400-.900-2 1L14 21h-4l-.600-2.500-2-1-2.400.900-2-3.500 1.900-1.700v-2.400L3 9.100l2-3.500 2.400.900 2-1z"/><circle cx="12" cy="12" r="3" style="fill:#fff"/>',
+paint:'<path d="M12 3a9 9 0 1 0 0 18c3 0 0-4 3-5s6 1 6-4c0-5-4-9-9-9z"/><path d="M7.500 12h.010M9 8h.010M14 7h.010M17 10h.010" stroke-width="2.600"/>',
+sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.500"/><circle cx="15" cy="17" r="2.500"/>',
+sun:'<circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.500" r="3.800"/>',
+heart:'<path d="M12 20S3 14.500 3 8.500C3 4 9 3 12 7c3-4 9-3 9 1.500C21 14.500 12 20 12 20z" style="fill:#f9c4da"/>',
+pen:'<path d="M5 3h11v18H5zM8 8h5M8 12h5"/><path d="M21 6l-7 9-.500 3 2.500-1.500 7-9z"/>',
+photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.800"/><path d="M4 18l6-6 4 4 3-3 4 4"/>',
+note:'<path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/>',
+phone:'<path d="M5 3h4l2 5-2.500 1.500q2 4.500 6 6L16 13l5 2v4c0 4-18 0-18-14q0-2 2-2z"/>',
+wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M5 6l11-3 1 3M15 11h6v4h-6z"/>',
+map:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>'};
+const APPS={chat:'私聊',moments:'朋友圈',world:'世界书',roles:'角色管理',shop:'购物',weather:'天气',calendar:'日历',music:'音乐',camera:'相机',couple:'情侣空间',diary:'日记',album:'相册',memo:'备忘录',contacts:'通讯录',wallet:'虚拟钱包',map:'虚拟地图',settings:'手机设置',beauty:'美化',preset:'预设'};
+const ICON={world:'book',roles:'user',shop:'bag',weather:'sun',calendar:'cal',couple:'heart',diary:'pen',album:'photo',memo:'note',contacts:'phone',settings:'gear',beauty:'paint',preset:'sliders'};
+const DOCK=['chat','settings','beauty','preset'];
+const DEF={pages:[['clock','love','moments','shop','world','roles','weather','calendar','polaroid','music','camera'],['couple','diary','album','memo','contacts','wallet','map']],hidden:[],icons:{},sizes:{},roles:['阿屿'],
+love:{title:'我们在一起已经',date:'2024-01-01',color:'#f4e4f6',role:'阿屿',sub:'往后的每一天，也请多关照',bg:'',a1:'',a2:'',hide:false},
+pol:{photo:'',text:'和你在一起 ♡'},
+clock:{greet:'今天也要开心呀 ♡',date:'',time:'',mode:'manual',city:'我的城市',weather:'多云',temp:'8',high:'11',low:'3',custom:'',bg:'',op:100},
+look:{wall:'',size:56,radius:18,card:55,blur:14,ink:'#4d5a8a',nolabel:false,css:''},diary:'',memo:'',preset:'',photos:[],chats:{},persona:{},api:{base:'',key:'',model:''}};
+let S=structuredClone(DEF),db,saveTimer;
+const PH={};
+const idb=(mode,fn)=>new Promise((ok,no)=>{const t=db.transaction('kv',mode),r=fn(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+async function load(){try{db=await new Promise((ok,no)=>{const r=indexedDB.open('ai-phone',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const v=await idb('readonly',s=>s.get('state'));if(v){for(const k in DEF)if(k in v)S[k]=Array.isArray(DEF[k])||typeof DEF[k]!='object'?v[k]:{...DEF[k],...v[k]}}for(const p of S.photos)PH[p.id]=await idb('readonly',s=>s.get('photo:'+p.id))}catch{toast('当前环境无法读取本地存储，修改可能不会保留')}}
+const write=()=>{if(db)idb('readwrite',s=>s.put(S,'state')).catch(()=>toast('保存失败：存储空间可能不足'))};
+function save(){render();clearTimeout(saveTimer);saveTimer=setTimeout(write,200)}
+addEventListener('pagehide',write);
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',3500)}
+const bg=u=>u?`background-image:url('${u}')`:'';
+const days=d=>{if(!d)return 0;const n=new Date(),[y,m,a]=d.split('-').map(Number);return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(y,m-1,a))/864e5)+1};
+function lunar(d){try{const p=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{month:'long',day:'numeric'}).formatToParts(d),m=p.find(x=>x.type=='month').value,n=parseInt(p.find(x=>x.type=='day').value),c='一二三四五六七八九十';
+const day=n<=10?'初'+c[n-1]:n<20?'十'+c[n-11]:n==20?'二十':n<30?'廿'+c[n-21]:'三十';return m.replace('十一月','冬月').replace('十二月','腊月')+day}catch{return''}}
+function month(n){const y=n.getFullYear(),m=n.getMonth(),first=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate();
+return `<b class="m">${m+1}月</b>`+[...'日一二三四五六'].map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(first)+Array.from({length:len},(_,i)=>`<span class="${i+1==n.getDate()?'today':''}">${i+1}</span>`).join('')}
+function app(id){const size=S.sizes[id]?`style="--icon:${S.sizes[id]}px"`:'';
+return `<div class="item app" data-id="${id}" role="button" tabindex="0"><div class="ico" ${size}>${S.icons[id]?`<img src="${S.icons[id]}" alt="">`:`<svg viewBox="0 0 24 24">${P[ICON[id]||id]}</svg>`}</div><span>${APPS[id]}</span></div>`}
+function widget(id){const n=new Date(),c=S.clock,L=S.love;
+if(id=='clock')return `<div class="item widget glass" id="clock" data-id="clock"><div class="bg" style="${bg(c.bg)};opacity:${c.op/100}"></div><div><small>${esc(c.date||`${n.getMonth()+1}月${n.getDate()}日 星期${'日一二三四五六'[n.getDay()]}`)}</small><small>${esc(c.greet)}</small><div class="time">${esc(c.time||n.toTimeString().slice(0,5))}</div><small>${lunar(n)} · ${esc(c.city)}</small><small>${esc(c.custom||`${c.weather} ${c.temp}℃（${c.low}~${c.high}℃）`)}</small></div><div id="cal">${month(n)}</div></div>`;
+if(id=='love'){const d=days(L.date);return `<div class="item widget glass" id="love" data-id="love" style="background-color:${L.color}cc;${bg(L.bg)}">${L.hide?'':`<span class="t">${esc(L.title)}</span>`}<div class="pair"><div class="av" style="${bg(L.a1)}">${L.a1?'':'我'}</div><span class="heart">♥</span><div class="av" style="${bg(L.a2)}">${L.a2?'':esc([...(L.role||'TA')][0])}</div></div>${L.hide?'':`<div><b>${d>0?d:1-d}</b> ${d>0?'天':'天后开始'}</div><span class="s">${esc(L.sub)}</span>`}</div>`}
+return `<div class="item" id="polaroid" data-id="polaroid"><div class="photo" style="${bg(S.pol.photo)}"></div><p>${esc(S.pol.text)}</p></div>`}
+const WIDGETS=['clock','love','polaroid'];
+function render(){if(drag)return;const k=S.look,r=document.documentElement.style;
+for(const [n,v] of [['--icon',k.size+'px'],['--radius',k.radius+'px'],['--card',k.card/100],['--blur',k.blur+'px'],['--ink',k.ink]])r.setProperty(n,v);
+$('#phone').classList.toggle('nolabel',k.nolabel);$('#user').textContent=k.css.replace(/@import[^;]*;?|url\s*\([^)]*\)|</gi,'');
+$$('.page').forEach((p,i)=>p.innerHTML=S.pages[i].filter(id=>!S.hidden.includes(id)).map(id=>WIDGETS.includes(id)?widget(id):app(id)).join(''));
+$('#dock').innerHTML=DOCK.map(app).join('');
+let w=$('img#wall');if(k.wall){if(!w){w=document.createElement('img');w.id='wall';w.alt='';$('#phone').prepend(w)}w.src=k.wall}else w?.remove();
+$('svg#wall').style.display=k.wall?'none':'';$('#st').textContent=new Date().toTimeString().slice(0,5)}
+
+/* 弹窗 */
+let snapshot,sheetKind;
+function open(title,html,{undo,reset,save:ok,full}={}){leave();$('#modal').classList.toggle('full',!!full);$('#title').textContent=title;$('#body').innerHTML=html;$('#body').scrollTop=0;
+const f=$('#foot');f.innerHTML='';const add=(t,fn,cls='')=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=t;b.onclick=fn;f.append(b)};
+if(reset)add(reset[0],reset[1]);if(undo){snapshot=structuredClone(S[undo]);add('取消',()=>{S[undo]=snapshot;save();close()})}if(ok)add('保存',()=>{write();close();toast('已保存')},'main');
+$('#modal').classList.add('on')}
+let onLeave;
+const leave=()=>{onLeave?.();onLeave=null};
+const close=()=>{leave();$('#modal').classList.remove('on')};
+$('#x').onclick=close;$('#modal').onclick=e=>{if(e.target.id=='modal'&&!$('#modal').classList.contains('full'))close()};
+const get=p=>p.split('.').reduce((o,k)=>o[k],S),set=(p,v)=>{const a=p.split('.'),k=a.pop();a.reduce((o,k)=>o[k],S)[k]=v;save()};
+const text=(l,p,extra='',type='text')=>`<label class="f">${l}<input type="${type}" data-p="${p}" value="${esc(get(p))}" ${extra}></label>`;
+const area=(l,p)=>`<label class="f">${l}<textarea data-p="${p}">${esc(get(p))}</textarea></label>`;
+const range=(l,p,a,b)=>`<label class="f">${l}<input type="range" data-p="${p}" min="${a}" max="${b}" value="${get(p)}"></label>`;
+const check=(l,p)=>`<label class="check"><input type="checkbox" data-p="${p}" ${get(p)?'checked':''}>${l}</label>`;
+const picker=(p,size,label)=>`<input type="file" accept="image/*" data-img="${p}" data-size="${size}" aria-label="${label}">`;
+const file=(p,size,label='选择文件')=>`<div class="file">${label}${picker(p,size,label)}</div><input type="text" data-url="${p}" placeholder="或粘贴图片链接，然后点空白处">`;
+function shrink(f,max){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL(f.type=='image/png'&&max<=256?'image/png':'image/jpeg',.85))};i.onerror=no;i.src=u})}
+$('#body').addEventListener('input',e=>{const t=e.target,p=t.dataset.p;if(!p)return;set(p,t.type=='checkbox'?t.checked:t.type=='range'?+t.value:t.value);
+if(p=='pol.text')$('#count').textContent=t.value.length});
+function setImage(p,u){set(p,u);$$(`[data-preview="${p}"]`).forEach(x=>{x.style.backgroundImage=`url('${u}')`;x.classList.add('has')});toast('照片已更换')}
+$('#body').addEventListener('change',async e=>{const t=e.target;
+if(t.dataset.url){const u=t.value.trim().replace(/["'<>\\\s]/g,c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0'));if(!u)return;const i=new Image();i.onload=()=>setImage(t.dataset.url,u);i.onerror=()=>toast('这个链接打不开图片，请换一个图片直链');i.src=u;return}
+if(!t.dataset.img||!t.files[0])return;try{setImage(t.dataset.img,await shrink(t.files[0],+t.dataset.size))}catch{toast('这张图片无法读取，请换一张 JPG 或 PNG')}t.value=''});
+
+function editLove(){const L=S.love,av=(k,l,d)=>`<div><div class="av ${L[k]?'has':''}" data-preview="love.${k}" style="${bg(L[k])}">${d}${picker('love.'+k,256,l)}</div>${file('love.'+k,256,l)}</div>`;
+open('编辑纪念卡片',text('卡片标题','love.title','maxlength="20"')+text('开始日期（开始当天记为第 1 天）','love.date','','date')+text('卡片副标题','love.sub','maxlength="30"')+
+`<label class="f">选择角色（只能选一个）<select data-p="love.role"><option value="">不选择</option>${S.roles.map(r=>`<option ${r==L.role?'selected':''}>${esc(r)}</option>`).join('')}</select></label>
+<label class="f">背景颜色</label><div class="sw">${['#f4e4f6','#dfe8ff','#ffe3ec','#e3f4f1','#fff2dc','#ffffff'].map(c=>`<button type="button" data-color="${c}" aria-label="${c}" class="${c==L.color?'on':''}" style="background:${c}"></button>`).join('')}<input type="color" data-p="love.color" value="${L.color}" aria-label="自定义颜色"></div>
+<label class="f">头像</label><div class="row">${av('a1','头像1','我')}<span class="heart" style="align-self:center;flex:0">♥</span>${av('a2','头像2','TA')}</div>
+<label class="f">背景照片</label>${file('love.bg',900)}<button type="button" class="btn" style="margin-top:6px" id="nobg">移除背景照片</button>`+check('隐藏文字（只保留头像和爱心）','love.hide'),
+{undo:'love',save:true,reset:['恢复默认',()=>{S.love=structuredClone(DEF.love);save();editLove()}]});
+$$('[data-color]').forEach(b=>b.onclick=()=>{set('love.color',b.dataset.color);$$('[data-color]').forEach(x=>x.classList.toggle('on',x==b))});
+$('#nobg').onclick=()=>{set('love.bg','');toast('已移除背景照片')}}
+function editPol(){open('编辑拍立得',`<div class="photo big" data-preview="pol.photo" style="${bg(S.pol.photo)}"></div>${file('pol.photo',1080,'上传照片')}${text('照片下面的文字','pol.text','maxlength="50"')}<div class="note"><span id="count">${S.pol.text.length}</span>/50</div>`,
+{undo:'pol',save:true,reset:['删除',()=>{const u=snapshot;S.pol={photo:'',text:''};save();editPol();snapshot=u;toast('已删除，点“取消”可撤回')}]})}
+function editClock(){open('时间与天气',text('问候文字','clock.greet','maxlength="30"')+text('日期文字（留空＝跟随手机）','clock.date')+text('时间文字（留空＝跟随手机）','clock.time')+
+`<p class="note">当前时区：${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}</p><button type="button" class="btn main" id="locate" style="margin-top:12px">用手机定位获取实时天气</button><p class="note" id="wmsg">${S.clock.mode=='auto'?'已开启实时天气，每 30 分钟更新一次。':'目前显示的是手动天气（示例值），不是实时数据。'}</p>`+
+text('城市','clock.city')+text('天气','clock.weather')+`<div class="row">${text('温度℃','clock.temp')}${text('最低','clock.low')}${text('最高','clock.high')}</div>`+text('自定义天气显示文字（留空＝自动）','clock.custom')+
+`<label class="f">组件背景照片</label>${file('clock.bg',900)}<button type="button" class="btn" style="margin-top:6px" id="nobg">移除组件背景</button>`+range('组件背景透明度','clock.op',10,100),{undo:'clock',save:true});
+$('#locate').onclick=()=>{$('#wmsg').textContent='正在定位…';fetchWeather(true)};$('#nobg').onclick=()=>set('clock.bg','');
+$$('[data-p="clock.weather"],[data-p="clock.temp"],[data-p="clock.city"],[data-p="clock.low"],[data-p="clock.high"]').forEach(i=>i.addEventListener('input',()=>S.clock.mode='manual'))}
+function fetchWeather(user){const fail=m=>{if(!user)return;const w=$('#wmsg');if(w)w.textContent=m;toast(m)};
+if(!navigator.geolocation)return fail('这个浏览器不支持定位，请手动填写天气');
+navigator.geolocation.getCurrentPosition(async({coords:c})=>{try{const q=`latitude=${c.latitude.toFixed(2)}&longitude=${c.longitude.toFixed(2)}`;
+const d=await (await fetch(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`,{signal:AbortSignal.timeout(10000)})).json();
+const k=d.current.weather_code,w=k==0?'晴':k<3?'多云':k==3?'阴':k<50?'雾':k<70?'雨':k<80?'雪':k<85?'阵雨':k<95?'阵雪':'雷雨';
+Object.assign(S.clock,{mode:'auto',weather:w,temp:Math.round(d.current.temperature_2m),high:Math.round(d.daily.temperature_2m_max[0]),low:Math.round(d.daily.temperature_2m_min[0]),custom:''});
+try{const g=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?${q}&localityLanguage=zh`,{signal:AbortSignal.timeout(8000)})).json();S.clock.city=g.city||g.locality||S.clock.city}catch{S.clock.city='当前位置'}
+save();if(user){editClock();toast('天气已更新')}}catch{fail('天气服务连接失败，请稍后再试或手动填写')}},
+()=>fail('无法获取定位：请允许定位权限。网页预览版会拦截定位，需用 https 网址打开'),{timeout:10000})}
+
+function roles(){open('角色管理',S.roles.map((r,i)=>`<div class="row" style="margin-top:8px;align-items:center"><button class="btn" data-edit="${i}">${esc(r)}（编辑人设）</button><button class="btn" style="flex:0 0 70px" data-del="${i}">删除</button></div>`).join('')+`<label class="f">新角色名字<input type="text" id="nr" maxlength="12"></label><button class="btn main" id="add" style="margin-top:8px">添加角色</button><p class="note">点名字可以写人设。记忆和生活状态以后加入。</p>`);
+$('#add').onclick=()=>{const n=$('#nr').value.trim();if(!n||S.roles.includes(n))return toast('请输入一个不重复的名字');S.roles.push(n);save();roles()};
+$$('[data-edit]').forEach(b=>b.onclick=()=>{const n=S.roles[+b.dataset.edit];S.persona[n]??='';open(n+'的人设',`<label class="f">性格、身份、说话习惯、和你的关系<textarea id="persona">${esc(S.persona[n])}</textarea></label><p class="note">会自动保存。</p>`);$('#persona').oninput=e=>{S.persona[n]=e.target.value;save()}});
+$$('[data-del]').forEach(b=>b.onclick=()=>{if(!confirmTap(b))return;const [n]=S.roles.splice(+b.dataset.del,1);delete S.chats[n];delete S.persona[n];if(S.love.role==n)S.love.role='';save();roles()})}
+function beauty(){open('美化',`<label class="f">桌面壁纸</label>${file('look.wall',1440,'上传壁纸')}<button class="btn" id="nowall" style="margin-top:6px">恢复默认冬日窗景</button>`+
+range('图标大小','look.size',40,68)+range('图标圆角','look.radius',0,34)+range('卡片不透明度','look.card',10,95)+range('毛玻璃模糊','look.blur',0,30)+
+`<label class="f">文字颜色 <input type="color" data-p="look.ink" value="${S.look.ink}"></label>`+check('隐藏图标名称','look.nolabel')+
+`<label class="f">单独更换 App 图标<select id="pick">${Object.entries(APPS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><div id="iconbox"></div><button class="btn" id="cards" style="margin-top:12px">编辑时间天气组件</button>`+area('自定义 CSS','look.css'),
+{undo:'look',save:true,reset:['恢复默认',()=>{S.look=structuredClone(DEF.look);S.icons={};S.sizes={};save();beauty()}]});
+const box=()=>{const id=$('#pick').value;$('#iconbox').innerHTML=file('icons.'+id,192,'上传图标')};$('#pick').onchange=box;box();
+$('#nowall').onclick=()=>set('look.wall','');$('#cards').onclick=editClock}
+function settings(){open('手机设置',(S.hidden.length?'<p>已隐藏的图标（点击恢复）</p>'+S.hidden.map(id=>`<button class="btn" data-show="${id}" style="margin-top:6px">${APPS[id]}</button>`).join(''):'<p>没有隐藏的图标。</p>')+
+`<button class="btn main" id="api" style="margin-top:14px">API 设置（聊天和识图）</button><button class="btn" id="relayout" style="margin-top:14px">恢复默认布局</button><p class="note">长按图标或卡片可以拖动；拖到屏幕左右边缘可换页。长按后原地松手可换图标、调大小或隐藏。所有内容只保存在这台设备的浏览器里。</p>`);
+$$('[data-show]').forEach(b=>b.onclick=()=>{S.hidden=S.hidden.filter(x=>x!=b.dataset.show);save();settings()});
+$('#api').onclick=apiPage;$('#relayout').onclick=()=>{S.pages=structuredClone(DEF.pages);S.hidden=[];save();toast('布局已恢复')}}
+function iconMenu(id){if(WIDGETS.includes(id))return openApp(id);const cur=S.sizes[id]||S.look.size;
+open(APPS[id],file('icons.'+id,192,'更换图标')+`<button class="btn" id="std" style="margin-top:6px">恢复默认图标和大小</button><label class="f">这个图标的大小<input type="range" id="one" min="40" max="68" value="${cur}"></label>${DOCK.includes(id)?'':'<button class="btn" id="hide" style="margin-top:12px">从桌面隐藏</button>'}`);
+$('#one').oninput=e=>{S.sizes[id]=+e.target.value;save()};$('#std').onclick=()=>{delete S.icons[id];delete S.sizes[id];save();close()};
+const h=$('#hide');if(h)h.onclick=()=>{S.hidden.push(id);save();close();toast('可在“手机设置”里恢复')}}
+function openApp(id){const map={love:editLove,couple:editLove,polaroid:editPol,camera,album,chat:chatList,clock:editClock,weather:editClock,roles,beauty,settings,
+calendar:()=>{open('日历',`<div id="cal" style="width:100%;font-size:15px;line-height:2.4">${month(new Date())}</div><p class="note">农历 ${lunar(new Date())}</p>`)},
+diary:()=>open('日记',area('会自动保存','diary')),memo:()=>open('备忘录',area('会自动保存','memo')),
+preset:()=>open('预设',area('预设规则文本','preset')+'<p class="note">现在只做保存，聊天和 AI 功能上线后才会生效。</p>')};
+(map[id]||(()=>open(APPS[id],'<p>这个应用还没有开发，会在后续阶段加入。</p>')))()}
+
+/* 二次点击确认（网页预览不支持系统确认框） */
+function confirmTap(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='再点一次';setTimeout(()=>{delete b.dataset.sure;b.textContent='删除'},2500);return false}
+
+/* 照片 */
+async function addPhoto(source){const url=typeof source=='string'?source:await shrink(source,1280),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+PH[id]=url;S.photos.unshift({id,t:Date.now()});if(db)await idb('readwrite',s=>s.put(url,'photo:'+id)).catch(()=>toast('照片保存失败：存储空间可能不足'));save();return id}
+async function importFiles(list){const ids=[];for(const f of list)try{ids.push(await addPhoto(f))}catch{toast('有一张图片无法读取')}return ids}
+const fileBtn=(id,label,extra='',cls='')=>`<div class="file ${cls}">${label}<input type="file" accept="image/*" id="${id}" ${extra} aria-label="${label}"></div>`;
+
+/* 相机 */
+function camera(){let stream,facing='environment',alive=true;
+open('相机',`<video id="view" autoplay playsinline muted></video><button class="shutter" id="snap" aria-label="拍照" disabled></button><p class="note" id="cmsg">正在打开取景画面…</p>
+<div class="acts">${fileBtn('sys','用系统相机拍','capture="environment"')}<button class="file" id="flip">切换前后镜头</button><button class="file" id="toAlbum" style="grid-column:span 2">打开相册（${S.photos.length}）</button></div>`,{full:true});
+const stop=()=>stream?.getTracks().forEach(t=>t.stop());onLeave=()=>{alive=false;stop()};
+const view=$('#view'),msg=$('#cmsg'),snap=$('#snap');
+async function start(){stop();snap.disabled=true;msg.textContent='正在打开取景画面…';
+const why=e=>msg.textContent=`取景没打开（${!window.isSecureContext?'当前不是 https 网址':e}）。请给浏览器开启相机权限，或换 Chrome；也可点“用系统相机拍”`;
+const wait=setTimeout(()=>why('浏览器一直没有响应'),8000);try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280}}});if(!alive)return s.getTracks().forEach(t=>t.stop());stream=s;view.srcObject=s;view.play().catch(()=>{});snap.disabled=false;clearTimeout(wait);msg.textContent='点圆形按钮拍照'}
+catch(e){clearTimeout(wait);view.hidden=snap.hidden=$('#flip').hidden=true;why(e.name=='NotAllowedError'?'相机权限被拒绝':e.name)}}
+const done=async src=>{await addPhoto(src);toast('已存进相册');const b=$('#toAlbum');if(b)b.textContent=`打开相册（${S.photos.length}）`};
+snap.onclick=()=>{if(!view.videoWidth)return;const c=document.createElement('canvas');c.width=view.videoWidth;c.height=view.videoHeight;c.getContext('2d').drawImage(view,0,0);done(c.toDataURL('image/jpeg',.85))};
+$('#flip').onclick=()=>{facing=facing=='user'?'environment':'user';start()};
+$('#sys').onchange=e=>{const f=e.target.files[0];if(f)done(f).catch(()=>toast('这张图片无法读取'));e.target.value=''};
+$('#toAlbum').onclick=album;start()}
+
+/* 相册 */
+function album(pick){const picking=typeof pick=='function';
+open(picking?'选择照片':'相册',fileBtn('imp','从手机导入照片','multiple')+`<div class="grid">${S.photos.map(p=>`<button data-ph="${p.id}" aria-label="照片" style="${bg(PH[p.id])}"></button>`).join('')}</div>${S.photos.length?'':'<p class="note">还没有照片，去相机拍一张吧。</p>'}`,{full:true});
+$('#imp').onchange=async e=>{const ids=await importFiles([...e.target.files]);if(picking&&ids.length==1)pick(ids[0]);else album(pick)};
+$$('[data-ph]').forEach(b=>b.onclick=()=>picking?pick(b.dataset.ph):viewPhoto(b.dataset.ph))}
+function viewPhoto(id){const p=S.photos.find(x=>x.id==id);
+open('照片',`<img class="shot" src="${PH[id]}" alt="照片"><p class="note">${new Date(p.t).toLocaleString('zh-CN')}</p><label class="f">发给谁看<select id="who">${S.roles.map(r=>`<option>${esc(r)}</option>`).join('')}</select></label>
+<div class="acts"><button class="btn main" id="send">发给 TA</button><button class="btn" id="asPol">放到拍立得</button><button class="btn" id="asWall">设为壁纸</button><button class="btn" id="del">删除</button></div><button class="btn" id="back" style="margin-top:8px">返回相册</button>`,{full:true});
+$('#send').onclick=()=>{const r=$('#who').value;if(!r)return toast('请先在角色管理里添加角色');pushMsg(r,{me:true,img:id});chatRoom(r)};
+$('#asPol').onclick=()=>{set('pol.photo',PH[id]);toast('已放到拍立得')};$('#asWall').onclick=()=>{set('look.wall',PH[id]);toast('已设为壁纸')};
+$('#del').onclick=e=>{if(!confirmTap(e.target))return;S.photos=S.photos.filter(x=>x.id!=id);delete PH[id];if(db)idb('readwrite',s=>s.delete('photo:'+id)).catch(()=>{});save();album()};
+$('#back').onclick=()=>album()}
+
+/* 私聊 */
+const busy={};let room;
+const pushMsg=(r,m)=>{(S.chats[r]??=[]).push({...m,t:Date.now()});save();if(room==r)drawMsgs()};
+function chatList(){open('私聊',S.roles.map((r,i)=>{const m=S.chats[r]?.at(-1);return `<button class="li" data-r="${i}"><span class="av">${esc([...r][0])}</span><span><b>${esc(r)}</b><br>${m?m.img?'[图片]':esc(m.text):'点击开始聊天'}</span></button>`}).join('')||'<p class="note">请先在角色管理里添加角色。</p>',{full:true});
+$$('[data-r]').forEach(b=>b.onclick=()=>chatRoom(S.roles[+b.dataset.r]))}
+function drawMsgs(){const b=$('#body');b.innerHTML=(S.chats[room]||[]).map(m=>`<div class="msg ${m.me?'me':''}">${m.img?PH[m.img]?`<img src="${PH[m.img]}" alt="图片">`:'<p>[照片已删除]</p>':`<p>${esc(m.text)}</p>`}</div>`).join('')+(busy[room]?'<p class="note">对方正在输入…</p>':'');b.scrollTop=b.scrollHeight;
+$$('img',b).forEach(i=>i.onload=()=>b.scrollTop=b.scrollHeight);const g=$('#gen');if(g)g.textContent=busy[room]?'停止':'生成回复'}
+function chatRoom(r){open(r,'',{full:true});room=r;onLeave=()=>room=null;
+$('#foot').innerHTML=`<div class="bar"><div><input type="text" id="say" placeholder="发消息" autocomplete="off"><button class="btn main" id="post">发送</button></div><div><button class="btn" id="pics">相册</button>${fileBtn('shoot','拍照发送','capture="environment"','btn')}<button class="btn main grow" id="gen"></button></div></div>`;
+const post=()=>{const t=$('#say').value.trim();if(!t)return;$('#say').value='';pushMsg(r,{me:true,text:t})};
+$('#post').onclick=post;$('#say').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)post()};
+$('#pics').onclick=()=>album(id=>{pushMsg(r,{me:true,img:id});chatRoom(r)});
+$('#shoot').onchange=async e=>{const [id]=await importFiles([...e.target.files]);e.target.value='';if(id)pushMsg(r,{me:true,img:id})};
+$('#gen').onclick=()=>busy[r]?busy[r].abort():generate(r);drawMsgs()}
+
+/* AI */
+function prompt(r){const n=new Date(),c=S.clock;return `你在扮演虚拟人物“${r}”，以本人身份和用户用手机聊天，不要像 AI 助手。
+人设：${S.persona[r]||'（未填写，请保持自然、平和）'}
+${S.preset?'用户预设：'+S.preset+'\n':''}现在是 ${n.toLocaleString('zh-CN')}（${Intl.DateTimeFormat().resolvedOptions().timeZone}）星期${'日一二三四五六'[n.getDay()]}。用户所在：${c.city}，天气：${c.weather} ${c.temp}℃${c.mode=='auto'?'':'（用户手动填写）'}。
+要求：口语化，长短随内容变化；可以连发几条，也可以只回一条；不要每次反问，不要过度热情；不编造没发生过的共同经历。
+用户发图片时，像真人一样看图回应，只说图里确实看得到的内容，看不清就直说。
+只输出 JSON：{"messages":[{"content":"..."}]}`}
+function parse(t){try{const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1)),a=j.messages.map(m=>String(m.content||'').trim()).filter(Boolean);if(a.length)return a}catch{}return [t.replace(/```\w*/g,'').trim()]}
+function endpoint(path){let u=S.api.base.trim().replace(/\/+$/,'').replace(/\/(chat\/completions|models)$/,'');if(!/^https?:\/\//.test(u))throw Error('Base URL 要以 http:// 或 https:// 开头');if(new URL(u).pathname=='/')u+='/v1';return u+path}
+async function request(path,body,signal){let res;try{res=await fetch(endpoint(path),{method:body?'POST':'GET',signal,headers:{'Content-Type':'application/json',...S.api.key&&{Authorization:'Bearer '+S.api.key}},body:body&&JSON.stringify(body)})}
+catch(e){if(e.name=='AbortError'||e.name=='TimeoutError'||e.message.startsWith('Base'))throw e;throw Error('连接失败：检查地址和网络；部分预览窗口会拦截请求，服务商也需允许跨域')}
+if(!res.ok)throw Error(res.status==401||res.status==403?'API Key 无效或没有权限':res.status==404?'地址或模型不存在':`请求失败（${res.status}）${body&&res.status==400?'：模型可能不支持图片或某个参数':''}`);return res.json()}
+async function generate(r){const list=(S.chats[r]||[]).slice(-30);if(!list.length)return toast('先发一条消息吧');
+const ctl=busy[r]=new AbortController(),timer=setTimeout(()=>ctl.abort(),90000);drawMsgs();
+try{const pics=list.filter(m=>m.img&&PH[m.img]).slice(-3);let out;
+if(!S.api.base||!S.api.model)throw Error('请到 手机设置 → API 设置 填写接口');
+const msgs=list.map(m=>({role:m.me?'user':'assistant',content:!m.img?m.text:pics.includes(m)?[{type:'text',text:'（发来一张图片）'},{type:'image_url',image_url:{url:PH[m.img]}}]:'（之前发过一张图片）'}));
+const d=await request('/chat/completions',{model:S.api.model,messages:[{role:'system',content:prompt(r)},...msgs]},ctl.signal);out=d.choices?.[0]?.message?.content;
+if(!out)throw Error('模型没有返回内容');
+for(const t of parse(out)){if(ctl.signal.aborted||!S.roles.includes(r))break;pushMsg(r,{me:false,text:t});await new Promise(f=>setTimeout(f,600))}}
+catch(e){toast(e.name=='AbortError'?'已停止生成':/[一-龥]/.test(e.message)?e.message:'生成失败，请重试')}
+finally{clearTimeout(timer);delete busy[r];if(room==r)drawMsgs()}}
+function apiPage(){open('API 设置',text('Base URL','api.base','placeholder="https://example.com/v1"','url')+text('API Key','api.key','autocomplete="off"','password')+text('模型名称（识图要选支持图片的模型）','api.model','list="models"')+`<datalist id="models"></datalist>
+<div class="acts"><button class="btn" id="models-get">拉取模型</button><button class="btn main" id="test">测试连接</button></div><button class="btn" id="clearKey" style="margin-top:8px">清除 API Key</button><p class="note" id="amsg">Key 只保存在本机浏览器里，能打开这个浏览器的人可能看到它。识图需要填支持图片的模型。</p>`,{full:true});
+const say=t=>{const a=$('#amsg');if(a)a.textContent=t};
+const run=fn=>async()=>{say('请稍候…');try{await fn(AbortSignal.timeout(30000))}catch(e){say(e.name=='TimeoutError'?'请求超时':e.message)}};
+$('#models-get').onclick=run(async sig=>{const d=await request('/models',null,sig);$('#models').innerHTML=d.data.map(m=>`<option value="${esc(m.id)}">`).join('');say(`拉取到 ${d.data.length} 个模型，清空模型框后点它选择`)});
+$('#test').onclick=run(async sig=>{if(!S.api.model)throw Error('请先填写模型名称');await request('/chat/completions',{model:S.api.model,messages:[{role:'user',content:'你好'}]},sig);say('连接成功')});
+$('#clearKey').onclick=()=>{set('api.key','');apiPage()}}
+
+/* 长按拖动 */
+let press,drag,moved,skip=0;
+addEventListener('pointerdown',e=>{const el=e.target.closest('.item');if(!el||e.button)return;moved=false;skip=0;const x=e.clientX,y=e.clientY;
+press={el,x,y,t:setTimeout(()=>{const r=el.getBoundingClientRect(),g=el.cloneNode(true);g.id='';g.id='ghost';if(el.id){g.className+=' '+el.id+'-ghost'}g.style.cssText+=`;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0`;
+document.body.append(g);el.classList.add('drag');drag={el,g,dx:x-r.left,dy:y-r.top,flip:0};navigator.vibrate?.(20)},450)}});
+addEventListener('pointermove',e=>{if(!press)return;const far=Math.hypot(e.clientX-press.x,e.clientY-press.y)>9;
+if(!drag){if(far){clearTimeout(press.t);press=null}return}if(far)moved=true;if(!moved)return;
+const {el,g}=drag;g.style.left=e.clientX-drag.dx+'px';g.style.top=e.clientY-drag.dy+'px';if(el.closest('#dock'))return;
+const P=$('#pages'),r=P.getBoundingClientRect(),i=Math.round(P.scrollLeft/r.width),to=e.clientX<r.left+28?i-1:e.clientX>r.right-28?i+1:i;
+if(to!=i&&to>=0&&to<2){if(Date.now()-drag.flip>800){drag.flip=Date.now();$$('.page')[to].append(el);go(to)}return}
+const hit=document.elementFromPoint(e.clientX,e.clientY),over=hit?.closest('.page .item'),page=hit?.closest('.page');
+if(over&&over!=el){const after=el.compareDocumentPosition(over)&Node.DOCUMENT_POSITION_FOLLOWING;over[after?'after':'before'](el)}else if(!over&&page&&el.parentNode!=page)page.append(el)});
+function end(e){if(!press)return;clearTimeout(press.t);press=null;if(!drag)return;const {el,g}=drag;g.remove();drag=null;el.classList.remove('drag');skip=Date.now();
+if(moved&&!el.closest('#dock')){S.pages=$$('.page').map((p,i)=>[...$$('.item',p).map(x=>x.dataset.id),...S.pages[i].filter(id=>S.hidden.includes(id))]);save()}else{render();if(e.type=='pointerup')setTimeout(()=>iconMenu(el.dataset.id),60)}}
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+addEventListener('contextmenu',e=>{if(e.target.closest('.item'))e.preventDefault()});
+$('#phone').addEventListener('click',e=>{const el=e.target.closest('.item');if(el&&Date.now()-skip>400)openApp(el.dataset.id)});
+addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.classList.contains('item'))openApp(e.target.dataset.id);if(e.key=='Escape')close()});
+
+/* 翻页、时间 */
+const go=i=>$('#pages').scrollTo({left:i*$('#pages').clientWidth,behavior:'smooth'});
+const dots=()=>{const P=$('#pages'),i=Math.round(P.scrollLeft/P.clientWidth||0);$$('#dots button').forEach((b,n)=>b.classList.toggle('on',n==i))};
+$$('#dots button').forEach((b,i)=>b.onclick=()=>go(i));$('#pages').addEventListener('scroll',dots,{passive:true});
+let last='';function tick(){const m=new Date().toTimeString().slice(0,5);if(m==last||drag||press)return;last=m;render();if(S.clock.mode=='auto'&&+m.slice(3)%30==0)fetchWeather()}
+load().then(()=>{tick();dots();setInterval(tick,1000);if(S.clock.mode=='auto')fetchWeather()});
+document.addEventListener('visibilitychange',()=>{last='';tick()});
+navigator.getBattery?.().then(b=>{const u=()=>$('#batt').textContent='电量 '+Math.round(b.level*100)+'%';u();b.onlevelchange=u});
+</script>
+</body>
+</html>
