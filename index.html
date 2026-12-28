@@ -337,8 +337,8 @@ map:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy
 const APPS={chat:'微信',world:'世界书',roles:'角色管理',shop:'购物',weather:'天气',calendar:'日历',music:'音乐',camera:'相机',couple:'情侣空间',diary:'日记',album:'相册',memo:'备忘录',contacts:'通讯录',wallet:'钱包',map:'地图',settings:'手机设置',beauty:'美化',preset:'预设'};
 const ICON={world:'book',roles:'user',shop:'bag',weather:'sun',calendar:'cal',couple:'heart',diary:'pen',album:'photo',memo:'note',contacts:'phone',settings:'gear',beauty:'paint',preset:'sliders'};
 const DOCK=['chat','settings','beauty','preset'];
-const DEF={pages:[['clock','love','shop','world','roles','weather','calendar','polaroid','music','camera'],['couple','diary','album','memo','contacts','wallet','map']],hidden:[],icons:{},sizes:{},roles:['阿屿'],
-love:{title:'我们在一起已经',date:'2024-01-01',color:'#f4e4f6',role:'阿屿',sub:'往后的每一天，也请多关照',bg:'',a1:'',a2:'',hide:false},
+const DEF={pages:[['clock','love','shop','world','roles','weather','calendar','polaroid','music','camera'],['couple','diary','album','memo','contacts','wallet','map']],hidden:[],icons:{},sizes:{},roles:[],
+love:{title:'我们在一起已经',date:'2024-01-01',color:'#f4e4f6',role:'',sub:'往后的每一天，也请多关照',bg:'',a1:'',a2:'',hide:false},
 pol:{photo:'',text:'和你在一起 ♡'},
 clock:{greet:'今天也要开心呀 ♡',date:'',time:'',mode:'manual',city:'我的城市',weather:'多云',temp:'8',high:'11',low:'3',custom:'',bg:'',op:100},
 look:{wall:'',size:56,radius:18,card:55,blur:14,ink:'#4d5a8a',nolabel:false,css:''},diary:'',memo:'',preset:'',photos:[],chats:{},persona:{},api:{base:'',key:'',model:''},contacts:{},unread:{},pinned:[],muted:[],favs:[],mem:{},autoMem:true,moments:[],me:{name:'我',wxid:'wxid_me000001',gender:'保密',avatar:'',sign:'',bio:'',hobby:'',tags:''}};
@@ -1668,6 +1668,7 @@ deleteContact=n=>{for(const a of S.assets)a.roles=a.roles.filter(r=>r!=n);delete
 {
 const card=(t,h)=>`<section class="card">${t?`<h3>${t}</h3>`:''}${h}</section>`,btn=(a,l,v='',c='soft')=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}">${l}</button>`;
 DEF.notes={diary:[],memo:[],moved:false};DEF.phone=[];DEF.goods=[['🌹','一束玫瑰',52],['🧋','奶茶',15],['🎂','小蛋糕',38],['🧸','玩偶熊',99],['🧣','围巾',129],['🍫','巧克力',25]].map(([icon,name,price],i)=>({id:'g'+i,icon,name,price}));DEF.orders=[];DEF.places=[];DEF.pets=[];DEF.study=[];DEF.videos=[];
+DEF.noDefault=false;S.noDefault=false;
 const KEYS=['notes','phone','goods','orders','places','pets','study','videos'];for(const k of KEYS)S[k]=structuredClone(DEF[k]);
 const pickRole=id=>`<select id="${id}"><option value="">不选</option>${S.roles.map(r=>`<option value="${esc(r)}">${esc(nameOf(r))}</option>`).join('')}</select>`;
 const today=()=>new Date().toLocaleDateString('sv');
@@ -1754,7 +1755,13 @@ rename=(o,n)=>{renameBase(o,n);for(const p of S.pets)if(p.role==o)p.role=n;for(c
 deleteContact=n=>{for(const p of S.pets)if(p.role==n)p.role='';delBase(n)};
 const loadPrev=afterLoad;
 afterLoad=async()=>{for(const id of ['pet','study'])if(!S.pages.flat().includes(id)&&!S.hidden.includes(id))S.pages[1].push(id);
-if(!S.notes.moved){for(const k of ['diary','memo'])if(S[k]?.trim())S.notes[k].push({id:uid('n'),title:'之前写的内容',text:S[k],date:today(),mood:'',t:Date.now()});S.notes.moved=true}await loadPrev()};
+if(!S.notes.moved){for(const k of ['diary','memo'])if(S[k]?.trim())S.notes[k].push({id:uid('n'),title:'之前写的内容',text:S[k],date:today(),mood:'',t:Date.now()});S.notes.moved=true}await loadPrev();dropDefault()};
+/* 去掉早期版本自带的默认联系人，只处理一次；聊过天的先问一下 */
+function dropDefault(){const n='阿屿';if(S.noDefault)return;const done=()=>{S.noDefault=true;save()};
+const remove=()=>{if(!nav.length)nav=[['home']];deleteContact(n);if(S.love.role==n)S.love.role='';done()};
+if(!S.roles.includes(n)){if(S.love.role==n)S.love.role='';return done()}
+if(!S.chats[n]?.length&&!S.mem[n]?.length)return remove();
+sheet('删除默认联系人“阿屿”？和 TA 的聊天记录、记忆会一起删掉',[['删除阿屿',()=>{remove();toast('已删除')}],['保留',done]])}
 }
 
 /* 长按拖动 */
