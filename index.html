@@ -281,6 +281,100 @@ article p{overflow-wrap:anywhere;white-space:pre-wrap}
 #wx[data-v=diary] #wxb,#wx[data-v=memo] #wxb,#wx[data-v=note] #wxb,#wx[data-v=contacts] #wxb,#wx[data-v=shop] #wxb,#wx[data-v=map] #wxb,#wx[data-v=pet] #wxb,#wx[data-v=study] #wxb{background:#f2f3fd}
 a.soft{display:inline-block;margin:4px;padding:9px 14px;border-radius:12px;background:#eef0fd;font-size:14px}
 #wx .hrow .soft{padding:6px 10px}
+.hol{font-size:9px;margin-left:1px;color:#e0567a}.hol.work{color:#8a8a8a}
+#phone #wx .grid7 .hol{color:#e0567a!important}#phone #wx .grid7 .hol.work{color:#777!important}
+.page{position:relative}.page>.deco{position:absolute;pointer-events:none;z-index:2;height:auto;max-width:none}
+.dthumb{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.dprev{text-align:center}.dprev img{max-width:60%;max-height:140px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.dgrid img{width:100%;aspect-ratio:1;object-fit:contain}
+html.dark #wx:not(.hasbg),html.dark #modal,html.dark #wx.hasbg>#wxh,html.dark #wx.hasbg>#wxf{filter:invert(.9) hue-rotate(180deg)}
+html.dark #wx:not(.hasbg) :is(img,video,.face:not(.tile)[style*="url("],[style*="url("]:not(#wxb)),html.dark #modal :is(img,video,[style*="url("]){filter:invert(1) hue-rotate(180deg)}
+/* 仿微信的简约图标 */
+#wx .tile{width:24px!important;height:24px!important;min-width:24px;flex:none;background:none!important;border-radius:0;display:flex;align-items:center;justify-content:center}
+#wx .tile svg{width:24px;height:24px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#wx[data-tab="1"][data-v=home] .tile{width:38px!important;height:38px!important;min-width:38px;background:var(--c)!important;border-radius:6px}
+#wx[data-tab="1"][data-v=home] .tile svg{stroke:#fff}
+#wx[data-v=home] .face:not(.tile),#wx[data-v=chat] .face,#wx[data-v=contact] .face{border-radius:6px}
+#wx[data-v=home] .row1{min-height:52px;gap:14px}
+/* 图标风格 */
+.item .ico{transition:background .2s}
+#phone[data-icons=white] .item .ico{background:#fffffff2;box-shadow:0 3px 10px #0001;backdrop-filter:none}
+#phone[data-icons=white] .item .ico svg{fill:none}
+#phone[data-icons=ink] .item .ico{background:#fffffff5;border:1px solid #d9dade;box-shadow:0 4px 12px #0000000d}
+#phone[data-icons=ink] .item .ico svg{stroke:#2f3238;fill:none;stroke-width:1.3}
+#phone[data-icons=night] .item .ico{background:#1c2040cc;border:1px solid #ffffff22}
+#phone[data-icons=night] .item .ico svg{stroke:#e9eaff;fill:none}
+#phone[data-icons=bare] .item .ico{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none}
+#phone[data-icons=bare] .item .ico svg{width:74%;height:74%;fill:none;stroke-width:1.3}
+#phone[data-icons=macaron] .item .ico{border:0;box-shadow:0 4px 10px #0001}
+#phone[data-icons=macaron] .item .ico svg{stroke:#fff;fill:none;stroke-width:1.9}
+#phone[data-icons=macaron] .item:nth-child(6n+1) .ico{background:#f6a6bb}#phone[data-icons=macaron] .item:nth-child(6n+2) .ico{background:#a9c4f5}#phone[data-icons=macaron] .item:nth-child(6n+3) .ico{background:#a8dcc4}#phone[data-icons=macaron] .item:nth-child(6n+4) .ico{background:#f8c99a}#phone[data-icons=macaron] .item:nth-child(6n+5) .ico{background:#c6b4ee}#phone[data-icons=macaron] .item:nth-child(6n) .ico{background:#f4d67c}
+#phone[data-theme=night] .item,#phone[data-theme=night] #st{text-shadow:0 1px 4px #0009}
+/* 主题页 */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tcard i{display:block;aspect-ratio:9/15;border-radius:12px;background-size:cover;background-position:center;border:2px solid transparent;box-shadow:0 2px 8px #0002}
+.tcard.on i{border-color:var(--accent,#8190d0)}.tcard small{display:block;text-align:center;font-size:12px;margin-top:4px}
+.iprev{display:flex;justify-content:space-around;padding:14px 8px;margin-top:8px;border-radius:14px;background:linear-gradient(135deg,#dbe3f7,#f6e3ec)}
+.iprev .ico{--icon:48px}
+/* 应用页面统一风格 */
+#wx .card{border-radius:14px;border:0;box-shadow:0 1px 8px #0000000a}
+#wx .card h3{font-size:14px;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #f0f0f3}
+#phone #wx .card .grad,#phone #wx .grad{background:var(--accent,#8190d0);border-radius:10px;font-weight:500}
+#phone #wx .seg4 button.on,#phone #wx .pills button.on{background:var(--accent,#8190d0);color:#fff!important}
+#wx .soft{border-radius:10px;background:#f3f4f7}
+#wx .card input:not([type=checkbox]):not([type=range]):not([type=color]),#wx .card textarea,#wx .card select{border:1px solid #e8e9ee;border-radius:10px;background:#fbfbfc}
+#wx[data-wx=""] #wxb{background-color:#f4f5f9}
+/* 仿微信聊天 */
+#wx .ibar{align-items:center;gap:10px;background:#f7f7f7}
+#wx .ibar .round{width:30px;height:30px;flex:none;border:0;background:none;padding:0;display:grid;place-items:center}
+#wx .ibar .round svg{width:30px;height:30px;fill:none;stroke:#181818;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#wxf .ibar input{height:40px;border-radius:6px;font-size:16px;padding:0 10px}
+#wx.autoon .genbtn{display:none}
+#wx[data-v=chat] .msg{padding:0 10px;gap:10px;margin:14px 0}
+#wx[data-v=chat] .msg .face{width:40px;height:40px;min-width:40px;border-radius:5px}
+#wx[data-v=chat] .mbody{position:relative;max-width:66%}
+#wx[data-v=chat] .msg .mbody>p{position:relative;padding:9px 12px;line-height:1.45;border-radius:5px}
+#wx[data-v=chat] .msg .mbody>p:not(.loc)::before{content:'';position:absolute;top:15px;left:-4px;width:9px;height:9px;transform:rotate(45deg);background:inherit;background-image:none}
+#wx[data-v=chat] .msg.me .mbody>p:not(.loc)::before{left:auto;right:-4px}
+.fail{position:absolute;left:-28px;top:9px;width:20px;height:20px;border-radius:50%;background:#fa5151;text-align:center;font-size:13px;line-height:20px}
+#phone #wx .fail{color:#fff!important}
+.msg:not(.me) .fail{left:auto;right:-28px}
+.ucount{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:12px;background:#dcdcdc;font-size:13px;vertical-align:middle}
+#wxh [data-a=back]{white-space:nowrap}
+/* ＋ 面板 */
+#panel.plus{gap:16px 10px;padding:20px 16px;max-height:250px}
+#panel.plus>*{font-size:14px;gap:6px}
+#panel.plus .pi{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center}
+#panel.plus .pi svg{width:28px;height:28px;fill:none;stroke:#333;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#phone #wx #panel.plus small{color:#777!important;font-size:12px}
+#panel.plus input[type=file]{position:absolute;inset:0;opacity:0;width:100%}
+/* 聊天设置 */
+.chead{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0 6px}.chead .face{width:72px;height:72px;border-radius:10px}.chead b{font-size:17px}.chead small{font-size:12px;opacity:.6}
+.lrow{display:flex;justify-content:space-between;width:100%;padding:11px 0;border-bottom:1px solid #f1f1f4;text-align:left}.lrow em{position:static;background:none;border:0;box-shadow:none;font-style:normal;font-size:13px;opacity:.5;padding:0;height:auto;line-height:1.4}
+#phone #wx .lrow em{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+.swrow{display:flex;align-items:center;gap:10px;padding:10px 0;position:relative}.swrow span{flex:1}.swrow small{display:block;font-size:12px;opacity:.55}
+.swrow input{position:absolute;right:0;width:46px;height:28px;opacity:0;z-index:1;margin:0}
+.swrow i{width:46px;height:28px;border-radius:14px;background:#e3e3e8;position:relative;flex:none}.swrow i::after{content:'';position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .2s}
+.swrow input:checked+i{background:#07c160}.swrow input:checked+i::after{left:20px}
+#wx .card .wide{width:100%;padding:11px;border-radius:10px;background:#f6f6f8;margin:4px 0}#phone #wx .card .wide.red{color:#fa5151!important}
+.bgprev{height:120px;border-radius:12px;background:#ededed center/cover;display:grid;place-items:center;margin-bottom:8px}
+.bgstrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.bgstrip button{flex:none;width:44px;height:64px;border-radius:8px;background-size:cover;border:1px solid #0001}
+.dpick{margin:0 12px}
+/* 微信主题 */
+#wx[data-wx=sakura] #wxh,#wx[data-wx=sakura] #wxf nav,#wx[data-wx=sakura] .ibar{background:#fdeef3}#wx[data-wx=sakura] #wxb{background-color:#fcf5f7}#wx[data-wx=sakura][data-v=chat] .msg.me .mbody>p{background:#ffc7d9}
+#wx[data-wx=mint] #wxh,#wx[data-wx=mint] #wxf nav,#wx[data-wx=mint] .ibar{background:#e9f6f0}#wx[data-wx=mint] #wxb{background-color:#f4faf7}#wx[data-wx=mint][data-v=chat] .msg.me .mbody>p{background:#bfead7}
+#wx[data-wx=ink] #wxh,#wx[data-wx=ink] #wxf nav,#wx[data-wx=ink] .ibar{background:#f1f1f2}#wx[data-wx=ink] #wxb{background-color:#f8f8f9}#wx[data-wx=ink][data-v=chat] .msg.me .mbody>p{background:#dcdde1}
+html:not(.dark) #wx[data-wx=dark]:not(.hasbg),html:not(.dark) #wx[data-wx=dark].hasbg>#wxh,html:not(.dark) #wx[data-wx=dark].hasbg>#wxf{filter:invert(.93) hue-rotate(180deg)}
+html:not(.dark) #wx[data-wx=dark]:not(.hasbg) :is(img,video,.face:not(.tile)[style*="url("],[style*="url("]:not(#wxb)){filter:invert(1) hue-rotate(180deg)}
+#phone #wx .card .lrow em,#wx .card .lrow em{position:static!important;background:none!important;color:#999!important;-webkit-text-fill-color:#999!important;min-width:0;padding:0}
+#panel.plus{max-height:42vh}
+#phone[data-theme=night] #love,#phone[data-theme=night] #love *{color:#4d5a8a;text-shadow:none}
+#phone[data-theme=night] #clock{background-color:#171c3acc}
+#wx[data-wx=dark][data-v=chat].hasbg #wxb{background-color:#666;background-blend-mode:multiply}
+#wx[data-wx=dark][data-v=chat].hasbg .msg .mbody>p,html.dark #wx[data-v=chat].hasbg .msg .mbody>p{background:#2c2c2c}
+#phone #wx[data-wx=dark][data-v=chat].hasbg .msg .mbody>p,html.dark #phone #wx[data-v=chat].hasbg .msg .mbody>p{color:#e6e6e6!important}
+#wx[data-wx=dark][data-v=chat].hasbg .msg.me .mbody>p,html.dark #wx[data-v=chat].hasbg .msg.me .mbody>p{background:#3b7a55}
+#phone[data-theme=night] #love{--ink:#4d5a8a;color:#4d5a8a}
 </style>
 <style id="user"></style>
 <meta name="color-scheme" content="only light">
@@ -508,7 +602,17 @@ let nameOf=n=>n?who(n).remark||n:S.me.name;
 let face=(n,cls='')=>{const a=who(n).avatar;return `<i class="face ${cls}" style="${bg(a)}">${a?'':esc([...nameOf(n)][0])}</i>`};
 const sex=g=>g=='男'?'<b class="m">♂</b>':g=='女'?'<b class="f">♀</b>':'';
 const clockOf=t=>{const d=new Date(t),h=d.toTimeString().slice(0,5);return d.toDateString()==new Date().toDateString()?h:`${d.getMonth()+1}月${d.getDate()}日 ${h}`};
-const tile=(c,t)=>`<i class="face tile" style="background:${c}">${t}</i>`;
+const tile=(c,t)=>`<i class="face tile" style="--c:${c}"><svg viewBox="0 0 24 24">${TI[t]||TI['▦']}</svg></i>`;
+const TI={'☷':'<circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M16 13.5c2.4 0 4.1 1.5 4.6 4.3"/>',
+'✓':'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M8.5 12l2.5 2.5 4.5-5"/>','＋':'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.7-3.8 3.2-5.5 6.5-5.5s5.8 1.700 6.500 5.500M18 6v6M15 9h6"/>',
+'￥':'<path d="M6.500 5l5.500 7 5.500-7M12 12v7M8 12.500h8M8 15.500h8"/>','⌗':'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/>',
+'⚙':'<circle cx="12" cy="12" r="3"/><path d="M10.200 3.500h3.600l.5 2.3 2 1.100 2.200-.7 1.8 3.100-1.700 1.600v2.200l1.700 1.600-1.800 3.100-2.200-.7-2 1.100-.5 2.300h-3.600l-.5-2.300-2-1.100-2.2.7-1.8-3.100 1.700-1.600v-2.200L3.700 9.300l1.800-3.100 2.200.7 2-1.100z"/>',
+'✉':'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>','🏷':'<path d="M4 4h7.500l8.5 8.500-7.5 7.5L4 11.500z"/><circle cx="8.5" cy="8.500" r="1.3"/>',
+'♟':'<rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4M15.500 12h.1M17.500 14h.1"/>','◎':'<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500l4 7M20.500 12l-8 .5M16 19.500l-4-7M12 20.500l-4-7M3.500 12l8-.5M8 4.500l4 7"/>',
+'⌘':'<circle cx="7.500" cy="7.500" r="3.500"/><circle cx="16.500" cy="7.500" r="3.500"/><circle cx="7.500" cy="16.500" r="3.500"/><circle cx="16.500" cy="16.500" r="3.500"/>',
+'☺':'<circle cx="12" cy="12" r="8.500"/><path d="M8.500 14c.8 1.500 2 2.200 3.5 2.200s2.700-.7 3.500-2.200M9 9.500h.1M15 9.500h.1"/>','✦':'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
+'✱':'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>','▷':'<rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+'★':'<path d="M12 3.500l8 4.500v8l-8 4.500-8-4.500V8zM4.300 8.200L12 12.500l7.700-4.300M12 12.500v8"/>','▦':'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>'};
 const row=(a,label,{icon='',extra='',v='',todo}={})=>`<button class="row1" data-a="${todo?'todo':a}" data-v="${esc(v)}">${icon}<span class="grow">${label}</span><span class="g">${todo?'未开发':esc(extra)}</span><span class="g">›</span></button>`;
 const sec='<p class="sec"></p>';
 const unreadAll=()=>Object.entries(S.unread).reduce((a,[k,v])=>a+(S.muted.includes(k)?0:v),0);
@@ -834,7 +938,7 @@ return `这是手机群聊“${g.name}”，你同时扮演群里的虚拟人物
 generate=async function(r,{proactive}={}){if(busy[r])return;const list=(S.chats[r]||[]).slice(-Math.max(4,+S.ai.ctx||30));if(!list.length)return toast('先发一条消息吧');
 if(!ready())return toast('请先在 我 → 设置 填写 AI 接口');
 const ctl=busy[r]=new AbortController(),timer=setTimeout(()=>ctl.abort(),120000);drawMsgs();
-try{const msgs=history(r,list);if(proactive)msgs.push({role:'user',content:'（系统：距离上次聊天有一阵了。请根据没聊完的话题或共同经历，自然地主动发一两句；没有合适的由头就返回空 messages。不要只说早安晚安。）'});
+try{const msgs=history(r,list);if(proactive)msgs.push({role:'user',content:who(r).event||'（系统：距离上次聊天有一阵了。请根据没聊完的话题或共同经历，自然地主动发一两句；没有合适的由头就返回空 messages。不要只说早安晚安。）'});
 const system=(isG(r)?groupPrompt(r):persona(r,list.filter(m=>m.me).slice(-3).map(m=>m.text||'').join(' ')))+outputSpec(r);
 const call=async extra=>{const t=await ask(system+extra,msgs,ctl.signal);try{return jsonOf(t)}catch{return {messages:[{type:'text',content:t.replace(/```\w*/g,'').trim()}]}}};
 let j=await call(''),sources=[];
@@ -843,8 +947,8 @@ try{sources=await webSearch(String(j.search).slice(0,200));extra=sources.length?
 catch(e){extra='\n联网搜索失败了，要照实告诉对方没查到，不要编造。search 留空。';toast(friendly(e))}
 j=await call(extra)}
 let out=[].concat(j.messages||[]).filter(m=>m&&String(m.content||'').trim()||m?.amount);
-if(!out.length&&!proactive)throw Error('模型没有返回内容');
-if(!isG(r)){for(const m of S.chats[r]||[])if(m.me&&m.money?.state=='open'){if(j.money=='reject'){refund(m)}else{m.money.state='got'}}
+if(!out.length&&!proactive&&!who(r).blockMe&&!who(r).iBlock&&!j.block)throw Error('模型没有返回内容');
+if(!isG(r)){window.onBlock?.(r,j.block);for(const m of S.chats[r]||[])if(m.me&&m.money?.state=='open'){if(j.money=='reject'){refund(m)}else{m.money.state='got'}}
 const s=j.state,prevLife=S.life[r];if(s?.mood)S.life[r]={mood:String(s.mood),level:Math.max(0,Math.min(10,+s.intensity||5)),relation:String(s.relation||S.life[r]?.relation||''),topics:[].concat(s.openTopics||[]).map(String).slice(0,6),at:Date.now()};lifeMerge(r,s,prevLife);save()}
 for(const [i,m] of out.entries()){if(ctl.signal.aborted||!(isG(r)?S.groups.some(g=>g.id==r):S.roles.includes(r)))break;
 const text=tidyReply(m.content||'',r),g=isG(r),from=g?groupOf(r).members.find(n=>n==m.from)||groupOf(r).members[0]:undefined,base={me:false,...from&&{from},...i==out.length-1&&sources.length&&{sources:sources.slice(0,4).map(({title,url})=>({title,url}))}};
@@ -856,7 +960,7 @@ catch(e){toast(friendly(e))}
 finally{clearTimeout(timer);delete busy[r];if(view()[1]==r)drawMsgs();countCheck(r)}};
 function notify(){if(S.opts.vibrate)navigator.vibrate?.(60);if(S.opts.sound)try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.15);o.onended=()=>c.close()}catch{}}
 let autoT;
-function autoReply(r){clearTimeout(autoT);if(!S.opts.auto||!ready()||!r)return;autoT=setTimeout(()=>{if($('#say')?.value&&view()[1]==r)return autoReply(r);if(S.chats[r]?.at(-1)?.me)generate(r)},4000)}
+function autoReply(r){clearTimeout(autoT);if(!S.opts.auto||!ready()||!r)return;autoT=setTimeout(()=>{if($('#say')?.value&&view()[1]==r)return autoReply(r);if(S.chats[r]?.filter(m=>!m.sys).at(-1)?.me)generate(r)},4000)}
 function proactiveCheck(){if(!S.opts.proactive||!ready()||document.hidden)return;const r=S.roles.find(n=>{const m=S.chats[n]?.at(-1);return m&&!busy[n]&&who(n).proactive!='很少主动'&&Date.now()-m.t>S.opts.hours*36e5&&!m.pro&&Date.now()-(S.arch[n]?.proAt||0)>S.opts.hours*36e5});
 if(r){(S.arch[r]??={lastT:0}).proAt=Date.now();generate(r,{proactive:true})}}
 setInterval(proactiveCheck,3e5);
@@ -1239,13 +1343,13 @@ async function pwKey(pw,salt){const k=await crypto.subtle.importKey('raw',new Te
 async function allAttachments(){const out={...PH};if(db){const keys=await idb('readonly',s=>s.getAllKeys());for(const k of keys)if(String(k).startsWith('photo:'))out[k.slice(6)]=await idb('readonly',s=>s.get(k))}return out}
 function counts(st,photos){const chats=Object.values(st.chats||{});return {'人物':(st.roles||[]).length,'聊天记录':chats.reduce((a,c)=>a+c.length,0),'记忆':(st.memories||[]).length,'阶段总结':(st.summaries||[]).length,'世界书条目':(st.world||[]).length,'日程':(st.events||[]).length,'朋友圈':(st.moments||[]).length,'健康记录':['periods','water','records'].reduce((a,k)=>a+(st.health?.[k]?.length||0),0),'附件':Object.keys(photos||{}).length}}
 function missing(st,photos){const need=new Set([...(st.photos||[]).map(p=>p.id),...(st.media||[])]);for(const c of Object.values(st.chats||{}))for(const m of c)for(const id of [m.img,m.voice?.media,m.file?.media])if(id)need.add(id);for(const m of st.moments||[])for(const id of [...(m.imgs||[]),m.video])if(id)need.add(id);return [...need].filter(id=>!photos[id])}
-async function exportAll(pw){toast('正在打包…');try{
+async function exportAll(pw,zip){toast('正在打包…');try{
 const state=JSON.parse(JSON.stringify(S));const keys={api:state.api.key||'',web:state.web.key||''};state.api.key='';state.web.key='';
 const photos=JSON.parse(JSON.stringify(await allAttachments())),file={app:'ai-phone',format:2,created:new Date().toISOString(),manifest:{counts:counts(state,photos),attachments:Object.keys(photos),checksum:await sha(canon({state,photos}))},state,photos,extra:{fish:+localStorage.fish||0}};
 if(pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));file.secret={salt:b64(salt),iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await pwKey(pw,salt),new TextEncoder().encode(JSON.stringify(keys))))}}
-download(`霁川雾屿完整备份-${ymd(new Date())}-${pad(new Date().getHours())}${pad(new Date().getMinutes())}.json`,JSON.stringify(file));toast(pw?'备份已导出，API Key 已加密':'备份已导出（不含 API Key）')}catch(e){toast('导出失败：'+friendly(e))}}
+await saveBackup(`霁川雾屿完整备份-${ymd(new Date())}-${pad(new Date().getHours())}${pad(new Date().getMinutes())}`,JSON.stringify(file),zip);toast(pw?'备份已导出，API Key 已加密':'备份已导出（不含 API Key）')}catch(e){toast('导出失败：'+friendly(e))}}
 let incoming;
-async function readBackup(f){try{const d=JSON.parse(await f.text());if(d.part)return importPart(d);if(d.app!='ai-phone'||!d.state||!Array.isArray(d.state.roles))throw 0;
+async function readBackup(f){try{const d=JSON.parse(await backupText(f));if(d.part)return importPart(d);if(d.app!='ai-phone'||!d.state||!Array.isArray(d.state.roles))throw 0;
 const photos=d.photos||{};if(Object.entries(photos).some(([k,u])=>typeof u!='string'||!/^data:(image|audio|video|application|text)\/[^,]*;base64,[A-Za-z0-9+/=]*$/.test(u)))throw 0;
 const sum=d.manifest?.checksum,ok=sum?sum==await sha(canon({state:d.state,photos})):null,here=await allAttachments();
 incoming={d,photos,name:f.name,size:f.size,ok,miss:missing(d.state,photos),dup:d.state.roles.filter(r=>S.roles.includes(r)),clash:Object.keys(photos).filter(k=>here[k]&&here[k]!=photos[k]).length,unknown:Object.keys(d.state).filter(k=>!(k in DEF))};
@@ -1275,8 +1379,8 @@ for(const k of ['memories','summaries','world','events','moments'])list(k,S[k]);
 for(const k in x.couple||{})list.call(null,k,S.couple[k]||=[]);for(const k in x.couple||{})for(const item of x.couple[k])if(!S.couple[k].some(y=>y.id==item.id)){S.couple[k].push(item);n++}
 save();toast(`已添加 ${n} 项`);if(!$('#wx').hidden)wxBody()}],['取消',()=>{}]])}
 TITLES.data='数据管理中心';TITLES.import='导入前检查';
-PAGES.data=()=>card('全部数据备份',`<p>一个文件包含人物、聊天、图片语音视频文件、记忆库、世界书、日历、情侣空间、钱包、桌面与图标设置等全部数据。</p><label class="fl">备份密码（选填；填了才会把 API Key 加密放进备份）<input type="password" id="epw" autocomplete="new-password"></label>${btn('expAll','导出全部数据备份')}`)+
-card('导入备份',`<p>先检查、再确认。导入是完整恢复，不改写任何内容；导入前自动保留当前数据。</p><div class="grad filebtn">导入全部数据备份<input type="file" accept=".json,application/json" id="restore" aria-label="导入备份"></div>${btn('undoImport','撤销上一次导入','', 'soft')}`)+
+PAGES.data=()=>card('全部数据备份',`<p>一个文件包含人物、聊天、图片语音视频文件、记忆库、世界书、日历、情侣空间、钱包、桌面与图标设置等全部数据。</p><label class="fl">备份密码（选填；填了才会把 API Key 加密放进备份）<input type="password" id="epw" autocomplete="new-password"></label>${btn('expZip','导出 ZIP 备份（体积更小）','','grad')+btn('expAll','导出全部数据备份')}`)+
+card('导入备份',`<p>先检查、再确认。导入是完整恢复，不改写任何内容；导入前自动保留当前数据。</p><div class="grad filebtn">导入全部数据备份<input type="file" accept=".json,.zip,application/json,application/zip" id="restore" aria-label="导入备份"></div>${btn('undoImport','撤销上一次导入','', 'soft')}`)+
 card('分类导出',[['memory','记忆库'],['chat','聊天与人物'],['world','世界书'],['calendar','日历'],['couple','情侣空间'],['wallet','钱包']].map(([k,l])=>btn('expPart',l,k,'soft')).join('')+`<p>单个人物：</p>`+S.roles.map(r=>btn('expRole',esc(nameOf(r)),r,'soft')).join(''))+
 card('现在的数据',Object.entries(counts(S,PH)).map(([k,v])=>`<p class="kv"><span>${k}</span><b>${v}</b></p>`).join('')+'<p id="usage"></p>'+btn('persist','申请浏览器长期保存','','soft')+'<p>数据存在本机浏览器里。清除浏览器数据会丢失，请定期导出备份文件。</p>');
 PAGES.import=()=>{if(!incoming)return empty('请重新选择备份文件');const i=incoming,d=i.d,c=counts(d.state,i.photos),row2=(k,v)=>`<p class="kv"><span>${k}</span><b>${v}</b></p>`;
@@ -1315,9 +1419,9 @@ return e.repeat=='day'||e.repeat=='week'&&a.getDay()==b.getDay()||e.repeat=='mon
 const eventsOn=s=>S.events.filter(e=>occurs(e,s)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 let cur=new Date(),sel=ymd(new Date()),mode='月',calQ='';
 const under=d=>{const t=term(d),f=fest(d),l=lunar(d);return f||t||(l.endsWith('初一')?l.slice(0,-2):l.slice(-2))};
-const cell=(d,out)=>{const s=ymd(d),ev=eventsOn(s);return `<button data-a="pickDay" data-v="${s}" class="${out?'out':''} ${s==sel?'sel':''} ${s==ymd(new Date())?'today':''} ${fest(d)||term(d)?'fest':''}"><b>${d.getDate()}</b><small>${under(d)}</small><i>${ev.slice(0,3).map(e=>`<u style="background:${e.color}"></u>`).join('')}</i></button>`};
+const cell=(d,out)=>{const s=ymd(d),ev=eventsOn(s);return `<button data-a="pickDay" data-v="${s}" class="${out?'out':''} ${s==sel?'sel':''} ${s==ymd(new Date())?'today':''} ${fest(d)||term(d)?'fest':''}"><b>${d.getDate()}${holBadge(s)}</b><small>${under(d)}</small><i>${ev.slice(0,3).map(e=>`<u style="background:${e.color}"></u>`).join('')}</i></button>`};
 const evRow=(e,s)=>`<button class="ev" data-a="editEvent" data-v="${e.id}" style="border-color:${e.color}"><b class="${e.done.includes(s)?'struck':''}">${esc(e.title)}</b><small>${e.date!=s&&!e.repeat?e.date+' 起 · ':''}${e.time||'全天'}${e.endTime?'～'+e.endTime:''}${e.place?' · '+esc(e.place):''}${e.person?' · '+esc(nameOf(e.person)):''}${e.repeat?' · 重复':''}</small></button>`;
-function dayBlock(s){const d=day(s),l=eventsOn(s);return card(`${d.getMonth()+1}月${d.getDate()}日 周${'日一二三四五六'[d.getDay()]} · 农历${lunar(d)} ${term(d)} ${fest(d)}`,(l.map(e=>evRow(e,s)).join('')||'<p>这天还没有安排</p>')+btn('newEvent','＋ 添加行程',s))}
+function dayBlock(s){const d=day(s),l=eventsOn(s);return card(`${d.getMonth()+1}月${d.getDate()}日 周${'日一二三四五六'[d.getDay()]} · 农历${lunar(d)} ${term(d)} ${fest(d)}${holText(s)}`,(l.map(e=>evRow(e,s)).join('')||'<p>这天还没有安排</p>')+btn('newEvent','＋ 添加行程',s))}
 function monthGrid(y,m){const first=new Date(2000,0,1,12);first.setFullYear(y,m,1);const start=addDays(first,-first.getDay()),last=addDays(first,31);last.setDate(0);const n=Math.ceil((first.getDay()+last.getDate())/7)*7;return `<div class="wk">${[...'日一二三四五六'].map(x=>`<span>${x}</span>`).join('')}</div><div class="grid7">${Array.from({length:n},(_,i)=>{const d=addDays(start,i);return cell(d,d.getMonth()!=first.getMonth())}).join('')}</div>`}
 TITLES.cal='日历';TITLES.event='行程';
 PAGES.cal=()=>{const y=cur.getFullYear(),m=cur.getMonth();let h=`<div class="seg4">${['年','月','周','日','列表'].map(x=>chip('calMode',x,x==mode,x)).join('')}</div><div class="calhead"><button data-a="step" data-v="-12" aria-label="上一年">«</button><button data-a="step" data-v="-1" aria-label="上一个">‹</button><button data-a="jumpDate"><b>${y}年${mode=='年'?'':(m+1)+'月'}</b></button><button data-a="step" data-v="1" aria-label="下一个">›</button><button data-a="step" data-v="12" aria-label="下一年">»</button><button data-a="today">今天</button></div>`;
@@ -1369,13 +1473,13 @@ const WMO={0:'晴',1:'大部晴朗',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'
 let wx,wxErr='',city,found=[];
 const getJSON=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('天气服务返回错误 '+r.status);return r.json()};
 async function loadWeather(c){city=c;wxErr='';wx=null;if(view()[0]=='weather')wxBody();try{const q=`latitude=${c.lat}&longitude=${c.lon}&timezone=auto`;
-const [f,a]=await Promise.all([getJSON(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=7`),getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=us_aqi,pm2_5`).catch(()=>null)]);wx={f,a,at:Date.now()}}catch(e){wxErr=e.message.includes('天气')?e.message:'连不上天气服务，请检查网络'}if(view()[0]=='weather')wxBody()}
+const [f,a]=await Promise.all([getJSON(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset&forecast_days=7`),getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=us_aqi,pm2_5`).catch(()=>null)]);wx={f,a,at:Date.now()}}catch(e){wxErr=e.message.includes('天气')?e.message:'连不上天气服务，请检查网络'}if(view()[0]=='weather')wxBody()}
 TITLES.weather='天气';
 PAGES.weather=()=>{let h=card('',`<input id="cityq" placeholder="搜索城市（回车）" autocomplete="off">${found.map((c,i)=>btn('pickCity',esc(`${c.name} ${c.admin} ${c.country}`),i,'soft')).join('')}<div>${S.cities.map((c,i)=>chip('favCity',esc(c.name),city?.name==c.name,i)).join('')}</div>${btn('locate','用我现在的位置','','soft')}`);
 if(wxErr)return h+card('',`<p>${esc(wxErr)}</p>`);if(!city)return h+card('','<p>搜索一个城市，或使用定位。</p>');if(!wx)return h+card('','<p>正在获取…</p>');
 const c=wx.f.current,d=wx.f.daily,hr=wx.f.hourly,from=Math.max(0,hr.time.findIndex(t=>t>=c.time.slice(0,13))),t=c.apparent_temperature,rain=d.precipitation_probability_max[0];
 h+=card(esc(city.name),`<div class="center"><b class="bignum">${Math.round(c.temperature_2m)}℃</b><p>${WMO[c.weather_code]||''} · 体感 ${Math.round(t)}℃</p></div>${[['湿度',c.relative_humidity_2m+'%'],['风',`${'北 东北 东 东南 南 西南 西 西北'.split(' ')[Math.round(c.wind_direction_10m/45)%8]}风 ${c.wind_speed_10m} km/h`],['今日降雨概率',(rain??'—')+'%'],['空气质量（美标 AQI）',wx.a?`${wx.a.current.us_aqi}（PM2.5 ${wx.a.current.pm2_5}）`:'暂无'],['日出 / 日落',`${d.sunrise[0].slice(11)} / ${d.sunset[0].slice(11)}`]].map(([k,v])=>`<p class="kv"><span>${k}</span><b>${v}</b></p>`).join('')}${btn('addCity','收藏这个城市','','soft')}`)+
-card('逐小时',`<div class="hours">${hr.time.slice(from,from+24).map((x,i)=>`<span><small>${x.slice(11,13)}时</small><b>${Math.round(hr.temperature_2m[from+i])}°</b><small>${WMO[hr.weather_code[from+i]]||''}</small></span>`).join('')}</div>`)+
+weatherTips(wx.f)+card('逐小时',`<div class="hours">${hr.time.slice(from,from+24).map((x,i)=>`<span><small>${x.slice(11,13)}时</small><b>${Math.round(hr.temperature_2m[from+i])}°</b><small>${WMO[hr.weather_code[from+i]]||''}</small></span>`).join('')}</div>`)+
 card('未来 7 天',d.time.map((x,i)=>`<p class="kv"><span>${x.slice(5)}</span><span>${WMO[d.weather_code[i]]||''} ${d.precipitation_probability_max[i]??'—'}%</span><b>${Math.round(d.temperature_2m_min[i])}～${Math.round(d.temperature_2m_max[i])}℃</b></p>`).join(''))+
 card('建议',`<p>穿衣：${t<5?'厚羽绒服、围巾手套':t<12?'大衣或棉服':t<20?'薄外套或卫衣':t<27?'长袖或短袖加薄衫':'短袖，注意防晒补水'}</p><p>出行：${rain>=50?'降雨概率高，带伞':c.wind_speed_10m>35?'风大，注意高处物品':wx.a?.current.us_aqi>150?'空气较差，建议戴口罩':'适合出门'}</p>`)+`<p class="note2">数据来源：Open-Meteo.com · 更新于 ${when(wx.at)}。这个服务没有官方天气预警，预警请看气象部门。</p>`;return h};
 
@@ -1443,7 +1547,7 @@ PAGES.trash=()=>S.memTrash.map(m=>card(esc(nameOf(m.role)),`<p>${esc(m.content)}
 const wxEvent=e=>({id:uid('e'),title:'',content:'',kind:'日程',date:sel,time:'',endDate:sel,endTime:'',place:'',note:'',person:'',color:COLORS[0],remind:'10',custom:'',repeat:'',done:[],...e});
 function openEvent(e){draft=structuredClone(e);go2('event')}
 Object.assign(ACT,{
-backup:()=>go2('data'),data:()=>go2('data'),expAll:()=>exportAll($('#epw').value),expPart:v=>exportPart(v),expRole:v=>exportPart('role',v),doImport,
+backup:()=>go2('data'),data:()=>go2('data'),expAll:()=>exportAll($('#epw').value),expZip:()=>exportAll($('#epw').value,true),expPart:v=>exportPart(v),expRole:v=>exportPart('role',v),doImport,
 peek:()=>{const s=incoming.d.state;open('备份内容预览',s.roles.map(r=>`<p><b>${esc(r)}</b>：${(s.chats?.[r]||[]).length} 条消息，${(s.memories||[]).filter(m=>m.role==r).length} 条记忆<br><small>${esc((s.chats?.[r]||[]).at(-1)?.text||'')}</small></p>`).join('')+`<p>世界书：${esc((s.world||[]).map(e=>e.title).join('、')||'无')}</p><p>日程：${esc((s.events||[]).map(e=>e.title).join('、')||'无')}</p>`,{full:true})},
 undoImport:async()=>{const s=db&&await idb('readonly',x=>x.get('snapshot'));if(!s)return toast('没有可撤销的导入');sheet('用导入前的数据替换现在的数据？',[['确认撤销',async()=>{clearTimeout(saveTimer);await idb('readwrite',x=>x.put(s,'state'));db=null;location.reload()}],['取消',()=>{}]])},
 persist:async()=>{const ok=await navigator.storage?.persist?.();toast(ok?'已设为长期保存':'浏览器没有同意，请靠导出备份')},
@@ -1524,7 +1628,7 @@ wxBody=function(){if($('#wx').hidden)return;const [v,n]=view(),b=$('#wxb');
 if(v=='edit'){draft.mode||=n?'专业':'简约';if(draft.mode=='简约'){b.innerHTML=modeBar()+facePick()+field('名称','name','text','maxlength="12" placeholder="可不填"')+longField('性格和人设','custom','想怎么写就怎么写')+longField('人物背景','story')+pickField('关系','relation',RELATIONS)+field('自定义关系','relationText')+longField('其他补充','persona');return}
 bodyPrev();b.insertAdjacentHTML('afterbegin',modeBar());return}
 bodyPrev();
-if(v=='home'&&tab==3)b.insertAdjacentHTML('beforeend',`<button class="row1" data-a="assets"><i class="face tile" style="background:#8190d0">▦</i><span class="grow">我的素材库</span><span class="g">${S.assets.length||''} ›</span></button>`);
+if(v=='home'&&tab==3)b.insertAdjacentHTML('beforeend',`<button class="row1" data-a="assets">${tile('#8190d0','▦')}<span class="grow">我的素材库</span><span class="g">${S.assets.length||''} ›</span></button>`);
 if(v=='couple'&&S.coupleBg)b.style.cssText=bg(S.coupleBg)+';background-size:cover';
 if(v=='chat')paintChat(n)};
 const saveBase=ACT.saveContact;
@@ -1762,6 +1866,313 @@ const remove=()=>{if(!nav.length)nav=[['home']];deleteContact(n);if(S.love.role=
 if(!S.roles.includes(n)){if(S.love.role==n)S.love.role='';return done()}
 if(!S.chats[n]?.length&&!S.mem[n]?.length)return remove();
 sheet('删除默认联系人“阿屿”？和 TA 的聊天记录、记忆会一起删掉',[['删除阿屿',()=>{remove();toast('已删除')}],['保留',done]])}
+}
+
+/* ===== 外观（深色、字体、桌面贴纸）、文件管理、ZIP 备份、调休、天气提醒、视频画面 ===== */
+/* 2027 年放假调休：国办发明电〔2026〕10号 */
+const HOL={};
+{const span=(a,b,t,name)=>{for(let d=new Date(a+'T12:00:00');d.toLocaleDateString('sv')<=b;d.setDate(d.getDate()+1))HOL[d.toLocaleDateString('sv')]={t,name}};
+span('2027-01-01','2027-01-03','休','元旦');span('2027-02-05','2027-02-13','休','春节');span('2027-04-03','2027-04-05','休','清明节');span('2027-05-01','2027-05-05','休','劳动节');span('2027-06-09','2027-06-09','休','端午节');span('2027-09-15','2027-09-15','休','中秋节');span('2027-10-01','2027-10-07','休','国庆节');
+for(const [d,n] of [['01-31','春节'],['02-14','春节'],['05-08','劳动节'],['09-26','国庆节'],['10-09','国庆节']])HOL['2027-'+d]={t:'班',name:n}}
+const holBadge=s=>HOL[s]?`<sup class="hol ${HOL[s].t=='班'?'work':''}">${HOL[s].t}</sup>`:'';
+const holText=s=>HOL[s]?` · ${HOL[s].name}${HOL[s].t=='休'?'放假':'调休上班'}`:'';
+
+/* 天气提醒：按预报数值推算，不是气象台预警 */
+function weatherTips(f){const d=f.daily,t=[],day=i=>['今天','明天','后天'][i];
+for(let i=0;i<3&&i<d.time.length;i++){const c=d.weather_code[i],hi=d.temperature_2m_max[i],lo=d.temperature_2m_min[i];
+if([95,96,99].includes(c))t.push(day(i)+'可能有雷暴，少在户外停留');
+if([65,82].includes(c))t.push(day(i)+'降雨较强，注意积水');
+if([66,67].includes(c))t.push(day(i)+'有冻雨，路面易结冰');
+if([75,86].includes(c))t.push(day(i)+'降雪较大，出行留意');
+if(hi>=35)t.push(`${day(i)}最高 ${Math.round(hi)}℃，注意防暑`);
+if(lo<=-5)t.push(`${day(i)}最低 ${Math.round(lo)}℃，注意防冻`);
+if(d.wind_speed_10m_max?.[i]>=39)t.push(day(i)+'风力较大');
+if(i&&d.temperature_2m_max[i-1]-hi>=8)t.push(`${day(i)}比前一天降温约 ${Math.round(d.temperature_2m_max[i-1]-hi)}℃`)}
+return `<section class="card"><h3>天气提醒</h3>${t.map(x=>`<p>⚠ ${x}</p>`).join('')||'<p>近三天预报里没有明显的恶劣天气。</p>'}<p class="note2">按 Open-Meteo 预报自动推算，不是气象台发布的预警。</p></section>`}
+
+/* ZIP：单个 backup.json，优先压缩 */
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n>>>0});
+const crc32=u=>{let c=-1;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^c>>>8;return (c^-1)>>>0};
+const pipe=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
+async function zipOne(name,text){const raw=new TextEncoder().encode(text),method=window.CompressionStream?8:0,data=method?await pipe(raw,new CompressionStream('deflate-raw')):raw,n=new TextEncoder().encode(name),crc=crc32(raw);
+const rec=(len,fill)=>{const b=new Uint8Array(len),v=new DataView(b.buffer);fill((o,x)=>v.setUint16(o,x,true),(o,x)=>v.setUint32(o,x,true));return b};
+const local=rec(30,(w,l)=>{l(0,0x04034b50);w(4,20);w(6,0x800);w(8,method);w(12,33);l(14,crc);l(18,data.length);l(22,raw.length);w(26,n.length)});
+const central=rec(46,(w,l)=>{l(0,0x02014b50);w(4,20);w(6,20);w(8,0x800);w(10,method);w(14,33);l(16,crc);l(20,data.length);l(24,raw.length);w(28,n.length)});
+const end=rec(22,(w,l)=>{l(0,0x06054b50);w(8,1);w(10,1);l(12,46+n.length);l(16,30+n.length+data.length)});
+return new Blob([local,n,data,central,n,end],{type:'application/zip'})}
+async function backupText(f){const u=new Uint8Array(await f.arrayBuffer());if(!(u[0]==80&&u[1]==75))return new TextDecoder().decode(u);
+const v=new DataView(u.buffer);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw 0;
+let c=v.getUint32(e+16,true);for(let i=0,n=v.getUint16(e+10,true);i<n;i++){const method=v.getUint16(c+10,true),size=v.getUint32(c+20,true),nl=v.getUint16(c+28,true),off=v.getUint32(c+42,true),name=new TextDecoder().decode(u.subarray(c+46,c+46+nl));
+if(name.endsWith('.json')){const start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),data=u.subarray(start,start+size),out=method==8?await pipe(data,new DecompressionStream('deflate-raw')):method==0?data:null;if(!out||crc32(out)!=v.getUint32(c+16,true))throw 0;return new TextDecoder().decode(out)}
+c+=46+nl+v.getUint16(c+30,true)+v.getUint16(c+32,true)}throw 0}
+async function saveBackup(name,text,zip){const blob=zip?await zipOne('backup.json',text):new Blob([text],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+(zip?'.zip':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+
+{
+const card=(t,h)=>`<section class="card">${t?`<h3>${t}</h3>`:''}${h}</section>`,btn=(a,l,v='',c='soft')=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}">${l}</button>`;
+const goPage=v=>{close();if($('#wx').hidden){nav=[[v]];$('#wx').hidden=false;$('#wxb').scrollTop=0;wxDraw()}else go2(v)};
+const size=n=>n<1048576?Math.ceil(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
+DEF.theme='light';S.theme='light';DEF.font={kind:'',media:'',name:''};S.font=structuredClone(DEF.font);DEF.deco=[];S.deco=[];
+
+/* ---------- 深色与字体 ---------- */
+const dark=matchMedia('(prefers-color-scheme:dark)');
+const FONTS={serif:'serif',mono:'monospace',cursive:'cursive'};
+let styleKey='';
+function applyStyle(){document.documentElement.classList.toggle('dark',S.theme=='dark'||S.theme=='auto'&&dark.matches);
+const f=S.font,data=f.kind=='custom'?PH[f.media]:'',key=f.kind+f.media+!!data;if(key==styleKey)return;styleKey=key;
+let st=$('#fontstyle');if(!st){st=document.createElement('style');st.id='fontstyle';document.head.append(st)}
+const fam=data?"'userfont',sans-serif":FONTS[f.kind]||'';
+st.textContent=(data?`@font-face{font-family:'userfont';src:url(${data})}`:'')+(fam?`#phone,#phone *{font-family:${fam}!important}`:'')}
+dark.addEventListener?.('change',applyStyle);
+
+/* ---------- 桌面贴纸 ---------- */
+const decoSrc=d=>PH[d.media]||'';
+function drawDeco(){const pages=$$('.page');pages.forEach(p=>p.querySelectorAll('.deco').forEach(e=>e.remove()));
+for(const d of S.deco){const p=pages[d.page],src=decoSrc(d);if(!p||!src)continue;const i=document.createElement('img');i.className='deco';i.alt='';i.src=src;
+i.style.cssText=`left:${d.x}%;top:${d.y/100*p.clientHeight}px;width:${d.w}%;transform:translate(-50%,-50%) rotate(${d.r}deg)`;p.append(i)}}
+const renderBase=render;
+render=function(){renderBase();if(drag)return;applyStyle();drawDeco()};
+function addDeco(media){if(S.deco.length>=12)return toast('最多贴 12 个');const d={id:uid('d'),media,page:0,x:50,y:50,w:25,r:0};S.deco.push(d);save();deco=d.id;goPage('decoedit')}
+let deco;
+TITLES.look2='外观';TITLES.decoedit='调整贴纸';
+PAGES.look2=()=>card('深色模式',`<div class="pills">${[['light','浅色'],['dark','深色'],['auto','跟随手机']].map(([k,l])=>chip('theme',l,S.theme==k,k)).join('')}</div><p class="note2">深色只作用于各 App 页面和弹窗，桌面和壁纸保持原样。</p>`)+
+card('字体',`<div class="pills">${[['','默认'],['serif','衬线'],['mono','等宽'],['cursive','手写风']].map(([k,l])=>chip('fontKind',l,S.font.kind==k,k)).join('')}${S.font.media?chip('fontKind','我的：'+esc(S.font.name),S.font.kind=='custom','custom'):''}</div><div class="soft filebtn">导入字体文件（ttf / otf / woff）<input type="file" id="fontin" accept=".ttf,.otf,.woff,.woff2" aria-label="导入字体"></div><p class="note2">内置几种的实际样子取决于手机自带字体，有的手机看不出区别。想换成指定字体请导入字体文件。</p>`)+
+card('桌面贴纸',`${S.deco.map((d,i)=>`<div class="hrow"><p>${decoSrc(d)?`<img class="dthumb" src="${decoSrc(d)}" alt="">`:''}第${d.page+1}页 贴纸${i+1}</p><p>${btn('decoEdit','调整',d.id)}${btn('decoDel','移除',d.id)}</p></div>`).join('')}<div class="grad filebtn">从手机选图片贴到桌面<input type="file" accept="image/*" id="decoin" aria-label="贴纸图片"></div>${S.assets.length?btn('decoPick','从素材库选'):''}<p class="note2">贴纸不会挡住图标点击，也不会改变原来的布局。</p>`);
+const range=(l,k,min,max,d)=>`<label class="fl">${l}<input type="range" data-deco="${k}" min="${min}" max="${max}" value="${d[k]}"></label>`;
+PAGES.decoedit=()=>{const d=S.deco.find(x=>x.id==deco);if(!d)return card('','<p>这个贴纸已移除</p>');
+return card('',`<div class="dprev">${decoSrc(d)?`<img src="${decoSrc(d)}" alt="">`:''}</div><div class="pills">${[0,1].map(p=>chip('decoPage','第'+(p+1)+'页',d.page==p,p)).join('')}</div>${range('左右位置','x',0,100,d)}${range('上下位置','y',0,100,d)}${range('大小','w',8,80,d)}${range('旋转','r',-180,180,d)}${btn('decoSee','回桌面看看','','grad')}`)};
+
+/* ---------- 文件管理 ---------- */
+let files=null,ffilter='全部';
+async function scanFiles(){files=[];if(!db){return}const keys=(await idb('readonly',s=>s.getAllKeys())).filter(k=>String(k).startsWith('photo:'));
+const strip=o=>JSON.stringify(o?{...o,media:[]}:''),now=strip(S),snap=strip(await idb('readonly',s=>s.get('snapshot')));
+for(const k of keys){const id=k.slice(6),u=await idb('readonly',s=>s.get(k));if(typeof u!='string')continue;
+const mime=u.slice(5,u.indexOf(';')),kind=S.font.media==id?'字体':mime.startsWith('image')?'图片':mime.startsWith('audio')?'音频':mime.startsWith('video')?'视频':'其他';
+const song=S.music.songs.find(s=>s.id==id),asset=S.assets.find(a=>a.id==id),photo=S.photos.some(p=>p.id==id);
+const use=song?'歌曲：'+song.name:asset?'素材：'+asset.name:photo?'相册':S.font.media==id?'字体：'+S.font.name:now.includes(id)?'聊天或其他功能在用':snap.includes(id)?'撤销导入时还需要':'';
+files.push({id,kind,use,bytes:Math.round((u.length-u.indexOf(',')-1)*.75)})}
+files.sort((a,b)=>b.bytes-a.bytes)}
+const openFiles=async()=>{files=null;goPage('files');await scanFiles();if(view()[0]=='files')wxBody()};
+TITLES.files='文件管理';
+PAGES.files=()=>{if(!files)return card('','<p>正在读取…</p>');const l=files.filter(f=>ffilter=='全部'||ffilter=='未使用'&&!f.use||f.kind==ffilter),free=files.filter(f=>!f.use);
+return card('',`<p class="kv"><span>共 ${files.length} 个文件</span><b>${size(files.reduce((a,f)=>a+f.bytes,0))}</b></p><div class="pills">${['全部','图片','音频','视频','字体','其他','未使用'].map(x=>chip('ffilter',x,ffilter==x,x)).join('')}</div>${free.length?btn('fClean',`清理未使用的 ${free.length} 个`,'','grad'):''}`)+
+card('',l.slice(0,100).map(f=>`<div class="hrow"><p><b>${f.kind} · ${size(f.bytes)}</b><br>${esc(f.use||'未使用')}</p><p>${btn('fSave','存到手机',f.id)}${f.use?'':btn('fDel','删除',f.id)}</p></div>`).join('')||'<p>没有文件</p>')+(l.length>100?card('',`<p>只列出最大的 100 个。</p>`):'')};
+async function removeFiles(ids){for(const id of ids){await idb('readwrite',s=>s.delete('photo:'+id));delete PH[id];S.media=S.media.filter(m=>m!=id)}save();await scanFiles();wxBody();toast('已删除 '+ids.length+' 个文件')}
+
+/* ---------- 视频：抽取画面发给 AI ---------- */
+async function grabFrames(file,n=4){const v=document.createElement('video'),url=URL.createObjectURL(file);v.muted=true;v.playsInline=true;v.preload='auto';
+const wait=ev=>new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('读取超时')),12000);v.addEventListener(ev,()=>{clearTimeout(t);ok()},{once:true});v.addEventListener('error',()=>{clearTimeout(t);no(Error('无法解码'))},{once:true})});
+try{v.src=url;await wait('loadeddata');const dur=isFinite(v.duration)?v.duration:0,out=[],c=document.createElement('canvas'),k=Math.min(1,768/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k)||1;c.height=Math.round(v.videoHeight*k)||1;
+for(let i=0;i<(dur?n:1);i++){if(dur){const p=wait('seeked');v.currentTime=dur*(i+.5)/n;await p}c.getContext('2d').drawImage(v,0,0,c.width,c.height);out.push(c.toDataURL('image/jpeg',.75))}
+return {out,dur}}finally{v.removeAttribute('src');URL.revokeObjectURL(url)}}
+async function sendVideo(file){const r=view()[1];if(!db)return toast('当前环境无法保存');toast('正在截取画面…');
+try{const {out,dur}=await grabFrames(file),ids=[];for(const u of out)ids.push(await addMedia(u));$('#panel').hidden=true;
+pushMsg(r,{me:true,img:ids[0],vid:{frames:ids,dur:Math.round(dur)}});toast(`已发送 ${ids.length} 张画面（不含声音）`);autoReply(r)}catch{toast('这个视频打不开，换 mp4 试试')}}
+const historyBase=history;
+history=function(r,list){const msgs=historyBase(r,list),src=list.filter(m=>!m.sys),last=src.filter(m=>m.vid&&!m.recalled).at(-1);
+src.forEach((m,i)=>{if(!m.vid||m.recalled||!msgs[i])return;const pics=m.vid.frames.filter(id=>PH[id]);
+msgs[i]={role:'user',content:m==last&&pics.length?[{type:'text',text:`（发来一个约 ${m.vid.dur} 秒的视频，下面是按时间顺序截取的 ${pics.length} 张画面。你听不到声音，画面之间发生了什么也看不到，不要编造。）`},...pics.map(id=>({type:'image_url',image_url:{url:PH[id]}}))]:'（之前发过一个视频）'}});return msgs};
+const panelBase=panel;
+panel=function(kind){panelBase(kind);const p=$('#panel');if(kind=='more'&&!p.hidden&&!$('#vidin'))p.insertAdjacentHTML('beforeend','<div class="cell">🎬<small>视频画面</small><input type="file" accept="video/*" id="vidin" aria-label="发视频"></div>')};
+
+/* ---------- 入口、页面绘制 ---------- */
+const drawPrev=wxDraw;
+wxDraw=function(){drawPrev();const [v,n]=view();$('#wx').dataset.tab=tab;$('#wx').classList.toggle('hasbg',v=='chat'&&!!$('#wxb').style.backgroundImage);
+if(TITLES[v]&&['look2','decoedit','files'].includes(v))head(TITLES[v])};
+const settingsPrev=settings;
+const entry=()=>{$('#body').insertAdjacentHTML('afterbegin','<button class="btn" id="s-look" style="margin-top:6px">🌙 深色模式 · 字体 · 桌面贴纸</button><button class="btn" id="s-files" style="margin-top:6px">📁 文件管理</button>');$('#s-look').onclick=()=>goPage('look2');$('#s-files').onclick=openFiles};
+settings=()=>{settingsPrev();entry()};
+Object.assign(ACT,{
+theme:v=>{S.theme=v;save();wxBody()},fontKind:v=>{S.font.kind=v;save();wxBody()},
+decoPick:()=>{const l=S.assets.filter(a=>PH[a.id]?.startsWith('data:image'));if(!l.length)return toast('素材库里还没有图片');
+open('选一个素材',`<div class="dgrid">${l.map(a=>`<button data-d="${a.id}"><img src="${PH[a.id]}" alt="${esc(a.name)}"></button>`).join('')}</div>`);$$('[data-d]').forEach(b=>b.onclick=()=>{close();addDeco(b.dataset.d)})},
+decoEdit:v=>{deco=v;go2('decoedit')},decoDel:v=>{S.deco=S.deco.filter(d=>d.id!=v);save();wxBody()},
+decoPage:v=>{const d=S.deco.find(x=>x.id==deco);d.page=+v;save();wxBody()},
+decoSee:()=>{const d=S.deco.find(x=>x.id==deco);$('#wx').hidden=true;nav=[];go(d?.page||0);setTimeout(render,50)},
+ffilter:v=>{ffilter=v;wxBody()},fDel:v=>sheet('删除这个文件？删除后不能恢复',[['确认删除',()=>removeFiles([v])],['取消',()=>{}]]),
+fClean:()=>sheet('清理所有没有任何功能在用的文件？',[['确认清理',()=>removeFiles(files.filter(f=>!f.use).map(f=>f.id))],['取消',()=>{}]]),
+fSave:async v=>{const u=await idb('readonly',s=>s.get('photo:'+v)),mime=u.slice(5,u.indexOf(';')),a=document.createElement('a'),ext={'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp','audio/mpeg':'mp3','audio/mp4':'m4a','audio/webm':'webm','video/mp4':'mp4'}[mime];a.href=u;a.download=(S.music.songs.find(s=>s.id==v)?.name||v)+(ext?'.'+ext:'');a.click()}});
+$('#wx').addEventListener('input',e=>{const t=e.target;if(!t.dataset.deco)return;const d=S.deco.find(x=>x.id==deco);d[t.dataset.deco]=+t.value;save()});
+$('#wx').addEventListener('change',async e=>{const t=e.target,f=t.files?.[0];if(!f)return;
+if(t.id=='vidin')sendVideo(f);
+if(t.id=='decoin')try{const png=/png|gif|webp/.test(f.type),img=await createImageBitmap(f),k=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);addDeco(await addMedia(png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85)))}catch{toast('这张图片无法读取')}
+if(t.id=='fontin'){if(f.size>8e6)return toast('字体文件超过 8MB，太大了');if(!db)return toast('当前环境无法保存');
+try{await new FontFace('probe',await f.arrayBuffer()).load();const data=await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok('data:application/octet-stream;base64,'+r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+S.font={kind:'custom',media:await addMedia(data),name:f.name.replace(/\.\w+$/,'').slice(0,20)};save();wxBody();toast('字体已应用')}catch{toast('这个字体文件无法使用')}}});
+const loadedPrev=afterLoad;
+afterLoad=async()=>{await loadedPrev();for(const id of [S.font.media,...S.deco.map(d=>d.media)])if(id&&!PH[id]&&db)PH[id]=await idb('readonly',s=>s.get('photo:'+id));render()};
+}
+
+/* ===== 自己画的壁纸、头像（SVG，固定随机种子） ===== */
+const svgURL=(w,h,body)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29');
+const seeded=n=>()=>(n=(n*16807)%2147483647)/2147483647;
+const grad=(id,stops)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+function branch(R,x,y,a,len,w,depth,color,tip){if(depth<=0||w<.4)return '';const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;
+let s=`<path d="M${x|0} ${y|0}Q${(x+x2)/2+(R()-.5)*len*.5|0} ${(y+y2)/2+(R()-.5)*len*.5|0} ${x2|0} ${y2|0}" stroke="${color}" stroke-width="${w.toFixed(1)}" fill="none" stroke-linecap="round"/>`;
+if(tip&&depth<4)for(let i=0;i<3;i++)s+=`<circle cx="${x2+(R()-.5)*30|0}" cy="${y2+(R()-.5)*24|0}" r="${(2+R()*tip[1]).toFixed(1)}" fill="${tip[0]}" opacity="${(.45+R()*.5).toFixed(2)}"/>`;
+for(let i=0;i<(depth>4?3:2);i++)s+=branch(R,x2,y2,a+(R()-.5)*1.5,len*(.68+R()*.16),w*.62,depth-1,color,tip);return s}
+const flakes=(R,n,w,h,c)=>Array.from({length:n},()=>`<circle cx="${R()*w|0}" cy="${R()*h|0}" r="${(1+R()*3).toFixed(1)}" fill="${c}" opacity="${(.2+R()*.6).toFixed(2)}"/>`).join('');
+const hill=(y,c,o,k,w=720)=>`<path d="M0 ${y}Q${w*.25} ${y-k} ${w*.5} ${y}T${w} ${y-k/3}V1560H0Z" fill="${c}" opacity="${o}"/>`;
+const lazy=f=>{let v;return ()=>v??=f()};
+const full=(stops,inner)=>svgURL(720,1560,`<defs>${grad('g',stops)}</defs><rect width="720" height="1560" fill="url(#g)"/>${inner}`);
+const WALLS={
+ink:['水墨雪枝',lazy(()=>{const R=seeded(7),half=branch(R,-30,470,-.55,190,30,7,'#3b3d42',['#fff',9])+branch(R,760,40,2.9,120,12,5,'#77797f',['#fff',6]);
+return full(['#ffffff','#e9eaec','#ffffff'],half+`<g transform="rotate(180 360 780)">${half}</g>`+[640,720,800,880].map((y,i)=>hill(y,'#b9bcc2',.13,40+i*12)).join('')+flakes(R,150,720,1560,'#c4c8cf'))})],
+sakura:['樱落',lazy(()=>{const R=seeded(21);return full(['#fde8ef','#fdf6f7','#f7e3ee'],branch(R,760,200,3.45,190,20,6,'#8b6b6e',['#f6a9c0',11])+branch(R,-20,1500,-.8,150,16,6,'#8b6b6e',['#f7b8cb',10])+flakes(R,70,720,1560,'#f29bb6'))})],
+night:['星夜',lazy(()=>{const R=seeded(5);return full(['#0f1633','#27315c','#4a4f7d'],flakes(R,220,720,1100,'#fff')+'<circle cx="540" cy="260" r="74" fill="#f8f0cf"/><circle cx="570" cy="236" r="66" fill="#1b244a"/>'+hill(1250,'#1c2346',1,90)+hill(1380,'#111736',1,60)+branch(R,90,1420,-1.55,90,12,6,'#0b0f24'))})],
+cream:['奶油',lazy(()=>{const R=seeded(9);return full(['#fbf3e4','#f6ead6'],'<circle cx="590" cy="250" r="190" fill="#f3d9b1" opacity=".55"/><circle cx="90" cy="1250" r="260" fill="#e9c9a6" opacity=".35"/>'+flakes(R,60,720,1560,'#d9b98c'))})],
+mint:['薄荷山',lazy(()=>full(['#e4f5ee','#f7fbf6'],'<circle cx="160" cy="330" r="80" fill="#fff" opacity=".9"/>'+hill(1000,'#b9dfd0',.7,150)+hill(1180,'#8fcab6',.7,110)+hill(1360,'#6bb29c',.75,90)))],
+mist:['晨雾',lazy(()=>{const R=seeded(33);return full(['#d9e2ea','#f3f1ee','#dfe5e8'],[900,1010,1130,1270,1420].map((y,i)=>hill(y,'#6f8294',.12+i*.07,70+i*9)).join('')+branch(R,-20,300,-.3,130,13,6,'#4c5866'))})]};
+const face2=(bgc,inner)=>svgURL(200,200,`<rect width="200" height="200" fill="${bgc}"/>${inner}`);
+const FACES={
+'月牙':face2('#26305a','<circle cx="105" cy="100" r="52" fill="#f8efc8"/><circle cx="128" cy="84" r="46" fill="#26305a"/><circle cx="55" cy="55" r="4" fill="#fff"/><circle cx="158" cy="150" r="3" fill="#fff"/>'),
+'雪枝':lazy(()=>face2('#eef0f3',branch(seeded(4),-10,190,-.75,55,9,6,'#2f3238',['#fff',5]))),
+'樱花':face2('#fde6ee',[0,72,144,216,288].map(a=>`<ellipse cx="100" cy="62" rx="24" ry="40" fill="#f59ab7" transform="rotate(${a} 100 100)"/>`).join('')+'<circle cx="100" cy="100" r="16" fill="#ffe39a"/>'),
+'远山':face2('#dceaf2','<circle cx="140" cy="60" r="22" fill="#fff"/><path d="M0 170L70 70L120 140L150 100L200 170V200H0Z" fill="#6f8ea6"/>'),
+'云朵':face2('#9ec7f0','<g fill="#fff"><circle cx="75" cy="112" r="32"/><circle cx="112" cy="94" r="42"/><circle cx="142" cy="118" r="28"/><rect x="60" y="112" width="95" height="34" rx="17"/></g>'),
+'小猫':face2('#f7d9b8','<path d="M50 85L55 35L88 62Q100 58 112 62L145 35L150 85Q165 140 100 155Q35 140 50 85Z" fill="#4a3f3a"/><circle cx="78" cy="100" r="7" fill="#ffd66b"/><circle cx="122" cy="100" r="7" fill="#ffd66b"/><path d="M92 120q8 8 16 0" stroke="#f7d9b8" stroke-width="4" fill="none"/>'),
+'海浪':face2('#f4efe3','<circle cx="100" cy="72" r="28" fill="#f29c6b"/><path d="M0 120q25-24 50 0t50 0t50 0t50 0V200H0Z" fill="#5d9fc4"/><path d="M0 150q25-22 50 0t50 0t50 0t50 0V200H0Z" fill="#2f6f9b"/>'),
+'星星':face2('#5b5390','<path d="M100 40L116 80L160 84L126 112L137 155L100 132L63 155L74 112L40 84L84 80Z" fill="#ffe28a"/>')};
+const artOf=x=>typeof x=='function'?x():x;
+const wallURL=k=>WALLS[k]?WALLS[k][1]():'';
+/* ===== 主题与图标、仿微信聊天、聊天设置、拉黑、自己换头像、双方日记 ===== */
+{
+const card=(t,h)=>`<section class="card">${t?`<h3>${t}</h3>`:''}${h}</section>`,btn=(a,l,v='',c='soft')=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}">${l}</button>`;
+DEF.skin={theme:'',icons:'',wx:'light',accent:''};S.skin=structuredClone(DEF.skin);DEF.roleDiary={};S.roleDiary={};
+const ic=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+
+/* ---------- 主题与图标 ---------- */
+const THEMES={'':['冬日窗景','#4d5a8a','#8190d0',''],ink:['水墨雪枝','#3f4249','#6d7078','ink'],sakura:['樱花','#9a5a70','#e58aa6','white'],night:['星夜','#e8e9f7','#6f78c4','night'],cream:['奶油','#8a6b4a','#c79c6b','white'],mint:['薄荷','#35705e','#55ab8e','white'],mist:['晨雾','#4c5866','#71879b','ink']};
+const ICONSETS={'':'磨砂玻璃',white:'纯白',ink:'黑白水墨',macaron:'马卡龙',night:'深色',bare:'无底板'};
+function applySkin(){const p=$('#phone');p.dataset.icons=S.skin.icons||'';p.dataset.theme=S.skin.theme||'';
+const t=THEMES[S.skin.theme]||THEMES[''];document.documentElement.style.setProperty('--accent',t[2])}
+const renderPrev=render;render=function(){renderPrev();if(!drag)applySkin()};
+const preview=(k,url)=>`<button data-a="setTheme" data-v="${k}" class="tcard ${S.skin.theme==k?'on':''}"><i style="${url?bg(url):'background:linear-gradient(#b9c6ee,#f3dbe9)'}"></i><small>${THEMES[k][0]}</small></button>`;
+TITLES.themes='主题与图标';
+PAGES.themes=()=>card('整套主题（我画的）',`<div class="tgrid">${Object.keys(THEMES).map(k=>preview(k,wallURL(k))).join('')}</div><p class="note2">换主题会同时换壁纸、字色和图标风格。想用自己的图片，回“美化”里上传壁纸。</p>`)+
+card('图标风格',`<div class="pills">${Object.entries(ICONSETS).map(([k,l])=>chip('setIcons',l,S.skin.icons==k,k)).join('')}</div><div class="iprev">${['chat','weather','calendar','music'].map(id=>`<span class="item"><span class="ico">${S.icons[id]?`<img src="${esc(AS(S.icons[id]))}" alt="">`:`<svg viewBox="0 0 24 24">${P[ICON[id]||id]||P.note}</svg>`}</span></span>`).join('')}</div>`)+
+card('微信主题',`<div class="pills">${[['light','经典浅色'],['dark','经典深色'],['sakura','樱花粉'],['mint','薄荷绿'],['ink','水墨灰']].map(([k,l])=>chip('setWx',l,S.skin.wx==k,k)).join('')}</div>`)+
+card('微信聊天背景（全部聊天）',`<div class="tgrid">${Object.entries(WALLS).map(([k,[l]])=>`<button class="tcard ${S.opts.bg==wallURL(k)?'on':''}" data-a="setWxBg" data-v="${k}"><i style="${bg(wallURL(k))}"></i><small>${l}</small></button>`).join('')}</div>${btn('setWxBg','不用背景','')}<p class="note2">单独设过背景的聊天不受影响。</p>`);
+const beautyPrev=beauty;
+beauty=()=>{beautyPrev();$('#body').insertAdjacentHTML('afterbegin','<button class="btn main" id="s-theme">🎨 主题 · 图标风格 · 微信皮肤</button>');$('#s-theme').onclick=()=>goPage('themes')};
+const goPage=v=>{close();if($('#wx').hidden){nav=[[v]];$('#wx').hidden=false;$('#wxb').scrollTop=0;wxDraw()}else go2(v)};
+
+/* ---------- 仿微信聊天页 ---------- */
+const BAR={voice:'<circle cx="12" cy="12" r="10"/><path d="M9.5 10.5a2.2 2.2 0 010 3M12 8.500a5 5 0 010 7M14.500 6.800a7.500 7.500 0 010 10.400"/>',emoji:'<circle cx="12" cy="12" r="10"/><path d="M7 13.500c1 2.600 3 3.800 5 3.800s4-1.2 5-3.8zM8.500 9h.1M15.500 9h.1"/>',more:'<circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/>'};
+const PI={相册:'<rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="8.500" cy="9.500" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4.500 4"/>',拍摄:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',位置:'<path d="M12 21s7-6.200 7-11.500a7 7 0 10-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',语音:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0013 0M12 17.500V21"/>',文件:'<path d="M3 7h6l2 2.500h10V19H3z"/>',语音通话:'<path d="M6 3l4 1 1 4-2.500 2a13 13 0 005.500 5.500l2-2.500 4 1 1 4c0 1.500-1.500 3-3 3C10 21 3 14 3 6c0-1.500 1.500-3 3-3z"/>',视频通话:'<rect x="3" y="6" width="13" height="12" rx="2.500"/><path d="M16 11l5-3v8l-5-3z"/>',红包:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7c3 4 11 4 14 0"/><circle cx="12" cy="11" r="2"/>',转账:'<path d="M4 9h15l-4-4M20 15H5l4 4"/>',视频画面:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',让TA回复:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10.500h.1M12 10.500h.1M16 10.500h.1"/>'};
+const panelPrev=panel;
+panel=function(kind){panelPrev(kind);const p=$('#panel');p.classList.toggle('plus',kind=='more');if(kind!='more'||p.hidden)return;
+if(!p.querySelector('[data-a=gen]'))p.insertAdjacentHTML('beforeend','<button data-a="gen">💬<small>让TA回复</small></button>');
+for(const el of p.children){const s=el.querySelector('small'),t=el.firstChild;if(!s||t.nodeType!=3)continue;const d=PI[s.textContent.trim()];if(!d)continue;t.remove();el.insertAdjacentHTML('afterbegin',`<i class="pi">${ic(d)}</i>`)}};
+const drawPrev=drawMsgs;
+drawMsgs=function(){drawPrev();const [v,r]=view();if(v!='chat')return;
+for(const p of $$('#wxb>p.when'))if(/正在/.test(p.textContent))p.remove();
+const h=$('#wxh h1');if(h)h.textContent=busy[r]?(busy[r].searching?'正在搜索资料…':'对方正在输入…'):isG(r)?`${nameOf(r)}(${who(r).members.length+1})`:nameOf(r);
+const list=S.chats[r]||[];for(const el of $$('#wxb .mbody')){const m=list[+el.dataset.v];if(m?.failed)el.insertAdjacentHTML('afterbegin','<b class="fail" aria-label="被拒收">!</b>')}};
+const wxViews=['home','chat','chatinfo','contact','addfriend','search','tags','settings','memory','favs','edit','moments','profile'];
+const drawBase=wxDraw;
+wxDraw=function(){drawBase();const [v,n]=view(),w=$('#wx');
+const inWx=wxViews.includes(v)&&!(v=='memory'&&!n);w.dataset.wx=inWx?S.skin.wx:'';w.classList.toggle('autoon',!!S.opts.auto);
+if(v=='chat'){for(const b of $$('#wxf .ibar .round')){const k=b.dataset.a;if(BAR[k])b.innerHTML=ic(BAR[k])}
+if(S.opts.bg&&!who(n).bg)$('#wxb').style.cssText=bg(S.opts.bg);
+w.classList.toggle('hasbg',!!$('#wxb').style.backgroundImage);
+const un=unreadAll(),back=$('#wxh [data-a=back]');if(back&&un)back.insertAdjacentHTML('beforeend',`<span class="ucount">${un>99?'99+':un}</span>`);drawMsgs()}
+if(['themes'].includes(v))head(TITLES[v])};
+
+/* ---------- 拉黑 ---------- */
+const sys=(r,text)=>{(S.chats[r]??=[]).push({me:false,sys:true,text,t:Date.now()});save();if(view()[0]=='chat'&&view()[1]==r)drawMsgs()};
+window.onBlock=(r,v)=>{const c=who(r);if(v=='block'&&!c.blockMe&&!c.iBlock){c.blockMe=true;sys(r,`${nameOf(r)} 把你拉黑了`)}else if(v=='unblock'&&c.blockMe){c.blockMe=false;sys(r,`${nameOf(r)} 把你移出了黑名单`)}};
+const pushPrev=pushMsg;
+pushMsg=function(r,m){if(!isG(r)&&S.roles.includes(r)&&!m.sys){const c=who(r),mine=m.me&&c.blockMe,theirs=!m.me&&c.iBlock;
+if(mine||theirs){pushPrev(r,{...m,failed:true});if(mine)sys(r,'消息已发出，但被对方拒收了。');else if(!(S.chats[r]||[]).slice(-4).some(x=>x.sys&&x.text.startsWith('对方在你的黑名单里')))sys(r,'对方在你的黑名单里，这条仍给你看，回不回由你');return}}
+pushPrev(r,m)};
+function react(r,event){if(!ready()||busy[r]||!(S.chats[r]||[]).length)return;const c=who(r);c.event=`（系统事件，不是对方发的话：${event}按你的性格决定要不要说点什么，不想说就返回空 messages。）`;generate(r,{proactive:true});delete c.event}
+function setBlock(r,on){const c=who(r);c.iBlock=on;sys(r,on?'你把对方加入了黑名单':'你把对方移出了黑名单');toast(on?'已拉黑':'已解除拉黑');wxBody();react(r,on?'对方刚刚把你拉黑了。你再发消息会显示被拒收，但对方其实能看到。':'对方刚刚把你从黑名单里放出来了。')}
+const askBlock=r=>who(r).iBlock?setBlock(r,false):sheet('拉黑后，TA 发来的消息会标上拒收提示，你仍能看到并决定回不回',[['确认拉黑',()=>setBlock(r,true)],['取消',()=>{}]]);
+const personaPrev=persona;
+persona=(r,q='')=>{const c=who(r);let t=personaPrev(r,q);
+if(c.callMe)t+=`\n你平时称呼对方“${c.callMe}”。`;
+if(c.blockMe)t+='\n你之前把对方拉黑了。对方发来的消息你仍看得到：可以不回（返回空 messages），可以回，想和好时在顶层加 "block":"unblock"。';
+if(c.iBlock)t+='\n对方把你拉黑了。你发的消息会显示被拒收提示，你知道这一点；按性格决定还要不要发。';
+const gs=S.groups.filter(g=>g.members.includes(r));
+for(const g of gs){const l=(S.chats[g.id]||[]).filter(m=>!m.sys&&!m.recalled&&m.text).slice(-25);if(l.length)t+=`\n你在群聊“${g.name}”里，最近的群聊记录（你都看得到、记得）：\n`+l.map(m=>`${m.me?S.me.name:nameOf(m.from)}：${m.text.slice(0,120)}`).join('\n')}
+return t};
+const specPrev=outputSpec;
+outputSpec=r=>specPrev(r)+(isG(r)?'':'\n顶层可以加 "block":"block" 表示你把对方拉黑（只在按你的性格真的被深深伤到或气到时才这样做，很少发生），"unblock" 表示解除；平时不要加。');
+const genPrev=generate;
+generate=function(r,o){const keep=S.ai.ctx,c=S.contacts[r];if(c?.ctx)S.ai.ctx=c.ctx;const p=genPrev(r,o);S.ai.ctx=keep;return p};
+
+/* ---------- 聊天设置 ---------- */
+let kw='';
+const inp=(l,k,v,ph='',type='text')=>`<label class="fl">${l}<input type="${type}" data-c="${k}" value="${esc(v??'')}" placeholder="${ph}"></label>`;
+const sw=(l,k,on,note='')=>`<label class="swrow"><span>${l}${note?`<small>${note}</small>`:''}</span><input type="checkbox" data-sw="${k}" ${on?'checked':''}><i></i></label>`;
+const link=(a,l,v='',extra='')=>`<button class="lrow" data-a="${a}" data-v="${esc(v)}"><span>${l}</span><em>${esc(extra)} ›</em></button>`;
+function chatSettings(r){const c=who(r),calls=(S.chats[r]||[]).filter(m=>m.call),curBg=c.bg||S.opts.bg;
+return `<div class="chead">${face(r,'big2')}<b>${esc(nameOf(r))}</b><small>${c.iBlock?'已被你拉黑':c.blockMe?'TA 拉黑了你':esc(c.sign||'')}</small></div>`+
+card('角色信息',inp('备注名','remark',c.remark,r)+inp('TA 怎么称呼我','callMe',c.callMe,S.me.name)+`<label class="fl">人设描述<textarea data-c="persona" placeholder="性格、经历、说话方式…">${esc(S.persona[r]||'')}</textarea></label><div class="soft filebtn">更换 TA 的头像<input type="file" accept="image/*" id="roleface" aria-label="头像"></div>`+link('edit','完整人物设定'))+
+card('查找与记忆',link('search','查找聊天记录',r)+link('memory','记忆',r,'重要与日常记忆')+link('toWorld','世界书'))+
+card('通话记录',calls.slice(-5).reverse().map(m=>link('callLog',`${m.call.kind=='video'?'视频':'语音'}通话 · ${when(m.t)}`,m.t)).join('')||'<p class="note2">还没有通话记录</p>')+
+card('聊天背景',`<div class="bgprev" style="${bg(curBg)}">${curBg?'':'默认'}</div><div class="bgstrip">${Object.entries(WALLS).map(([k,[l]])=>`<button data-a="roleBg" data-v="${k}" aria-label="${l}" style="${bg(wallURL(k))}"></button>`).join('')}</div><div class="soft filebtn">从手机上传<input type="file" accept="image/*" id="chatbg" aria-label="聊天背景"></div>`+btn('nobg','恢复默认'))+
+card('聊天',sw('置顶聊天','pin',S.pinned.includes(r))+sw('消息免打扰','mute',S.muted.includes(r))+sw('TA 可以自己换头像和背景','selfLook',c.selfLook!==false,'想换就换，不用你提醒')+inp('TA 回复时参考最近几条消息','ctx',c.ctx,S.ai.ctx||30,'number'))+
+card('主动联系',sw('TA 会主动找你','auto',!!c.auto,'只在小手机打开时生效')+inp('多久没聊就可能找你（分钟）','every',c.every,30,'number')+inp('安静时段开始','quietA',c.quietA??'23:00','','time')+inp('安静时段结束','quietB',c.quietB??'08:00','','time'))+
+card('关系',btn('blockIt',c.iBlock?'移出黑名单':'拉黑 TA','','wide red')+btn('clear','清空聊天记录','','wide')+btn('dropFriend','删除好友','','wide red'))}
+const bodyPrev=wxBody;
+wxBody=function(){const [v,n]=view();if(!$('#wx').hidden&&v=='chatinfo'&&!isG(n)){const b=$('#wxb'),keep=b.scrollTop;b.style.cssText='';b.innerHTML=chatSettings(n);b.scrollTop=keep;return}bodyPrev()};
+$('#wx').addEventListener('change',async e=>{const t=e.target,[v,r]=view();if(v!='chatinfo'||isG(r))return;const c=who(r),k=t.dataset.c,s=t.dataset.sw;
+if(k){if(k=='persona')S.persona[r]=t.value;else c[k]=t.type=='number'?Math.max(0,+t.value||0):t.value.trim();save();if(k=='remark')wxBody()}
+if(s){if(s=='pin')S.pinned=flip(S.pinned,r);else if(s=='mute')S.muted=flip(S.muted,r);else c[s]=t.checked;save()}
+if(t.id=='roleface'&&t.files[0]){const f=t.files[0];try{c.avatar=await shrink(f,320);save();wxBody()}catch{toast('这张图片无法读取')}}});
+setInterval(()=>{if(document.hidden||!ready())return;const hm=new Date().toTimeString().slice(0,5);
+const r=S.roles.find(n=>{const c=S.contacts[n],m=S.chats[n]?.filter(x=>!x.sys).at(-1);if(!c?.auto||!m||busy[n])return false;const a=c.quietA??'23:00',b=c.quietB??'08:00';
+if(a!=b&&(a<b?hm>=a&&hm<b:hm>=a||hm<b))return false;return Date.now()-Math.max(m.t,c.askedAt||0)>(c.every||30)*6e4});
+if(r){who(r).askedAt=Date.now();generate(r,{proactive:true})}},60000);
+
+/* ---------- 角色自己换头像、背景（不需要提醒） ---------- */
+const owned=(r,cat,use)=>S.assets.filter(a=>a.cat==cat&&a.scope!='self'&&(!a.uses.length||a.uses.includes(use))&&(a.scope=='all'||a.roles.includes(r))).map(a=>'asset:'+a.id);
+const pickOne=(l,not)=>{const x=l.filter(v=>v!=not);return x[Math.random()*x.length|0]};
+window.autoLook=function(){let changed=false;const now=Date.now();
+for(const r of S.roles){const c=who(r);if(c.selfLook===false)continue;
+if(!c.avatar){c.avatar=pickOne(Object.values(FACES).map(artOf));changed=true}
+if(!c.lookNext){c.lookNext=now+(20+Math.random()*100)*6e4;changed=true;continue}
+if(now<c.lookNext)continue;
+if(Math.random()<.7){const v=pickOne([...owned(r,'头像','avatar'),...Object.values(FACES).map(artOf)],c.avatar);if(v)c.avatar=v}
+else{const v=pickOne([...owned(r,'聊天背景','chatbg'),...Object.keys(WALLS).map(wallURL)],c.bg);if(v)c.bg=v}
+c.lookNext=now+(5+Math.random()*31)*36e5;changed=true}
+if(changed){save();if(!$('#wx').hidden&&['home','chat','contact'].includes(view()[0])&&!$('#say')?.value)wxDraw()}};
+setInterval(autoLook,6e5);
+const lifePrev=window.lifeMerge;
+window.lifeMerge=(r,s,prev)=>{s||={};const c=who(r);if(c.selfLook===false){delete s.avatar;delete s.background}lifePrev(r,s,prev);
+if(FACES[s.avatar])c.avatar=artOf(FACES[s.avatar]);const w=Object.keys(WALLS).find(k=>WALLS[k][0]==s.background);if(w)c.bg=wallURL(w)};
+const persona2=persona;
+persona=(r,q='')=>persona2(r,q)+(who(r).selfLook===false?'':`\n你可以随时按自己的心情换头像或聊天背景，不用等对方提。想换时在 state 里加 "avatar":"名称"（可选：${Object.keys(FACES).join('、')}）或 "background":"名称"（可选：${Object.values(WALLS).map(w=>w[0]).join('、')}）。大多数时候不用换。`);
+
+/* ---------- 日记：我的 / TA 的 ---------- */
+let dtab='mine',drole='',dbusy=false;
+const today=()=>new Date().toLocaleDateString('sv');
+const mine=PAGES.diary;
+async function writeDiary(r){if(dbusy||!ready())return;dbusy=true;wxBody();const d=today();
+try{const chat=(S.chats[r]||[]).filter(m=>!m.sys&&m.text).slice(-20).map(m=>`${m.me?S.me.name:nameOf(r)}：${m.text.slice(0,100)}`).join('\n');
+const t=await ask(persona(r)+'\n现在不是聊天。写一篇你今天的私人日记，80 到 200 字，第一人称，像随手记的，不要标题、不要套话。只能写聊天记录里真的发生过的和对方有关的事。只输出正文。',[{role:'user',content:`今天是 ${d}。最近的聊天：\n${chat||'（还没聊过天）'}`}],AbortSignal.timeout(90000));
+const l=S.roleDiary[r]??=[];if(!l.some(x=>x.date==d))l.unshift({date:d,text:t.trim(),t:Date.now()});save()}catch(e){toast(friendly(e))}dbusy=false;if(view()[0]=='diary')wxBody()}
+PAGES.diary=()=>{const tabs=`<div class="seg4">${chip('dtab','我的日记',dtab=='mine','mine')}${chip('dtab','TA 的日记',dtab=='ta','ta')}</div>`;if(dtab=='mine')return tabs+mine();
+if(!S.roles.length)return tabs+card('','<p>先在微信里添加一个人物。</p>');if(!S.roles.includes(drole))drole=S.roles[0];const l=S.roleDiary[drole]||[];
+return tabs+`<div class="pills dpick">${S.roles.map(r=>chip('drole',esc(nameOf(r)),r==drole,r)).join('')}</div>`+(dbusy?card('','<p>TA 正在写…</p>'):!ready()?card('','<p>填好 AI 接口后，TA 才能写日记。</p>'):l[0]?.date==today()?'':card('',btn('dWrite','翻开今天这一页','','grad')))+l.slice(0,60).map(x=>card(`${x.date} · ${esc(nameOf(drole))}`,`<p class="pre">${esc(x.text)}</p>`)).join('')};
+
+Object.assign(ACT,{
+setTheme:v=>{const t=THEMES[v];S.skin.theme=v;S.skin.icons=t[3];S.look.wall=wallURL(v);S.look.ink=t[1];save();wxBody();toast('已换成 '+t[0])},
+setIcons:v=>{S.skin.icons=v;save();wxBody()},setWx:v=>{S.skin.wx=v;save();wxDraw()},
+setWxBg:v=>{S.opts.bg=wallURL(v);save();wxBody();toast('聊天背景已更换')},
+roleBg:v=>{who(view()[1]).bg=wallURL(v);save();wxBody()},
+toWorld:()=>go2('world'),blockIt:()=>askBlock(view()[1]),
+dropFriend:()=>{const n=view()[1];sheet('删除后聊天、记忆和动态都会清除',[['确认删除',()=>deleteContact(n)],['取消',()=>{}]])},
+dtab:v=>{dtab=v;wxBody();if(v=='ta'&&drole&&S.roleDiary[drole]?.[0]?.date!=today())writeDiary(drole)},
+drole:v=>{drole=v;wxBody()},dWrite:()=>writeDiary(drole)});
+const menuPrev=ACT.friendMenu;
+ACT.friendMenu=()=>{const n=view()[1];menuPrev();if(!isG(n)){const l=$('#body');l.insertAdjacentHTML('beforeend',`<button class="btn" id="s-block" style="margin-top:6px">${who(n).iBlock?'移出黑名单':'加入黑名单'}</button>`);$('#s-block').onclick=()=>{close();askBlock(n)}}};
+const renamePrev=rename,delPrev=deleteContact;
+rename=(o,n)=>{renamePrev(o,n);if(S.roleDiary[o]){S.roleDiary[n]=S.roleDiary[o];delete S.roleDiary[o]}};
+deleteContact=n=>{delete S.roleDiary[n];delPrev(n)};
+const loadedPrev=afterLoad;
+afterLoad=async()=>{await loadedPrev();autoLook();render()};
 }
 
 /* 长按拖动 */
