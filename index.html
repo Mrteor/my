@@ -484,6 +484,35 @@ html:not(.dark) #wx[data-wx=dark]:not(.hasbg) :is(img,video,.face:not(.tile)[sty
 #modal #body .pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}#modal #body .pills button{padding:8px 12px;border-radius:18px;background:#eef0fd;font-size:13px}
 #modal #body input:not([type=range]):not([type=checkbox]):not([type=color]):not([type=file]),#modal #body select{display:block;width:100%;box-sizing:border-box;padding:10px 12px;margin:4px 0 8px;border:1px solid #dfe3f5;border-radius:12px;background:#fff}
 #wxb .card{min-width:0}
+#thought{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#0003}
+#thought div{width:80%;padding:18px 20px;border-radius:24px;background:#fffaf6f5;box-shadow:0 12px 30px #0003;color:#333}#thought h4{margin:0 0 10px;border-bottom:1px solid #0002;padding-bottom:8px}#thought p{margin:0;line-height:1.7}
+#night{position:fixed;inset:0;z-index:999;background:#05060d;color:#8b8fb0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+#night b{font-size:64px;font-weight:200;color:#c5c8e8}#night p{line-height:1.9;font-size:14px;margin:0}#night button{margin-top:14px;padding:12px 40px;border-radius:30px;border:1px solid #555a80;background:none;color:#c5c8e8;font-size:16px}#night .quiet{border:0;margin:0;font-size:12px;color:#666}
+.rings{display:flex;justify-content:space-around;margin-bottom:8px}.ring{text-align:center}.ring i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#eeeef4 0);font-style:normal;position:relative}.ring i::before{content:'';position:absolute;inset:8px;border-radius:50%;background:#fff}.ring b{position:relative;font-size:17px}.ring small{display:block;margin-top:5px;font-size:11.5px;opacity:.65}
+#wxb .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:14px;border:1.5px solid #e6e6ee;background:#fff;font-size:15px}#wxb .opt.ok{border-color:#3fbf7f;background:#e6f8ee}#wxb .opt.no{border-color:#ee7d72;background:#fdecea}
+#wxb .card input:not([type]){display:block;width:100%;box-sizing:border-box;margin:5px 0}#wxb .inrow input{width:auto}
+.dialno{text-align:center;font-size:24px;letter-spacing:2px;min-height:34px;margin-bottom:8px}.dial{display:grid;grid-template-columns:repeat(3,64px);gap:12px;justify-content:center;margin-bottom:10px}.dial button{width:64px;height:64px;border-radius:50%;background:#f1f3f7;font-size:24px}
+#amapbox{height:280px;border-radius:14px;overflow:hidden;background:#eef2f6;display:grid;place-items:center;font-size:13px;margin-bottom:8px}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px}
+#wxb .nb{height:210px;border-radius:8px 20px 20px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:inset 9px 0 0 #0000001c,4px 6px 0 #fff,6px 10px 18px #0002;position:relative;overflow:hidden}
+#wxb .nb::after{content:'';position:absolute;top:0;right:24px;width:14px;height:44px;background:#fff9;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+#wxb .nb.mine{background:linear-gradient(160deg,#ffd9b8,#f3a27c)}#wxb .nb.ta{background:linear-gradient(160deg,#dcd3fb,#a99be0)}.nb i{font-style:normal;font-size:48px}.nb b{font-size:17px}
+#wxb .crumb{margin:8px 14px 0;opacity:.6;font-size:13px}
+#wxb .cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:calc(100% - 56px);margin:12px 28px;height:420px;border-radius:8px 22px 22px 8px;background:linear-gradient(160deg,#c9b9f2,#f5b5c8 55%,#ffd9a8);background-size:cover;background-position:center;box-shadow:inset 12px 0 0 #00000022,0 12px 26px #0003;outline:1.5px solid #ffffffaa;outline-offset:-20px;text-shadow:0 1px 5px #0005}
+#phone #wxb .cover *{color:#fff!important;-webkit-text-fill-color:#fff!important}.cover b{font-size:22px;letter-spacing:3px}.cover i{font-style:normal;font-size:56px}
+.turn{display:flex;align-items:center;justify-content:space-between;margin:6px 12px}
+.sheetp{margin:8px 14px;min-height:340px;padding:8px 20px 18px;border-radius:6px 16px 16px 6px;background:repeating-linear-gradient(#fffdf8 0 31px,#eadfd0 31px 32px);box-shadow:inset 8px 0 0 #e9d8c2,0 8px 20px #0001;color:#4a4038}
+.sheetp p{line-height:32px;margin:0;white-space:pre-wrap;word-break:break-word}.sheetp small{display:block;text-align:right;line-height:32px}.remark{margin-top:12px;padding:10px 12px;border-radius:12px;background:#ffeaf0;font-size:13px}
+#wxb .wide{display:block;width:calc(100% - 24px);margin:10px 12px;padding:12px}
+.moodpick{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px}#wxb .moodpick button{padding:8px 0;font-size:12px}.moodpick i{display:block;font-style:normal;font-size:22px}
+.who-tabs{margin:8px 12px}
+#wxb .banner{display:block;width:calc(100% - 24px);height:120px;margin:4px 12px;border-radius:20px;background:linear-gradient(135deg,#ffa3a8,#ffd0ea);background-size:cover;background-position:center;color:#fff}
+#wxb .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 12px}#wxb .duo.top{grid-template-columns:3fr 2fr}#wxb .duo .card{margin:0;padding:12px;min-width:0}
+#wxb .photo{border-radius:18px;background:#fff center/cover no-repeat;font-size:40px;min-height:130px}.photo small{display:block;font-size:11px;opacity:.6}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:4px}#wxb .bhead h3{margin:0;font-size:14px}#wxb .bhead h3::before{display:none}.bhead em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:10px;background:#ff85a5;color:#fff}
+#wxb .bhead button{flex:none;width:26px;height:26px;border-radius:50%;background:#ff7d9f;color:#fff}
+.rule{display:flex;gap:4px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e7e0e3;font-size:13px}.rule>span{flex:1;min-width:0;word-break:break-word}.rule small{display:block;opacity:.45;font-size:10.5px}.rule .done{text-decoration:line-through;opacity:.5}#wxb .rule input{width:auto;margin:0}#wxb .rule button{opacity:.4;padding:0 3px}
+.guard{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 12px;padding:14px;border-radius:20px;border:2px solid #ffd0dd;background:#fff1f5;color:#8a4a5c}
 </style>
 <style id="user"></style>
 <meta name="color-scheme" content="only light">
@@ -2355,7 +2384,7 @@ const NAMES={diary:'日记本',memo:'备忘录',contacts:'通讯录',shop:'小�
 /* ---------- 各页补充内容 ---------- */
 const PROMPTS=['今天让你笑了一下的事是什么？','最近一次很想念谁？','如果今天能重来，你会改哪一刻？','今天吃到的最好吃的东西','给一个月后的自己写一句话','最近喜欢上的一样小东西','现在窗外是什么样子？','这周最想感谢的人'];
 let prompt=Math.floor(Date.now()/864e5)%PROMPTS.length;
-const MOODC={开心:'#ffc55c',平静:'#8fc8a8',难过:'#7fa8e0',生气:'#ee7d72',累:'#b3a4d6'};
+const MOODC={开心:'#ffc55c',平静:'#8fc8a8',难过:'#7fa8e0',生气:'#ee7d72',累:'#b3a4d6',心动:'#ff9fb4',期待:'#ffb27a',困:'#9aa6c4',委屈:'#8fc6dd',焦虑:'#d8a7c4'};
 function diaryExtra(){const l=S.notes.diary,dates=new Set(l.map(x=>x.date)),n=new Date(),m=ymd().slice(0,7),len=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
 return card('',stats([[l.length,'篇日记'],[streak(dates),'连续天数'],[l.filter(x=>x.date.startsWith(m)).length,'本月']]))+
 card(`${n.getMonth()+1} 月心情格子`,`<div class="moods">${Array.from({length:len},(_,i)=>{const k=`${m}-${pad(i+1)}`,x=l.find(e=>e.date==k);return `<span style="${x?`background:${MOODC[x.mood]||'#c9cbe0'};color:#fff`:''}" class="${k==ymd()?'now':''}">${i+1}</span>`}).join('')}</div><p class="legend">${Object.entries(MOODC).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}</p>`)+
@@ -2389,8 +2418,8 @@ wxBody=function(){if($('#wx').hidden)return;const b=$('#wxb'),keep=b.scrollTop;b
 const h=HERO[v],root=h&&!(v=='mhome'&&n);w.style.setProperty('--ac',h?h[1]:'');w.classList.toggle('pg',!!h);if(!root)return;
 const end=x=>b.insertAdjacentHTML('beforeend',x),top=x=>b.insertAdjacentHTML('afterbegin',x);
 const before=(sel,x)=>{const e=b.querySelector(sel);e?e.insertAdjacentHTML('beforebegin',x):end(x)};
-if(v=='diary'){const t=b.querySelector('[data-a=dtab].on');if(!t||t.dataset.v=='mine'){const s=b.querySelector('.seg4');s?s.insertAdjacentHTML('afterend',diaryExtra()):top(diaryExtra())}}
-if(v=='memo')top(memoExtra());
+if(v=='diary')b.querySelector('.dmine')?.insertAdjacentHTML('afterend',diaryExtra());
+if(v=='memo')b.querySelector('.mmine')?.insertAdjacentHTML('afterend',memoExtra());
 if(v=='wallet'){const e=b.querySelector('.walletcard');e?.insertAdjacentHTML('afterend',walletExtra())}
 if(v=='shop')before('.card:last-child',shopExtra());
 if(v=='map')top(mapExtra());
@@ -2449,6 +2478,218 @@ const PRESETS=[['口语一点','说话像真人发消息：短句、口语，不
 const openPrev=openApp;
 openApp=function(id){openPrev(id);if(id!='preset')return;const t=$('#body textarea');if(!t)return;t.closest('label')?.insertAdjacentHTML('beforebegin',`<div class="hero mh"><div><h2>预设</h2><p>点下面的句子可以直接加进去</p></div></div><div class="pills">${PRESETS.map((p,i)=>`<button type="button" data-preset="${i}">＋ ${p[0]}</button>`).join('')}</div>`);
 $$('[data-preset]').forEach(x=>x.onclick=()=>{const add=PRESETS[x.dataset.preset][1];if(t.value.includes(add))return toast('已经加过了');t.value=(t.value?t.value.trimEnd()+'\n':'')+add;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))})};
+}
+
+/* ===== 聊天像真人、健康、刷题、电话、地图 ===== */
+{
+const card=(t,h,c='')=>`<section class="card ${c}">${t?`<h3>${t}</h3>`:''}${h}</section>`,btn=(a,l,v='',c='soft')=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}">${l}</button>`;
+const pad=n=>String(n).padStart(2,'0'),ymd=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,hm=(d=new Date())=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const X=()=>S.extra??={};
+const keepScroll=f=>{const b=$('#wxb'),k=b.scrollTop;f();b.scrollTop=k};
+
+/* ---------- 聊天：连发短消息、听指挥、心声 ---------- */
+const CN={一:1,两:2,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10};
+const wanted=r=>{const l=(S.chats[r]||[]).filter(m=>!m.sys);for(let i=l.length-1;i>=0&&l[i].me;i--){const m=/(?:发|回|说)(?:我|来)?\s*([1-9]\d?|[一两二三四五六七八九十])\s*(?:条|句)/.exec(l[i].text||'');if(m&&!/别|不要|不用/.test((l[i].text||'').slice(Math.max(0,m.index-3),m.index)))return Math.min(12,CN[m[1]]||+m[1])}return 0};
+let cur=null,thought='';
+const styleRule=n=>`
+【聊天方式，优先级最高】你在用手机发消息，不是在写回答。
+- ${n?`对方要你发 ${n} 条，messages 就正好给 ${n} 条，每条是完整的一句。`:'一次想说的话连着发完：通常 2 到 5 条 messages，每条一个气泡；偶尔只回一两个字也行。'}
+- 每条口语、短，一般不超过 35 个字；不要写长段落，不要总结，不要解释自己为什么这样说。
+- 有情绪、有主见：可以吐槽、撒娇、吃醋、打趣、追问细节，按你的性格来。抓住对方话里的具体东西接。
+- 禁止客服腔和套话，例如“这倒不是”“那我努努力”“可能是还没找到话题”“有什么想聊的”；不要拿天气、时间硬凑话题；不要每轮都用问句结尾。`;
+const personaPrev=persona;
+persona=(r,q='')=>{let t=personaPrev(r,q);if(cur==r)t+=styleRule(wanted(r))+'\n- 在 state 里加 "thought"：这一刻没说出口的心里话，一两句。';return t};
+const split=t=>{if(t.length<=48)return [t];const parts=t.match(/[^。！？!?…~\n]+[。！？!?…~\n]*/g)||[t],out=[''];for(const p of parts){if(out.at(-1).length&&out.at(-1).length+p.length>34)out.push('');out[out.length-1]+=p}return out.map(x=>x.trim().replace(/。$/,'')).filter(Boolean)};
+const jsonBase=jsonOf;
+jsonOf=function(t){const j=jsonBase(t);if(cur&&Array.isArray(j.messages)){const n=wanted(cur);if(j.state?.thought)thought=String(j.state.thought).slice(0,200);
+j.messages=j.messages.flatMap(m=>!n&&m&&(!m.type||m.type=='text')?split(String(m.content||'').trim()).map(content=>({...m,content})):[m]);if(n)j.messages=j.messages.slice(0,n);window.onAiJson?.(cur,j)}return j};
+const genPrev=generate;
+generate=async function(r,o){cur=r;thought='';const before=S.chats[r]?.length||0;try{await genPrev(r,o)}finally{const t=thought;cur=null;const m=(S.chats[r]||[]).slice(before).filter(x=>!x.me&&!x.sys).at(-1);if(t&&m){m.thought=t;save()}}};
+const showThought=r=>{const m=(S.chats[r]||[]).filter(x=>x.thought&&(!isG(r))).at(-1);$('#thought')?.remove();const d=document.createElement('div');d.id='thought';
+d.innerHTML=`<div><h4>💭 ${esc(nameOf(r))} 的心声</h4><p>${m?esc(m.thought):'TA 回过消息以后，这里才会有心声。'}</p></div>`;d.onclick=()=>d.remove();$('#wx').append(d)};
+$('#wxb').addEventListener('click',e=>{const [v,r]=view();if(v=='chat'&&!isG(r)&&e.target.closest('.msg:not(.me)>.face')){e.stopPropagation();showThought(r)}},true);
+
+/* ---------- 健康 ---------- */
+const H=()=>S.health;
+const upsert=(id,type,v)=>{const x=H().records.find(r=>r.id==id);if(x)x.v=v;else H().records.push({id,type,v})};
+const bandSync=()=>{const b=S.band?.last;if(!b||!S.band.at)return;const d=ymd(new Date(S.band.at));
+if(b.steps!=null)upsert('band-steps-'+d,'steps',[d,+b.steps,'手环']);
+if(b.hr!=null)upsert('band-hr-'+(b.hrAt||d),'heart',[d,hm(new Date(S.band.at)),+b.hr,'手环'])};
+
+/* 睡眠监测：开着页面放在枕边，用加速度计记录翻动 */
+let lock=null,last=null,clockT=null;
+const onMove=e=>{const s=X().sleep,a=e.accelerationIncludingGravity;if(!s||!a||a.x==null)return;if(last){const d=Math.abs(a.x-last[0])+Math.abs(a.y-last[1])+Math.abs(a.z-last[2]);s.n++;if(d>.6){const k=Math.floor((Date.now()-s.start)/6e4);s.moves[k]=(s.moves[k]||0)+1}}last=[a.x,a.y,a.z]};
+const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
+function night(){if($('#night'))return;const d=document.createElement('div');d.id='night';d.innerHTML='<b></b><p>睡眠监测中<br>插上充电器，把手机放在枕头边<br>不要锁屏，也不要切到别的 App</p><small id="nstate"></small><button data-night="end">我醒了</button><button data-night="stop" class="quiet">取消这次监测</button>';document.body.append(d);
+const tick=()=>{const s=X().sleep;if(!s)return;$('b',d).textContent=hm();$('#nstate').textContent=s.n?'传感器正常':'还没收到传感器数据';save()};clockT=setInterval(tick,2e4);tick();
+d.onclick=e=>{const k=e.target.dataset.night;if(k=='end')endSleep(true);if(k=='stop')endSleep(false)};
+addEventListener('devicemotion',onMove);wake()}
+function endSleep(keep){const s=X().sleep;removeEventListener('devicemotion',onMove);clearInterval(clockT);lock?.release?.().catch(()=>{});lock=null;$('#night')?.remove();delete X().sleep;
+if(keep&&s){const total=Math.floor((Date.now()-s.start)/6e4);if(total<30){toast('不到 30 分钟，这次不记录')}else if(s.n<total*30){toast('传感器数据太少（可能锁屏或切走了），这次不记录')}else{
+let onset=0;for(let i=0;i+10<=total;i++){let c=0;for(let k=i;k<i+10;k++)c+=s.moves[k]||0;if(c<8){onset=i;break}}
+const restless=Object.entries(s.moves).filter(([k,c])=>+k>=onset&&c>5).length,ratio=restless/Math.max(1,total-onset),q=ratio<.03?5:ratio<.07?4:ratio<.12?3:ratio<.2?2:1,from=new Date(s.start+onset*6e4);
+upsert('auto-'+s.start,'sleep',[ymd(),hm(from),hm(),q,`自动监测 · 翻动明显 ${restless} 分钟`]);toast('睡眠已记录')}}save();if(view()[0]=='health'||view()[0]=='hrec')wxBody()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#night'))wake()});
+
+/* 手机计步（页面开着时） */
+let walking=false,peak=false,lastStep=0;
+const onWalk=e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const m=Math.hypot(a.x,a.y,a.z),now=Date.now();if(m>11.4&&!peak&&now-lastStep>300){peak=true;lastStep=now;const d=ymd(),x=H().records.find(r=>r.id=='walk-'+d);upsert('walk-'+d,'steps',[d,(x?+x.v[1]:0)+1,'手机计步']);const el=$('#walkn');if(el)el.textContent=H().records.find(r=>r.id=='walk-'+d).v[1]}else if(m<10.2)peak=false};
+/* 同一天手机和手环都有步数时取较大的，不相加 */
+const stepsOn=d=>Math.max(0,...H().records.filter(r=>r.type=='steps'&&r.v[0]==d).map(r=>+r.v[1]));
+
+/* 蓝牙心率（手环需开启心率广播） */
+let ble=null,bpm=0;
+async function bleConnect(){if(!navigator.bluetooth)return toast('这个浏览器不支持网页蓝牙');try{
+const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});const g=await dev.gatt.connect(),c=await (await g.getPrimaryService('heart_rate')).getCharacteristic('heart_rate_measurement');let savedAt=0;
+c.addEventListener('characteristicvaluechanged',e=>{const v=e.target.value;bpm=v.getUint8(0)&1?v.getUint16(1,true):v.getUint8(1);const el=$('#bpm');if(el)el.textContent=bpm;if(bpm>20&&Date.now()-savedAt>3e5){savedAt=Date.now();upsert('ble-'+savedAt,'heart',[ymd(),hm(),bpm,'蓝牙手环']);save()}});
+await c.startNotifications();ble=dev;dev.addEventListener('gattserverdisconnected',()=>{ble=null;bpm=0;if(view()[0]=='health')wxBody()});toast('已连接');wxBody()}catch(e){if(e.name!='NotFoundError')toast('连接失败：'+e.message)}}
+
+const ring=(v,max,c,label,sub)=>`<div class="ring"><i style="--p:${Math.min(100,v/max*100)||0};--c:${c}"><b>${label}</b></i><small>${sub}</small></div>`;
+const TIPS={经:'经期：注意保暖，少碰生冷，累了就早点休息。',卵:'卵泡期：精力通常比较好，适合运动。',易:'易孕期：周期推算仅供参考，不能当避孕依据。',排:'排卵日（推算）：有些人会有轻微腹胀。',黄:'黄体期：容易疲倦或情绪起伏，对自己温柔一点。'};
+function healthTop(){bandSync();const t=ymd(),steps=stepsOn(t),water=H().water.filter(w=>w.d==t).reduce((a,w)=>a+w.ml,0),sl=H().records.filter(r=>r.type=='sleep').sort((a,b)=>b.v[0].localeCompare(a.v[0]))[0],
+hrs=sl?((+sl.v[2].slice(0,2)*60+ +sl.v[2].slice(3)-(+sl.v[1].slice(0,2)*60+ +sl.v[1].slice(3))+1440)%1440)/60:0,hr=H().records.filter(r=>r.type=='heart').sort((a,b)=>(b.v[0]+b.v[1]).localeCompare(a.v[0]+a.v[1]))[0];
+const ps=H().periods.map(p=>p.start).sort(),gaps=ps.slice(1).map((s,i)=>Math.round((new Date(s)-new Date(ps[i]))/864e5)).filter(n=>n<60),lens=H().periods.filter(p=>p.end).map(p=>Math.round((new Date(p.end)-new Date(p.start))/864e5)+1),avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):'—';
+const cycle=ps.length?Math.floor((new Date(t)-new Date(ps.at(-1)))/864e5)+1:0;const C=+H().cycle,key=!cycle?'':cycle<=+H().len?'经':cycle==C-13?'排':cycle>=C-18&&cycle<=C-12?'易':cycle<C-13?'卵':cycle<=C?'黄':'';
+return card('今天',`<div class="rings">${ring(steps,8000,'#f29a5c',steps,'步 / 8000')}${ring(water,+H().goal,'#5aa9e6',water,'喝水 ml')}${ring(hrs,8,'#9b87e0',hrs?hrs.toFixed(1):'—','睡眠 时')}</div><p class="kv"><span>最近心率</span><b><span id="bpm">${bpm||(hr?hr.v[2]:'—')}</span> 次/分${hr&&!bpm?` <small>${esc(hr.v[3]||'手动')}</small>`:''}</b></p>`)+
+card('睡眠监测',`<p class="dim">睡前点一下，醒了点“我醒了”，按翻动情况推算入睡时间和质量。要插电、亮屏、页面不能切走；是估算，不是医疗数据。</p>${btn('xSleepStart','🌙 开始睡眠监测','','grad')}`)+
+card('步数与心率同步',`<div class="pills">${btn('xWalk',walking?'停止手机计步':'开始手机计步')}${btn('xBle',ble?'断开蓝牙手环':'蓝牙连接手环心率')}${btn('xBandRead','从手环同步步数和心率')}</div>${walking?`<p class="kv"><span>手机本次累计（今天）</span><b id="walkn">${(H().records.find(r=>r.id=='walk-'+t)||{v:[0,0]}).v[1]}</b></p>`:''}<p class="dim">网页读不到手机系统计步，手机计步只在本页开着时数。手环同步要先开着你的手环读取程序；蓝牙心率要手环开启“心率广播”。</p>`)+
+card('经期小结',`<p class="kv"><span>今天是周期第</span><b>${cycle&&cycle<=60?cycle+' 天':'—'}</b></p><p class="kv"><span>平均周期 / 经期</span><b>${avg(gaps)} / ${avg(lens)} 天</b></p><p class="dim">${TIPS[key]||'在“经期记录”里记下开始那天，这里会给出阶段和小提示。'}</p>`)}
+function bmi(){const w=H().records.filter(r=>r.type=='weight').sort((a,b)=>b.v[0].localeCompare(a.v[0]))[0],h=+X().height||0,v=w&&h?+w.v[1]/(h/100)**2:0;return card('身高与 BMI',`<label class="fl">身高（cm）<input type="number" id="xheight" value="${h||''}"></label><p class="kv"><span>BMI（按最近一次体重）</span><b>${v?v.toFixed(1)+' · '+(v<18.5?'偏瘦':v<24?'正常':v<28?'超重':'肥胖'):'—'}</b></p>`)}
+
+/* ---------- 刷题 ---------- */
+const BANK=[['数学','一个三角形的内角和是多少度？',['90','180','270','360'],1,'平面三角形三个内角相加是 180 度。'],['数学','15% 的 200 是多少？',['15','20','30','35'],2,'200×0.15=30。'],['数学','下列哪个是质数？',['21','27','29','33'],2,'29 只能被 1 和它自己整除。'],['数学','方程 2x+6=14 的解是？',['x=3','x=4','x=5','x=10'],1,'2x=8，x=4。'],['数学','圆的面积公式是？',['2πr','πr²','πd²','r²'],1,'面积 πr²，周长 2πr。'],
+['英语','She ___ to school every day.',['go','goes','going','gone'],1,'第三人称单数用 goes。'],['英语','“图书馆”的英文是？',['bookstore','library','museum','gallery'],1,'bookstore 是书店。'],['英语','I have lived here ___ 2020.',['since','for','in','from'],0,'since 接时间点，for 接时间段。'],['英语','go 的过去式是？',['goed','gone','went','goes'],2,'go-went-gone。'],['英语','“虽然很累，他还是去了”应该用？',['Because','Although','So','Unless'],1,'Although 引导让步。'],
+['语文','“海内存知己，天涯若比邻”的作者是？',['李白','杜甫','王勃','王维'],2,'出自王勃《送杜少府之任蜀州》。'],['语文','下列哪个不是“四大名著”？',['《红楼梦》','《西游记》','《聊斋志异》','《水浒传》'],2,'四大名著另外还有《三国演义》。'],['语文','“画龙点睛”常用来比喻？',['多此一举','关键处点明主旨','做事虎头蛇尾','凭空想象'],1,'多此一举是“画蛇添足”。'],
+['常识','地球绕太阳一周大约需要？',['1 天','1 个月','1 年','10 年'],2,'公转周期约 365.25 天。'],['常识','水在标准大气压下的沸点是？',['90℃','100℃','110℃','120℃'],1,'标准大气压下 100℃。'],['常识','人体最大的器官是？',['肝脏','大脑','皮肤','肺'],2,'按面积和重量算是皮肤。'],['常识','光合作用主要吸收哪种气体？',['氧气','氮气','二氧化碳','氢气'],2,'吸收二氧化碳，放出氧气。']].map(([s,q,o,a,e],i)=>({id:'b'+i,s,q,o,a,e}));
+const Q=()=>{const x=X();x.bank??=[];x.wrong??=[];x.done??=0;x.right??=0;return x};
+const all=()=>[...Q().bank,...BANK];
+let quiz=null,gen=false;
+const startQuiz=list=>{if(!list.length)return toast('这里还没有题');quiz={list:[...list].sort(()=>Math.random()-.5).slice(0,10),i:0,pick:null,score:0};wxBody();$('#wxb').scrollTop=0};
+function quizView(){const q=quiz.list[quiz.i];if(!q)return card('本组完成',`<div class="center"><b class="bignum">${quiz.score} / ${quiz.list.length}</b><p>答错的已经放进错题本</p></div>${btn('qQuit','返回','','grad')}`);
+return card(`${esc(q.s)} · 第 ${quiz.i+1} / ${quiz.list.length} 题`,`<p class="ask">${esc(q.q)}</p>${q.o.map((o,i)=>`<button class="opt ${quiz.pick==null?'':i==q.a?'ok':i==quiz.pick?'no':''}" data-a="qPick" data-v="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}${quiz.pick==null?'':`<p class="dim">${quiz.pick==q.a?'答对了！':'正确答案是 '+'ABCD'[q.a]+'。'}${esc(q.e||'')}</p>${btn('qNext',quiz.i+1<quiz.list.length?'下一题':'看结果','','grad')}`}${btn('qQuit','退出')}`)}
+function quizHome(){const x=Q(),subs=[...new Set(all().map(q=>q.s))];
+return card('刷题',`<div class="stats"><div><b>${x.done}</b><small>做过</small></div><div><b>${x.done?Math.round(x.right/x.done*100)+'%':'—'}</b><small>正确率</small></div><div><b>${x.wrong.length}</b><small>错题</small></div></div><div class="tiles">${subs.map(s=>`<button data-a="qStart" data-v="${esc(s)}"><i>${{数学:'📐',英语:'🔤',语文:'📜',常识:'🌍'}[s]||'📘'}</i><small>${esc(s)} ${all().filter(q=>q.s==s).length}题</small></button>`).join('')}</div>${btn('qStart','随机来一组','','grad')}${btn('qWrong','重做错题')}`)+
+card('让 AI 出题',`<input id="qsub" placeholder="科目，例如：高一物理、考研英语"><input id="qtopic" placeholder="知识点（可不填）">${btn('qGen',gen?'正在出题…':'出 10 道','','grad')}<p class="dim">需要先在设置里填 AI 接口。AI 出的题可能有错，重要的请核对。</p>${x.bank.length?btn('qClear',`清空 AI 题（${x.bank.length}）`):''}`)}
+
+/* ---------- 虚拟电话 ---------- */
+const numberOf=r=>{const c=who(r);if(!c.vtel){let n;do n='000'+String(Math.floor(Math.random()*1e8)).padStart(8,'0');while(S.roles.some(o=>who(o).vtel==n));c.vtel=n;save()}return c.vtel};
+const fmt=n=>n.replace(/^(\d{3})(\d{4})(\d+)/,'$1 $2 $3');
+let dial='';
+function phoneCards(){return card('虚拟电话',S.roles.map(r=>`<div class="line"><button data-a="cRole" data-v="${esc(r)}">${esc(nameOf(r))}<small>${fmt(numberOf(r))}</small></button>${btn('pCall','📞 拨打',r)}</div>`).join('')||'<p class="dim">先在微信里添加人物，会自动分配号码</p>')+
+card('拨号盘',`<div class="dialno" id="dialno">${fmt(dial)||'输入号码'}</div><div class="dial">${[...'123456789*0#'].map(k=>`<button data-a="pKey" data-v="${k}">${k}</button>`).join('')}</div><div class="pills">${btn('pDial','📞 呼叫')}${btn('pBack','⌫ 删除')}</div><p class="dim">000 开头是虚拟号码，只在这部小手机里能打。</p>`)}
+
+/* ---------- 高德地图 ---------- */
+const AM=()=>{try{return JSON.parse(localStorage.amap||'{}')}catch{return {}}};
+let amapP=null,map=null;
+function loadAmap(){const {key,code}=AM();if(window.AMap)return Promise.resolve();return amapP??=new Promise((ok,no)=>{window._AMapSecurityConfig={securityJsCode:code};const s=document.createElement('script');s.src='https://webapi.amap.com/maps?v=2.0&plugin=AMap.PlaceSearch,AMap.Geolocation&key='+encodeURIComponent(key);s.onload=()=>window.AMap?ok():no(Error('地图没有加载出来'));s.onerror=()=>no(Error('连不上高德，检查网络'));document.head.append(s)}).catch(e=>{amapP=null;throw e})}
+async function drawMap(){try{await loadAmap();const el=$('#amapbox');if(!el)return;el.textContent='';map?.destroy?.();map=new AMap.Map(el,{zoom:14});ACT.amHere(true)}catch(e){const el=$('#amapbox');if(el)el.textContent=e.message}}
+const mapCard=()=>{const c=AM();return (c.key?card('地图',`<div id="amapbox">正在加载地图…</div><div class="inrow"><input id="amq" placeholder="在这里搜地点">${btn('amFind','搜索')}</div>${btn('amHere','定位到我')}<div id="amres"></div>`):'')+
+card('高德地图 Key',`<label class="fl">Key（Web 端 JS API）<input id="amkey" value="${esc(c.key||'')}" autocomplete="off"></label><label class="fl">安全密钥<input id="amcode" type="password" value="${esc(c.code||'')}" autocomplete="off"></label>${btn('amSave','保存','','grad')}<p class="dim">在 lbs.amap.com 控制台创建“Web 端 (JS API)”应用可以拿到这两项。只存在本机，不写进备份文件。</p>`)};
+
+/* ---------- 挂到页面上 ---------- */
+const bodyPrev=wxBody;
+wxBody=function(){if($('#wx').hidden)return;const b=$('#wxb'),keep=b.scrollTop;bodyPrev();const [v]=view(),hero=b.querySelector('.hero');
+const after=x=>hero?hero.insertAdjacentHTML('afterend',x):b.insertAdjacentHTML('afterbegin',x),end=x=>b.insertAdjacentHTML('beforeend',x);
+if(v=='health'){after(healthTop());end(bmi())}
+if(v=='study'){if(quiz){b.innerHTML=quizView();return}after(quizHome())}
+if(v=='contacts')after(phoneCards());
+if(v=='map')after(mapCard()),AM().key&&drawMap();
+if(v=='hrec'&&(view()[1]=='sleep'||view()[1]=='heart'||view()[1]=='steps'))b.querySelector('.note2')?.remove();
+b.scrollTop=keep};
+Object.assign(ACT,{
+xSleepStart:async()=>{try{if(window.DeviceMotionEvent?.requestPermission&&await DeviceMotionEvent.requestPermission()!='granted')return toast('没有传感器权限')}catch{}if(!window.DeviceMotionEvent)return toast('这台设备没有运动传感器');X().sleep={start:Date.now(),n:0,moves:{}};save();last=null;night()},
+xWalk:()=>{walking=!walking;walking?addEventListener('devicemotion',onWalk):removeEventListener('devicemotion',onWalk);save();keepScroll(wxBody)},
+xBle:()=>{if(ble){ble.gatt.disconnect();return}bleConnect()},
+xBandRead:()=>go2('band'),
+qStart:s=>startQuiz(s?all().filter(q=>q.s==s):all()),
+qWrong:()=>startQuiz(all().filter(q=>Q().wrong.includes(q.id))),
+qPick:i=>{if(!quiz||quiz.pick!=null)return;const q=quiz.list[quiz.i],x=Q();quiz.pick=+i;x.done++;if(quiz.pick==q.a){x.right++;quiz.score++;x.wrong=x.wrong.filter(w=>w!=q.id)}else if(!x.wrong.includes(q.id))x.wrong.push(q.id);save();wxBody()},
+qNext:()=>{quiz.i++;quiz.pick=null;wxBody()},qQuit:()=>{quiz=null;wxBody()},
+qClear:()=>sheet('清空 AI 出的题？',[['确认清空',()=>{Q().bank=[];save();wxBody()}],['取消',()=>{}]]),
+qGen:async()=>{const s=$('#qsub').value.trim(),t=$('#qtopic').value.trim();if(gen)return;if(!s)return toast('先填科目');if(!ready())return toast('请先在 设置 里填写 AI 接口');gen=true;keepScroll(wxBody);
+try{const a=await ask('你是出题老师。只输出 JSON：{"q":[{"q":"题目","o":["选项1","选项2","选项3","选项4"],"a":0,"e":"一两句解析"}]}。a 是正确选项的下标。题目要准确、只有一个正确答案。',[{role:'user',content:`科目：${s}\n知识点：${t||'不限'}\n出 10 道单选题`}],AbortSignal.timeout(120000));
+const list=(JSON.parse(a.slice(a.indexOf('{'),a.lastIndexOf('}')+1)).q||[]).filter(x=>x.q&&x.o?.length==4&&x.a>=0&&x.a<4).map(x=>({id:uid('q'),s:s.slice(0,12),q:String(x.q),o:x.o.map(String),a:+x.a,e:String(x.e||'')}));if(!list.length)throw Error('没有生成出可用的题');Q().bank.unshift(...list);Q().bank=Q().bank.slice(0,500);save();gen=false;if(view()[0]=='study')startQuiz(list)}catch(e){gen=false;toast(friendly(e));if(view()[0]=='study')wxBody()}},
+pKey:k=>{if(dial.length<15)dial+=k;$('#dialno').textContent=fmt(dial)},
+pBack:()=>{dial=dial.slice(0,-1);$('#dialno').textContent=fmt(dial)||'输入号码'},
+pDial:()=>{const r=S.roles.find(n=>who(n).vtel==dial);if(!r)return toast(dial?'这个号码是空号':'先输入号码');ACT.pCall(r)},
+pCall:r=>{if(who(r).iBlock||who(r).blockMe)return toast('拉黑状态下打不通');startCall(r,'voice')},
+amSave:()=>{const key=$('#amkey').value.trim(),code=$('#amcode').value.trim();if(key&&!code)return toast('安全密钥也要填');localStorage.amap=JSON.stringify({key,code});toast('已保存');if(window.AMap)location.reload();else{amapP=null;wxBody()}},
+amHere:quiet=>{if(!window.AMap||!map)return;new AMap.Geolocation({enableHighAccuracy:true,timeout:10000}).getCurrentPosition((s,r)=>{if(s=='complete'){map.setZoomAndCenter(16,r.position);new AMap.Marker({map,position:r.position,title:'我'})}else if(quiet!==true)toast('没有定位到')})},
+amFind:()=>{const k=$('#amq').value.trim();if(!k)return;if(!window.AMap||!map)return toast('地图还没加载好');new AMap.PlaceSearch({map,pageSize:8}).search(k,(s,r)=>{const el=$('#amres');if(!el)return;el.innerHTML=s=='complete'?r.poiList.pois.map(p=>`<p class="line"><span><b>${esc(p.name)}</b><br><small>${esc(typeof p.address=='string'?p.address:'')}</small></span></p>`).join(''):`<p class="dim">${s=='no_data'?'没有找到':'搜索失败，检查 Key 和安全密钥'}</p>`})}
+});
+$('#wxb').addEventListener('change',e=>{if(e.target.id=='xheight'){X().height=Math.min(250,Math.max(0,+e.target.value||0));save();keepScroll(wxBody)}});
+const loadPrev=afterLoad;
+afterLoad=async()=>{await loadPrev();if(X().sleep)night()};
+}
+/* ===== 日记本与双人备忘录 ===== */
+{
+const card=(t,h,c='')=>`<section class="card ${c}">${t?`<h3>${t}</h3>`:''}${h}</section>`,btn=(a,l,v='',c='soft')=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}">${l}</button>`;
+const today=()=>new Date().toLocaleDateString('sv');
+const X=()=>{const x=S.extra??={};x.cover??={};x.board??={};return x};
+const couple=r=>r&&S.love.role==r;
+const pic=id=>id&&PH[id]?`style="background-image:url(${PH[id]})"`:'';
+const pickPhoto=(done,max=1080)=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{done(await addMedia(await shrink(f,max)));save();wxBody()}catch{toast('这张图片读不了')}};i.click()};
+
+/* ---------- 日记 ---------- */
+const listBase=PAGES.diary;let dv='',who_='',page=0,opened=false;
+const entries=r=>[...(S.roleDiary[r]||[])].sort((a,b)=>b.date.localeCompare(a.date));
+const crumb=(a,t)=>`<button class="crumb" data-a="${a}">‹ ${t}</button>`;
+PAGES.diary=()=>{
+if(!dv)return `<div class="books"><button class="nb mine" data-a="dGo" data-v="mine"><i>📝</i><b>我的日记</b><small>${S.notes.diary.length} 篇</small></button><button class="nb ta" data-a="dGo" data-v="ta"><i>💌</i><b>TA 的日记</b><small>${S.roles.length} 位角色</small></button></div>`;
+if(dv=='mine')return crumb('dHome','日记本')+'<i class="dmine"></i>'+listBase().replace(/<div class="seg4">.*?<\/div>/s,'');
+if(!who_||!S.roles.includes(who_))return crumb('dHome','日记本')+card('翻谁的日记',S.roles.map(r=>`<button class="row1" data-a="dRole" data-v="${esc(r)}">${face(r)}<span class="grow">${esc(nameOf(r))}<small class="g"> · ${entries(r).length} 页</small></span><span class="g">›</span></button>`).join('')||'<p>先在微信里添加一个人物。</p>');
+const l=entries(who_),r=who_;
+if(!opened)return crumb('dBack','换个人')+`<button class="cover" data-a="dOpen" ${pic(X().cover[r])}><b>${esc(nameOf(r))} 的日记</b><i>📔</i><small>点击翻开</small></button><div class="center">${btn('dCover','换封面')}</div>`;
+page=Math.max(0,Math.min(page,l.length-1));const x=l[page];
+return crumb('dShut','合上日记')+`<div class="turn">${btn('dTurn','‹ 前一页',1)}<b>${x?x.date:'还没有写过'}</b>${btn('dTurn','后一页 ›',-1)}</div><div class="sheetp">${x?`<p>${esc(x.text)}</p><small>—— ${esc(nameOf(r))}</small>${x.comment?`<div class="remark">🎀 我的评价：${esc(x.comment)}</div>`:''}`:'<p class="dim">这本日记还是空白的。</p>'}</div>`+
+(l[0]?.date==today()?'':btn('dPen',ready()?'让 TA 写今天这一页':'填好 AI 接口后 TA 才能写','','grad wide'))+(x?`<div class="center">${btn('dNote',x.comment?'改评价':'🎀 写评价',x.date)}</div>`:'')};
+const MOODS=[['开心','😊'],['心动','🥰'],['期待','🤩'],['平静','😌'],['累','😮‍💨'],['困','😴'],['难过','😢'],['委屈','🥺'],['焦虑','😰'],['生气','😠']];
+
+/* ---------- 备忘录 ---------- */
+const memoBase=PAGES.memo;let mw='';
+const board=r=>X().board[r]??={rules:[],vios:[],memos:[],banner:'',photo:''};
+const items=(r,k,empty,del)=>board(r)[k].map((x,i)=>`<div class="rule"><span>${k=='rules'?i+1+'. ':''}${k=='memos'?`<input type="checkbox" data-done="${x.id}" ${x.done?'checked':''} aria-label="完成"> `:''}<span class="${x.done?'done':''}">${esc(x.text)}</span><small>${x.date.slice(5)} · ${x.by?esc(nameOf(x.by)):'我'}</small></span>${del?`<button data-a="bDel" data-v="${k}:${x.id}" aria-label="删除">×</button>`:''}</div>`).join('')||`<p class="dim">${empty}</p>`;
+const head=(t,k,n)=>`<div class="bhead"><h3>${t}${n?` <em>${n}</em>`:''}</h3>${k?`<button data-a="bAdd" data-v="${k}" aria-label="添加">＋</button>`:''}</div>`;
+PAGES.memo=()=>{if(mw&&!S.roles.includes(mw))mw='';
+const tabs=`<div class="pills who-tabs">${[['','我的'],...S.roles.map(r=>[r,(couple(r)?'♥ ':'')+esc(nameOf(r))])].map(([r,n])=>`<button data-a="bWho" data-v="${esc(r)}" class="${mw==r?'on':''}">${n}</button>`).join('')}</div>`;
+if(!mw)return tabs+'<i class="mmine"></i>'+memoBase();
+const r=mw,b=board(r),c=couple(r);
+return tabs+`<button class="banner" data-a="bPic" data-v="banner" ${pic(b.banner)}>${b.banner?'':'点击更换背景'}</button>`+
+(c?`<div class="duo top"><section class="card">${head('🐱 家规','rules')}${items(r,'rules','还没有家规',true)}</section><button class="photo" data-a="bPic" data-v="photo" ${pic(b.photo)}>${b.photo?'':'📷<small>点击添加图片</small>'}</button></div><div class="duo"><section class="card">${head('😾 违规记录','',b.vios.length)}${items(r,'vios','暂时很乖')}<p class="dim">只有 ${esc(nameOf(r))} 能记</p></section><section class="card">${head('💗 今日备忘','memos',b.memos.filter(x=>!x.done).length)}${items(r,'memos','点 ＋ 添加',true)}</section></div>${btn('bCheck',`请 ${esc(nameOf(r))} 查一下有没有违规`,'','soft wide')}<div class="guard">我的监护人是 → <b>${face(r)}</b> ${esc(nameOf(r))}</div>`
+:`<section class="card">${head('💗 和 TA 的备忘','memos')}${items(r,'memos','点 ＋ 添加',true)}</section>`+card('家规与违规记录',`<p class="dim">和 TA 绑定情侣关系后开启。</p>${btn('bBind','绑定情侣关系',r,'grad')}`))};
+const add=(r,k,text,by)=>{text=String(text||'').trim().slice(0,120);const l=board(r)[k];if(!text||l.some(x=>x.text==text&&x.date==today()))return false;l.push({id:uid('k'),text,by,date:today()});return true};
+/* 人物聊天时可以记备忘、家规、违规 */
+const jsonHook=window.onAiJson;
+window.onAiJson=(r,j)=>{jsonHook?.(r,j);if(isG(r)||!j.state)return;const n=[];if(add(r,'memos',j.state.memo,r))n.push('一条备忘');if(couple(r)){if(add(r,'rules',j.state.rule,r))n.push('一条家规');if(add(r,'vios',j.state.violation,r))n.push('一条违规记录')}if(n.length){save();toast(nameOf(r)+' 记下了'+n.join('、'))}};
+const personaPrev=persona;
+persona=(r,q='')=>{let t=personaPrev(r,q);const b=X().board[r],list=(l,n)=>l?.length?`\n${n}：`+l.slice(-12).map(x=>x.text+(x.done?'（已完成）':'')).join('；'):'';
+if(b)t+=list(b.memos,'你们共用的备忘')+(couple(r)?list(b.rules,'你们的家规')+list(b.vios,'对方的违规记录'):'');
+const cm=entries(r).filter(x=>x.comment).slice(0,3);if(cm.length)t+='\n对方给你日记写的评价：'+cm.map(x=>`${x.date}“${x.comment}”`).join('；');
+return t+`\n需要时可以在 state 里加 "memo"（要提醒对方或自己记住的事）${couple(r)?'、"rule"（新定的家规）、"violation"（对方确实违反了家规时记一笔）':''}，一句话；没有就不要加，不要重复记已有的。`};
+
+Object.assign(ACT,{
+dGo:v=>{dv=v;who_='';wxBody();$('#wxb').scrollTop=0},dHome:()=>{dv='';wxBody()},dRole:r=>{who_=r;opened=false;page=0;wxBody()},dBack:()=>{who_='';wxBody()},
+dOpen:()=>{opened=true;wxBody()},dShut:()=>{opened=false;wxBody()},dTurn:n=>{const l=entries(who_),p=Math.max(0,Math.min(l.length-1,page+ +n));if(p==page)return toast('没有了');page=p;wxBody()},
+dCover:()=>{const r=who_;pickPhoto(id=>X().cover[r]=id)},
+dPen:()=>{if(!ready())return toast('请先在 设置 里填写 AI 接口');page=0;ACT.drole(who_);ACT.dWrite()},
+dNote:d=>{const x=(S.roleDiary[who_]||[]).find(e=>e.date==d);if(x)askValue('写下对 TA 这天的评价',[['评价（清空即删除）',x.comment||'','area']],v=>{x.comment=v.trim().slice(0,200);save();wxBody()})},
+bWho:r=>{mw=r;wxBody()},bPic:k=>{const r=mw;pickPhoto(id=>board(r)[k]=id)},
+bAdd:k=>{const r=mw;askValue({rules:'添加家规',memos:'添加备忘'}[k],[['内容','']],v=>{if(add(r,k,v,'')){save();wxBody()}})},
+bDel:v=>{const [k,id]=v.split(':'),r=mw;sheet('删除这一条？',[['确认删除',()=>{board(r)[k]=board(r)[k].filter(x=>x.id!=id);save();wxBody()}],['取消',()=>{}]])},
+bBind:r=>sheet(`和 ${esc(nameOf(r))} 绑定情侣关系？`,[['确认绑定',()=>{S.love.role=r;save();wxBody()}],['取消',()=>{}]]),
+bCheck:async()=>{const r=mw,b=board(r);if(!ready())return toast('请先在 设置 里填写 AI 接口');if(!b.rules.length)return toast('先定一条家规');toast(nameOf(r)+' 正在看…');
+try{const chat=(S.chats[r]||[]).filter(m=>!m.sys&&m.text).slice(-30).map(m=>`${m.me?'对方':'你'}：${m.text.slice(0,100)}`).join('\n');
+const a=await ask(persona(r)+'\n现在不是聊天。对照家规和最近聊天，只输出 JSON：{"violations":["一句话"]}。只记聊天里确实发生过的违反，没有就给空数组。',[{role:'user',content:`今天 ${today()}\n家规：${b.rules.map(x=>x.text).join('；')}\n最近聊天：\n${chat||'（没有）'}`}],AbortSignal.timeout(60000));
+const n=[].concat(JSON.parse(a.slice(a.indexOf('{'),a.lastIndexOf('}')+1)).violations||[]).filter(v=>add(r,'vios',v,r)).length;save();wxBody();toast(n?`记了 ${n} 条`:'这次没有违规')}catch(e){toast(friendly(e))}}
+});
+$('#wxb').addEventListener('change',e=>{const id=e.target.dataset?.done;if(!id||!mw)return;const x=board(mw).memos.find(m=>m.id==id);if(x){x.done=e.target.checked;save();wxBody()}});
+const bodyPrev=wxBody;
+wxBody=function(){bodyPrev();if($('#wx').hidden)return;if(view()[0]!='note')return;const p=$('#wxb [data-a=nMood]')?.parentElement;if(!p)return;const sel=p.querySelector('.on')?.dataset.v;p.className='pills moodpick';p.innerHTML=MOODS.map(([m,e])=>`<button data-a="nMood" data-v="${m}" class="${sel==m?'on':''}"><i>${e}</i>${m}</button>`).join('')};
+const openPrev=openApp;
+openApp=function(id){if(id=='diary'){dv='';opened=false}if(id=='memo')mw='';openPrev(id)};
+const renamePrev=rename,delPrev=deleteContact;
+rename=(o,n)=>{renamePrev(o,n);for(const k of ['cover','board'])if(X()[k][o]){X()[k][n]=X()[k][o];delete X()[k][o]}};
+deleteContact=n=>{delete X().cover[n];delete X().board[n];delPrev(n)};
 }
 
 /* 长按拖动 */
