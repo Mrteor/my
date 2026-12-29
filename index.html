@@ -298,24 +298,49 @@ html.dark #wx:not(.hasbg) :is(img,video,.face:not(.tile)[style*="url("],[style*=
 #wx[data-v=home] .row1{min-height:52px;gap:14px}
 /* 图标风格 */
 .item .ico{transition:background .2s}
-#phone[data-icons=white] .item .ico{background:#fffffff2;box-shadow:0 3px 10px #0001;backdrop-filter:none}
-#phone[data-icons=white] .item .ico svg{fill:none}
-#phone[data-icons=ink] .item .ico{background:#fffffff5;border:1px solid #d9dade;box-shadow:0 4px 12px #0000000d}
-#phone[data-icons=ink] .item .ico svg{stroke:#2f3238;fill:none;stroke-width:1.3}
-#phone[data-icons=night] .item .ico{background:#1c2040cc;border:1px solid #ffffff22}
-#phone[data-icons=night] .item .ico svg{stroke:#e9eaff;fill:none}
-#phone[data-icons=bare] .item .ico{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none}
-#phone[data-icons=bare] .item .ico svg{width:74%;height:74%;fill:none;stroke-width:1.3}
-#phone[data-icons=macaron] .item .ico{border:0;box-shadow:0 4px 10px #0001}
-#phone[data-icons=macaron] .item .ico svg{stroke:#fff;fill:none;stroke-width:1.9}
-#phone[data-icons=macaron] .item:nth-child(6n+1) .ico{background:#f6a6bb}#phone[data-icons=macaron] .item:nth-child(6n+2) .ico{background:#a9c4f5}#phone[data-icons=macaron] .item:nth-child(6n+3) .ico{background:#a8dcc4}#phone[data-icons=macaron] .item:nth-child(6n+4) .ico{background:#f8c99a}#phone[data-icons=macaron] .item:nth-child(6n+5) .ico{background:#c6b4ee}#phone[data-icons=macaron] .item:nth-child(6n) .ico{background:#f4d67c}
+:is(#phone[data-icons=white] #pages,#phone[data-icons=white] #dock,.ips[data-icons=white]) .item .ico{background:#fffffff2;box-shadow:0 3px 10px #0001;backdrop-filter:none;border:0}
+:is(#phone[data-icons=white] #pages,#phone[data-icons=white] #dock,.ips[data-icons=white]) .item .ico svg{fill:none}
+:is(#phone[data-icons=ink] #pages,#phone[data-icons=ink] #dock,.ips[data-icons=ink]) .item .ico{background:radial-gradient(circle at 35% 30%,#55585f,#1f2126);border-radius:50% 46% 52% 48%;border:0;box-shadow:0 0 0 3px #ffffffcc,0 4px 10px #0003}
+:is(#phone[data-icons=ink] #pages,#phone[data-icons=ink] #dock,.ips[data-icons=ink]) .item .ico svg{stroke:#f4f4f1;fill:none;stroke-width:1.4;width:52%;height:52%}
+:is(#phone[data-icons=sakura] #pages,#phone[data-icons=sakura] #dock,.ips[data-icons=sakura]) .item .ico{background:linear-gradient(145deg,#ffd9e6,#f49bb8);border-radius:50% 50% 50% 12px;border:0;box-shadow:0 5px 10px #e58aa655}
+:is(#phone[data-icons=sakura] #pages,#phone[data-icons=sakura] #dock,.ips[data-icons=sakura]) .item .ico svg{stroke:#fff;fill:#ffffff66;stroke-width:1.8}
+:is(#phone[data-icons=gold] #pages,#phone[data-icons=gold] #dock,.ips[data-icons=gold]) .item .ico{background:linear-gradient(160deg,#2b3263,#10142e);border:1px solid #e9c97866;box-shadow:0 0 12px #e9c97833}
+:is(#phone[data-icons=gold] #pages,#phone[data-icons=gold] #dock,.ips[data-icons=gold]) .item .ico svg{stroke:#f4d88c;fill:none;stroke-width:1.4;filter:drop-shadow(0 0 3px #f4d88c99)}
+:is(#phone[data-icons=cream] #pages,#phone[data-icons=cream] #dock,.ips[data-icons=cream]) .item .ico{background:#fff8ea;border:2px solid #8a6b4a;border-radius:38%;box-shadow:3px 4px 0 #e6c79b}
+:is(#phone[data-icons=cream] #pages,#phone[data-icons=cream] #dock,.ips[data-icons=cream]) .item .ico svg{stroke:#8a6b4a;fill:#f4cf94;stroke-width:1.7}
+:is(#phone[data-icons=mint] #pages,#phone[data-icons=mint] #dock,.ips[data-icons=mint]) .item .ico{background:linear-gradient(135deg,#7fcfb0,#4ea98a);border-radius:50% 12px;border:0;box-shadow:0 4px 10px #35705e33}
+:is(#phone[data-icons=mint] #pages,#phone[data-icons=mint] #dock,.ips[data-icons=mint]) .item .ico svg{stroke:#fff;fill:#ffffff40;stroke-width:1.7}
+:is(#phone[data-icons=mist] #pages,#phone[data-icons=mist] #dock,.ips[data-icons=mist]) .item .ico{background:#ffffff55;border:1.5px solid #71879b;border-radius:50%;box-shadow:inset 0 0 0 4px #ffffff99;backdrop-filter:blur(8px)}
+:is(#phone[data-icons=mist] #pages,#phone[data-icons=mist] #dock,.ips[data-icons=mist]) .item .ico svg{stroke:#4c5866;fill:none;stroke-width:1.1;width:50%;height:50%}
+:is(#phone[data-icons=night] #pages,#phone[data-icons=night] #dock,.ips[data-icons=night]) .item .ico{background:#1c2040cc}
+:is(#phone[data-icons=bare] #pages,#phone[data-icons=bare] #dock,.ips[data-icons=bare]) .item .ico{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none}
+:is(#phone[data-icons=bare] #pages,#phone[data-icons=bare] #dock,.ips[data-icons=bare]) .item .ico svg{width:74%;height:74%;fill:none;stroke-width:1.3}
+:is(#phone[data-icons=macaron] #pages,#phone[data-icons=macaron] #dock,.ips[data-icons=macaron]) .item .ico{border:0;box-shadow:0 4px 10px #0001}
+:is(#phone[data-icons=macaron] #pages,#phone[data-icons=macaron] #dock,.ips[data-icons=macaron]) .item .ico svg{stroke:#fff;fill:none;stroke-width:1.9}
+:is(#phone[data-icons=macaron] #pages,#phone[data-icons=macaron] #dock,.ips[data-icons=macaron]) .item:nth-child(6n+1) .ico{background:#f6a6bb}
+:is(#phone[data-icons=macaron] #pages,#phone[data-icons=macaron] #dock,.ips[data-icons=macaron]) .item:nth-child(6n+2) .ico{background:#a9c4f5}
+:is(#phone[data-icons=macaron] #pages,#phone[data-icons=macaron] #dock,.ips[data-icons=macaron]) .item:nth-child(6n+3) .ico{background:#a8dcc4}
+:is(#phone[data-icons=macaron] #pages,#phone[data-icons=macaron] #dock,.ips[data-icons=macaron]) .item:nth-child(6n+4) .ico{background:#f8c99a}
+:is(#phone[data-icons=macaron] #pages,#phone[data-icons=macaron] #dock,.ips[data-icons=macaron]) .item:nth-child(6n+5) .ico{background:#c6b4ee}
+:is(#phone[data-icons=macaron] #pages,#phone[data-icons=macaron] #dock,.ips[data-icons=macaron]) .item:nth-child(6n) .ico{background:#f4d67c}
+:is(#phone[data-icons=jelly] #pages,#phone[data-icons=jelly] #dock,.ips[data-icons=jelly]) .item .ico{border:0;box-shadow:inset 0 2px 6px #ffffffaa,0 5px 10px #0002;border-radius:34%}
+:is(#phone[data-icons=jelly] #pages,#phone[data-icons=jelly] #dock,.ips[data-icons=jelly]) .item .ico svg{stroke:#fff;fill:none;stroke-width:1.9}
+:is(#phone[data-icons=jelly] #pages,#phone[data-icons=jelly] #dock,.ips[data-icons=jelly]) .item:nth-child(6n+1) .ico{background:linear-gradient(150deg,#ff9a9e,#f6619a)}
+:is(#phone[data-icons=jelly] #pages,#phone[data-icons=jelly] #dock,.ips[data-icons=jelly]) .item:nth-child(6n+2) .ico{background:linear-gradient(150deg,#89c4ff,#5a7df0)}
+:is(#phone[data-icons=jelly] #pages,#phone[data-icons=jelly] #dock,.ips[data-icons=jelly]) .item:nth-child(6n+3) .ico{background:linear-gradient(150deg,#8ee6c0,#2fb38f)}
+:is(#phone[data-icons=jelly] #pages,#phone[data-icons=jelly] #dock,.ips[data-icons=jelly]) .item:nth-child(6n+4) .ico{background:linear-gradient(150deg,#ffd27a,#ff9a4d)}
+:is(#phone[data-icons=jelly] #pages,#phone[data-icons=jelly] #dock,.ips[data-icons=jelly]) .item:nth-child(6n+5) .ico{background:linear-gradient(150deg,#c7a6ff,#8b63e8)}
+:is(#phone[data-icons=jelly] #pages,#phone[data-icons=jelly] #dock,.ips[data-icons=jelly]) .item:nth-child(6n) .ico{background:linear-gradient(150deg,#7fe0ee,#31a9cc)}
 #phone[data-theme=night] .item,#phone[data-theme=night] #st{text-shadow:0 1px 4px #0009}
 /* 主题页 */
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tcard i{display:block;aspect-ratio:9/15;border-radius:12px;background-size:cover;background-position:center;border:2px solid transparent;box-shadow:0 2px 8px #0002}
 .tcard.on i{border-color:var(--accent,#8190d0)}.tcard small{display:block;text-align:center;font-size:12px;margin-top:4px}
-.iprev{display:flex;justify-content:space-around;padding:14px 8px;margin-top:8px;border-radius:14px;background:linear-gradient(135deg,#dbe3f7,#f6e3ec)}
-.iprev .ico{--icon:48px}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ips{padding:8px 4px;border-radius:12px;background:linear-gradient(135deg,#dbe3f7,#f6e3ec);border:2px solid transparent}
+.ips.on{border-color:var(--accent,#8190d0)}.ips[data-icons=gold]{background:linear-gradient(135deg,#27315c,#4a4f7d);color:#fff}
+.ips .row4{display:flex;justify-content:center;gap:8px}.ips .item .ico{--icon:38px}.ips small{display:block;font-size:11px;margin-top:5px;text-align:center}
+#phone #wx .ips[data-icons=gold] small{color:#fff!important}
 /* 应用页面统一风格 */
 #wx .card{border-radius:14px;border:0;box-shadow:0 1px 8px #0000000a}
 #wx .card h3{font-size:14px;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #f0f0f3}
@@ -375,6 +400,45 @@ html:not(.dark) #wx[data-wx=dark]:not(.hasbg) :is(img,video,.face:not(.tile)[sty
 #phone #wx[data-wx=dark][data-v=chat].hasbg .msg .mbody>p,html.dark #phone #wx[data-v=chat].hasbg .msg .mbody>p{color:#e6e6e6!important}
 #wx[data-wx=dark][data-v=chat].hasbg .msg.me .mbody>p,html.dark #wx[data-v=chat].hasbg .msg.me .mbody>p{background:#3b7a55}
 #phone[data-theme=night] #love{--ink:#4d5a8a;color:#4d5a8a}
+
+/* 紧凑一些，接近真实微信 */
+#wxh{min-height:44px}#wxh h1{font-size:16px}
+#wx .row1{min-height:46px;padding:6px 14px;font-size:15px}
+#wx[data-v=home] .row1{min-height:48px}
+#wx[data-v=chat] .msg{margin:10px 0;gap:9px}
+#wx[data-v=chat] .msg .face{width:36px;height:36px;min-width:36px}
+#wx[data-v=chat] .msg .mbody>p{font-size:15px;padding:7px 10px;line-height:1.4}
+#wx[data-v=chat] .msg .mbody>p:not(.loc)::before{top:13px;width:8px;height:8px}
+#wx .fail{top:8px;width:17px;height:17px;line-height:17px;font-size:12px}
+#wx .ibar{padding:6px 8px;gap:7px}
+#wx .ibar .round,#wx .ibar .round svg{width:26px;height:26px}
+#wxf .ibar input{height:34px;font-size:15px;border-radius:5px;padding:0 8px}
+#wxf .ibar .send{height:30px;padding:0 11px;font-size:14px}
+#panel.plus{gap:10px 8px;padding:14px 14px}
+#panel.plus>*{gap:4px}
+#panel.plus .pi{width:48px;height:48px;border-radius:11px}#panel.plus .pi svg{width:23px;height:23px}
+#phone #wx #panel.plus small{font-size:11px}
+/* 聊天设置与卡片模式 */
+#wx:is([data-v=chatinfo],[data-v=edit]) .card{margin:7px 10px;padding:9px 12px;border-radius:10px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .card h3{font-size:13px;margin:0 0 4px;padding-bottom:5px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .fl{font-size:12px;margin:5px 0;gap:3px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .card input:not([type=checkbox]):not([type=file]),#wx:is([data-v=chatinfo],[data-v=edit]) .card select{height:31px;min-height:0;padding:0 8px;font-size:13px;margin:2px 0;border-radius:7px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .card textarea{min-height:54px;height:54px;padding:6px 8px;font-size:13px;margin:2px 0;border-radius:7px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .lrow{padding:7px 0;font-size:14px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .swrow{padding:6px 0;font-size:14px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .swrow input,#wx .swrow i{width:38px;height:22px;border-radius:11px}
+#wx .swrow i::after{width:18px;height:18px}#wx .swrow input:checked+i::after{left:18px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .soft{padding:5px 11px;font-size:13px;margin:3px 4px 3px 0;border-radius:7px}
+#wx:is([data-v=chatinfo],[data-v=edit]) .card .wide{padding:8px;font-size:14px;margin:2px 0}
+#wx .chead{padding:10px 0 2px;gap:3px}#wx .chead .face{width:52px;height:52px}#wx .chead b{font-size:15px}
+#wx .bgprev{height:76px;font-size:12px;margin:4px 0 6px}#wx .bgstrip button{width:34px;height:48px;border-radius:6px}
+#wx .clab{font-size:12px;margin:5px 0 3px}.cpick{display:flex;align-items:center;gap:8px}#wx .cpick .face{width:44px;height:44px;border-radius:8px;font-size:11px}
+#wx[data-v=edit] .chk{display:inline-flex;gap:4px;align-items:center;margin:2px 10px 2px 0;font-size:13px}
+.mark{font-size:12px;margin-left:4px;flex:none}
+#wx[data-letter=serif] .mbody>p{font-family:serif}#wx[data-letter=cursive] .mbody>p{font-family:cursive}#wx[data-letter=monospace] .mbody>p{font-family:monospace}
+#phone[data-theme=night] #love,#phone[data-theme=night] #love :is(span,small,b,div,.t){color:#4d5a8a!important;-webkit-text-fill-color:#4d5a8a!important;text-shadow:none!important}
+#wx[data-v=edit] .chk input{width:16px;height:16px;min-height:0;margin:0;flex:none}
+#phone[data-theme=night] #love [class^=hear]{color:#f28cab!important;-webkit-text-fill-color:#f28cab!important}#phone[data-theme=night] #polaroid,#phone[data-theme=night] #polaroid *{color:#4d5a8a!important;text-shadow:none!important}
 </style>
 <style id="user"></style>
 <meta name="color-scheme" content="only light">
@@ -1622,7 +1686,7 @@ for(const k of ['assets','assetCats','bubbles'])S[k]=structuredClone(DEF[k]);S.l
 /* ---------- 两种创建模式 ---------- */
 BASIC.unshift(['昵称/小名','nick']);
 STORY.push(['外貌特征','look'],['体型','build'],['发色','hair'],['瞳色','eyes'],['情绪表达方式','emotionStyle'],['对事情的态度','attitude'],['朋友与社会关系','friends'],['世界观与自定义设定','worldview']);
-const modeBar=()=>`<div class="seg4">${['简约','专业'].map(m=>`<button data-a="cmode" data-v="${m}" class="${draft.mode==m?'on':''}">${m}模式</button>`).join('')}</div><p class="note2">两种模式是同一份资料，随时切换都不会丢。</p><button class="row1" data-a="pickFace"><span class="grow">从素材库选择头像</span><span class="g">›</span></button>`;
+const modeBar=()=>`<div class="seg4">${['简约','专业','卡片'].map(m=>`<button data-a="cmode" data-v="${m}" class="${draft.mode==m?'on':''}">${m}模式</button>`).join('')}</div><p class="note2">三种模式是同一份资料，随时切换都不会丢。</p><button class="row1" data-a="pickFace"><span class="grow">从素材库选择头像</span><span class="g">›</span></button>`;
 const bodyPrev=wxBody;
 wxBody=function(){if($('#wx').hidden)return;const [v,n]=view(),b=$('#wxb');
 if(v=='edit'){draft.mode||=n?'专业':'简约';if(draft.mode=='简约'){b.innerHTML=modeBar()+facePick()+field('名称','name','text','maxlength="12" placeholder="可不填"')+longField('性格和人设','custom','想怎么写就怎么写')+longField('人物背景','story')+pickField('关系','relation',RELATIONS)+field('自定义关系','relationText')+longField('其他补充','persona');return}
@@ -2041,15 +2105,15 @@ DEF.skin={theme:'',icons:'',wx:'light',accent:''};S.skin=structuredClone(DEF.ski
 const ic=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
 
 /* ---------- 主题与图标 ---------- */
-const THEMES={'':['冬日窗景','#4d5a8a','#8190d0',''],ink:['水墨雪枝','#3f4249','#6d7078','ink'],sakura:['樱花','#9a5a70','#e58aa6','white'],night:['星夜','#e8e9f7','#6f78c4','night'],cream:['奶油','#8a6b4a','#c79c6b','white'],mint:['薄荷','#35705e','#55ab8e','white'],mist:['晨雾','#4c5866','#71879b','ink']};
-const ICONSETS={'':'磨砂玻璃',white:'纯白',ink:'黑白水墨',macaron:'马卡龙',night:'深色',bare:'无底板'};
+const THEMES={'':['冬日窗景','#4d5a8a','#8190d0',''],ink:['水墨雪枝','#3f4249','#6d7078','ink'],sakura:['樱花','#9a5a70','#e58aa6','sakura'],night:['星夜','#e8e9f7','#6f78c4','gold'],cream:['奶油','#8a6b4a','#c79c6b','cream'],mint:['薄荷','#35705e','#55ab8e','mint'],mist:['晨雾','#4c5866','#71879b','mist']};
+const ICONSETS={'':'磨砂玻璃',ink:'水墨圆章',sakura:'樱花瓣',gold:'星夜鎏金',cream:'奶油手作',mint:'薄荷叶',mist:'晨雾线圈',macaron:'马卡龙',jelly:'果冻渐变',white:'纯白',bare:'无底板'};
 function applySkin(){const p=$('#phone');p.dataset.icons=S.skin.icons||'';p.dataset.theme=S.skin.theme||'';
 const t=THEMES[S.skin.theme]||THEMES[''];document.documentElement.style.setProperty('--accent',t[2])}
 const renderPrev=render;render=function(){renderPrev();if(!drag)applySkin()};
 const preview=(k,url)=>`<button data-a="setTheme" data-v="${k}" class="tcard ${S.skin.theme==k?'on':''}"><i style="${url?bg(url):'background:linear-gradient(#b9c6ee,#f3dbe9)'}"></i><small>${THEMES[k][0]}</small></button>`;
 TITLES.themes='主题与图标';
 PAGES.themes=()=>card('整套主题（我画的）',`<div class="tgrid">${Object.keys(THEMES).map(k=>preview(k,wallURL(k))).join('')}</div><p class="note2">换主题会同时换壁纸、字色和图标风格。想用自己的图片，回“美化”里上传壁纸。</p>`)+
-card('图标风格',`<div class="pills">${Object.entries(ICONSETS).map(([k,l])=>chip('setIcons',l,S.skin.icons==k,k)).join('')}</div><div class="iprev">${['chat','weather','calendar','music'].map(id=>`<span class="item"><span class="ico">${S.icons[id]?`<img src="${esc(AS(S.icons[id]))}" alt="">`:`<svg viewBox="0 0 24 24">${P[ICON[id]||id]||P.note}</svg>`}</span></span>`).join('')}</div>`)+
+card('图标风格',`<div class="igrid">${Object.entries(ICONSETS).map(([k,l])=>`<button data-a="setIcons" data-v="${k}" class="ips ${S.skin.icons==k?'on':''}" data-icons="${k}"><span class="row4">${['chat','weather','music'].map(id=>`<span class="item"><span class="ico"><svg viewBox="0 0 24 24">${P[ICON[id]||id]||P.note}</svg></span></span>`).join('')}</span><small>${l}</small></button>`).join('')}</div>`)+
 card('微信主题',`<div class="pills">${[['light','经典浅色'],['dark','经典深色'],['sakura','樱花粉'],['mint','薄荷绿'],['ink','水墨灰']].map(([k,l])=>chip('setWx',l,S.skin.wx==k,k)).join('')}</div>`)+
 card('微信聊天背景（全部聊天）',`<div class="tgrid">${Object.entries(WALLS).map(([k,[l]])=>`<button class="tcard ${S.opts.bg==wallURL(k)?'on':''}" data-a="setWxBg" data-v="${k}"><i style="${bg(wallURL(k))}"></i><small>${l}</small></button>`).join('')}</div>${btn('setWxBg','不用背景','')}<p class="note2">单独设过背景的聊天不受影响。</p>`);
 const beautyPrev=beauty;
@@ -2108,7 +2172,7 @@ const sw=(l,k,on,note='')=>`<label class="swrow"><span>${l}${note?`<small>${note
 const link=(a,l,v='',extra='')=>`<button class="lrow" data-a="${a}" data-v="${esc(v)}"><span>${l}</span><em>${esc(extra)} ›</em></button>`;
 function chatSettings(r){const c=who(r),calls=(S.chats[r]||[]).filter(m=>m.call),curBg=c.bg||S.opts.bg;
 return `<div class="chead">${face(r,'big2')}<b>${esc(nameOf(r))}</b><small>${c.iBlock?'已被你拉黑':c.blockMe?'TA 拉黑了你':esc(c.sign||'')}</small></div>`+
-card('角色信息',inp('备注名','remark',c.remark,r)+inp('TA 怎么称呼我','callMe',c.callMe,S.me.name)+`<label class="fl">人设描述<textarea data-c="persona" placeholder="性格、经历、说话方式…">${esc(S.persona[r]||'')}</textarea></label><div class="soft filebtn">更换 TA 的头像<input type="file" accept="image/*" id="roleface" aria-label="头像"></div>`+link('edit','完整人物设定'))+
+card('角色信息',inp('备注名','remark',c.remark,r)+inp('TA 怎么称呼我','callMe',c.callMe,S.me.name)+`<label class="fl">人设描述<textarea data-c="persona" placeholder="性格、经历、说话方式…">${esc(S.persona[r]||'')}</textarea></label><div class="soft filebtn">更换 TA 的头像<input type="file" accept="image/*" id="roleface" aria-label="头像"></div>`+link('edit','人物设定','','简约 / 专业 / 卡片'))+
 card('查找与记忆',link('search','查找聊天记录',r)+link('memory','记忆',r,'重要与日常记忆')+link('toWorld','世界书'))+
 card('通话记录',calls.slice(-5).reverse().map(m=>link('callLog',`${m.call.kind=='video'?'视频':'语音'}通话 · ${when(m.t)}`,m.t)).join('')||'<p class="note2">还没有通话记录</p>')+
 card('聊天背景',`<div class="bgprev" style="${bg(curBg)}">${curBg?'':'默认'}</div><div class="bgstrip">${Object.entries(WALLS).map(([k,[l]])=>`<button data-a="roleBg" data-v="${k}" aria-label="${l}" style="${bg(wallURL(k))}"></button>`).join('')}</div><div class="soft filebtn">从手机上传<input type="file" accept="image/*" id="chatbg" aria-label="聊天背景"></div>`+btn('nobg','恢复默认'))+
@@ -2125,6 +2189,31 @@ setInterval(()=>{if(document.hidden||!ready())return;const hm=new Date().toTimeS
 const r=S.roles.find(n=>{const c=S.contacts[n],m=S.chats[n]?.filter(x=>!x.sys).at(-1);if(!c?.auto||!m||busy[n])return false;const a=c.quietA??'23:00',b=c.quietB??'08:00';
 if(a!=b&&(a<b?hm>=a&&hm<b:hm>=a||hm<b))return false;return Date.now()-Math.max(m.t,c.askedAt||0)>(c.every||30)*6e4});
 if(r){who(r).askedAt=Date.now();generate(r,{proactive:true})}},60000);
+
+/* ---------- 第三种人物设定：卡片模式 ---------- */
+const MARKS=['','❤️','⭐','🌙','🍀','🌸','🐱'],LFONTS={'':'默认',serif:'衬线',cursive:'手写风',monospace:'等宽'};
+const ck=(l,k,ph='',type='text')=>`<label class="fl">${l}<input type="${type}" data-k="${k}" value="${esc(draft[k]??'')}" placeholder="${esc(ph)}"></label>`;
+const csel=(l,k,o)=>`<label class="fl">${l}<select data-k="${k}">${o.map(([v,t])=>`<option value="${esc(v)}"${(draft[k]||'')==v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const cchk=(l,k,on,note='')=>`<label class="swrow"><span>${l}${note?`<small>${note}</small>`:''}</span><input type="checkbox" data-chk="${k}" ${on?'checked':''}><i></i></label>`;
+function cardEdit(){const d=draft,old=view()[1],books=S.world.filter(e=>e.title);
+return card('聊天标识',csel('在聊天列表的名字旁显示','mark',MARKS.map(m=>[m,m||'不显示'])))+
+card('角色信息',ck('备注名','remark','显示在聊天里的名字')+ck('本名','name','可不填')+ck('我的昵称（TA 怎么称呼我）','callMe',S.me.name)+`<label class="fl">角色人设描述<textarea data-k="persona" placeholder="性格、经历、说话方式…">${esc(d.persona||'')}</textarea></label><p class="clab">TA 的头像</p><div class="cpick"><i class="face" style="${bg(d.avatar)}">${d.avatar?'':'预览'}</i><div class="soft filebtn">选择图片<input type="file" accept="image/*" id="ava" aria-label="选择头像"></div>${btn('pickFace','素材库')}</div>`+csel('信件字体（TA 消息的字体）','letterFont',Object.entries(LFONTS)))+
+card('世界书',books.length?`<p class="clab">关联给 TA（可多选）</p>${books.map(e=>`<label class="chk"><input type="checkbox" data-book="${esc(e.title)}" ${d.books?.includes(e.title)?'checked':''}>${esc(e.title)}</label>`).join('')}`:'<p class="note2">还没有世界书条目，可以先到“世界书”里添加。</p>')+
+(old?card('记录与记忆',link('search','查找聊天记录',old)+link('memory','记忆',old,'重要与日常记忆')+((S.chats[old]||[]).filter(m=>m.call).slice(-3).reverse().map(m=>link('callLog',`通话记录 · ${when(m.t)}`,m.t)).join(''))):'')+
+card('聊天背景',`<div class="bgprev" style="${bg(d.bg)}">${d.bg?'':'预览'}</div><div class="bgstrip">${Object.entries(WALLS).map(([k,[l]])=>`<button data-a="draftBg" data-v="${k}" aria-label="${l}" style="${bg(wallURL(k))}"></button>`).join('')}</div><div class="soft filebtn">从手机上传<input type="file" accept="image/*" id="draftbg" aria-label="聊天背景"></div>${btn('draftBg','恢复默认','')}`)+
+card('后台活动',cchk('定时主动联系','auto',!!d.auto,'小手机打开时生效')+ck('多久没聊就可能找你（分钟）','every','30','number')+ck('安静时段开始','quietA','','time')+ck('安静时段结束','quietB','','time')+cchk('TA 可以自己换头像和背景','selfLook',d.selfLook!==false))+
+card('上下文设置',ck('回复时参考最近几条消息','ctx',String(S.ai.ctx||30),'number'))}
+const cardPrev=wxBody;
+wxBody=function(){const [v]=view();if(!$('#wx').hidden&&v=='edit'){const b=$('#wxb');cardPrev();if(draft.mode=='卡片'){const bar=[...b.children].slice(0,2);draft.quietA??='23:00';draft.quietB??='08:00';b.innerHTML='';b.append(...bar);b.insertAdjacentHTML('beforeend',cardEdit())}return}cardPrev()};
+$('#wx').addEventListener('change',async e=>{const t=e.target;if(view()[0]!='edit')return;
+if(t.dataset.chk)draft[t.dataset.chk]=t.checked;
+if(t.dataset.book)draft.books=flip(draft.books||[],t.dataset.book);
+if(t.id=='draftbg'&&t.files[0]){const f=t.files[0];try{draft.bg=await shrink(f,1080);wxBody()}catch{toast('这张图片无法读取')}}});
+const persona3=persona;
+persona=(r,q='')=>{let t=persona3(r,q);const c=who(r),l=S.world.filter(e=>c.books?.includes(e.title));if(l.length)t+='\n和你有关的世界设定：\n'+l.map(e=>`${e.title}：${e.content}`).join('\n');return t};
+const markDraw=wxDraw;
+wxDraw=function(){markDraw();const [v,n]=view();$('#wx').dataset.letter=v=='chat'?who(n).letterFont||'':'';
+if(v=='home'&&tab==0)for(const el of $$('#wxb [data-a=chat]')){const m=S.contacts[el.dataset.v]?.mark;if(m)el.insertAdjacentHTML('beforeend',`<span class="mark">${m}</span>`)}};
 
 /* ---------- 角色自己换头像、背景（不需要提醒） ---------- */
 const owned=(r,cat,use)=>S.assets.filter(a=>a.cat==cat&&a.scope!='self'&&(!a.uses.length||a.uses.includes(use))&&(a.scope=='all'||a.roles.includes(r))).map(a=>'asset:'+a.id);
@@ -2158,6 +2247,7 @@ if(!S.roles.length)return tabs+card('','<p>先在微信里添加一个人物。<
 return tabs+`<div class="pills dpick">${S.roles.map(r=>chip('drole',esc(nameOf(r)),r==drole,r)).join('')}</div>`+(dbusy?card('','<p>TA 正在写…</p>'):!ready()?card('','<p>填好 AI 接口后，TA 才能写日记。</p>'):l[0]?.date==today()?'':card('',btn('dWrite','翻开今天这一页','','grad')))+l.slice(0,60).map(x=>card(`${x.date} · ${esc(nameOf(drole))}`,`<p class="pre">${esc(x.text)}</p>`)).join('')};
 
 Object.assign(ACT,{
+draftBg:v=>{draft.bg=v?wallURL(v):'';wxBody()},
 setTheme:v=>{const t=THEMES[v];S.skin.theme=v;S.skin.icons=t[3];S.look.wall=wallURL(v);S.look.ink=t[1];save();wxBody();toast('已换成 '+t[0])},
 setIcons:v=>{S.skin.icons=v;save();wxBody()},setWx:v=>{S.skin.wx=v;save();wxDraw()},
 setWxBg:v=>{S.opts.bg=wallURL(v);save();wxBody();toast('聊天背景已更换')},
