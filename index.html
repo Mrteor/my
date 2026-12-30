@@ -513,6 +513,96 @@ html:not(.dark) #wx[data-wx=dark]:not(.hasbg) :is(img,video,.face:not(.tile)[sty
 #wxb .bhead button{flex:none;width:26px;height:26px;border-radius:50%;background:#ff7d9f;color:#fff}
 .rule{display:flex;gap:4px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e7e0e3;font-size:13px}.rule>span{flex:1;min-width:0;word-break:break-word}.rule small{display:block;opacity:.45;font-size:10.5px}.rule .done{text-decoration:line-through;opacity:.5}#wxb .rule input{width:auto;margin:0}#wxb .rule button{opacity:.4;padding:0 3px}
 .guard{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 12px;padding:14px;border-radius:20px;border:2px solid #ffd0dd;background:#fff1f5;color:#8a4a5c}
+#wxb .photo{overflow:hidden;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;position:relative}.photo span{font-size:40px}.photo img,.photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#wxb .rtext{display:inline;text-align:left;font-size:13px;padding:0}#wxb .sorry{opacity:1;color:#d9607f;font-size:10.5px;padding:0;width:auto;height:auto;background:none}
+#wxb button.guard{width:calc(100% - 24px)}.guard .q{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ff7d9f;color:#fff;font-size:24px}.notes-title{margin:18px 16px 4px}
+#wxb .stylebtn{position:absolute;top:8px;right:10px;z-index:2;font-size:18px;padding:2px 4px;background:none}
+.sdesc{display:block;font-size:11px;opacity:.55;font-weight:400}
+
+/* ===== 手账拼贴 ===== */
+#phone[data-style=journal] #wx.pg :is(#wxh,#wxb){background:#e9dcc3 repeating-linear-gradient(0deg,#0000 0 23px,#a8895a22 23px 24px)!important}
+#phone[data-style=journal] #wx.pg{font-family:serif}
+#phone[data-style=journal] #wx.pg :is(.card,.who,.duo .photo){background:#fffdf6;border:0;border-radius:2px;box-shadow:0 2px 2px #5a40201f,0 9px 16px #5a402024;position:relative}
+#phone[data-style=journal] #wx.pg .card{margin-top:22px}#phone[data-style=journal] #wx.pg .duo .card{margin-top:8px}
+#phone[data-style=journal] #wx.pg .card::after{content:'';position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;transform:rotate(-3deg);background:repeating-linear-gradient(45deg,#f2b8a2cc 0 7px,#f7d9cbcc 7px 14px)}
+#phone[data-style=journal] #wx.pg .card:nth-of-type(even){transform:rotate(.7deg)}#phone[data-style=journal] #wx.pg .card:nth-of-type(even)::after{background:#a9cbb7cc;transform:rotate(4deg)}
+#phone[data-style=journal] #wx .hero{background:#fffdf6;border-radius:2px;transform:rotate(-1deg);box-shadow:0 8px 16px #5a402030;border:8px solid #fff}#phone[data-style=journal] #wx .hero::after{display:none}
+#phone[data-style=journal] #wx .hero *{color:#5b4330!important;-webkit-text-fill-color:#5b4330!important}
+#phone[data-style=journal] #wx.pg :is(.grad,.card .grad){background:#8a6a48;border-radius:3px;box-shadow:3px 3px 0 #d8c29c}
+#phone[data-style=journal] .ico{background:#fffdf6!important;border-radius:4px!important;border:4px solid #fff;box-shadow:0 4px 8px #5a40203a!important;transform:rotate(-3deg)}
+#phone[data-style=journal] .item:nth-child(even) .ico{transform:rotate(3deg)}
+#phone[data-style=journal] :is(.widget,#dock){background:#fffaecee!important;border-radius:4px!important;box-shadow:0 6px 14px #5a40202e!important;font-family:serif}
+
+/* ===== 像素游戏 ===== */
+#phone[data-style=pixel] #wx.pg,#phone[data-style=pixel] :is(.widget,.item span){font-family:monospace}
+#phone[data-style=pixel] #wx.pg :is(#wxh,#wxb){background:#9bd8c8 conic-gradient(#0000000d 25%,#0000 0 50%,#0000000d 0 75%,#0000 0) 0 0/16px 16px!important}
+#phone[data-style=pixel] #wx.pg :is(.card,.hero,.who,.banner,.photo,.guard,.nb,.cover,.sheetp,.opt,input,textarea,select,button.soft,.grad,.pills button,.tiles button,.dial button,.moodpick button){border-radius:0!important;border:3px solid #22223b!important}
+#phone[data-style=pixel] #wx.pg :is(.card,.hero,.who,.banner,.nb,.cover,.sheetp,.duo .photo){box-shadow:5px 5px 0 #22223b!important}
+#phone[data-style=pixel] #wx.pg .card{background:#fff8e7}
+#phone[data-style=pixel] #wx .hero{background:#ff6b6b}#phone[data-style=pixel] #wx .hero::after{display:none}
+#phone[data-style=pixel] #wx.pg :is(.grad,.card .grad){background:#4d61ff;box-shadow:4px 4px 0 #22223b}
+#phone[data-style=pixel] #wx.pg :is(.prog,.prog i,.ring i,.ring i::before,.card h3::before,.moods span){border-radius:0!important}
+#phone[data-style=pixel] .ico{background:#ffd93d!important;border:3px solid #22223b!important;border-radius:0!important;box-shadow:4px 4px 0 #22223b!important}
+#phone[data-style=pixel] .item.app:nth-child(3n) .ico{background:#6bcbff!important}#phone[data-style=pixel] .item.app:nth-child(3n+1) .ico{background:#ff9f9f!important}
+#phone[data-style=pixel] .ico svg{stroke:#22223b!important;color:#22223b!important}
+#phone[data-style=pixel] :is(.widget,#dock){background:#fff8e7!important;border:3px solid #22223b!important;border-radius:0!important;box-shadow:5px 5px 0 #22223b!important;backdrop-filter:none!important}
+
+/* ===== 水墨国风 ===== */
+#phone[data-style=ink] :is(#wx.pg,.widget,.item span){font-family:"Noto Serif CJK SC",serif}
+#phone[data-style=ink] #wx.pg :is(#wxh,#wxb){background:#f4f1e8 radial-gradient(ellipse at 110% 100%,#3b463f22,#0000 55%)!important}
+#phone[data-style=ink] #wx.pg :is(.card,.who){background:none;box-shadow:none;border:0;border-top:1px solid #2b2b2b33;border-radius:0;margin-left:20px;margin-right:20px;padding-left:2px;padding-right:2px}
+#phone[data-style=ink] #wx.pg .card h3::before{width:13px;height:13px;border-radius:2px;background:#b23a2e}
+#phone[data-style=ink] #wx .hero{background:none;box-shadow:none;border-radius:0;border-bottom:2px solid #222;padding-left:6px}#phone[data-style=ink] #wx .hero::after{background:#b23a2e;width:26px;height:26px;border-radius:3px;top:auto;bottom:12px;right:126px}
+#phone[data-style=ink] #wx .hero *{color:#1f1f1f!important;-webkit-text-fill-color:#1f1f1f!important}#phone[data-style=ink] #wx .hero h2{font-size:30px;letter-spacing:10px}#phone[data-style=ink] #wx .hero svg{filter:grayscale(1)}
+#phone[data-style=ink] #wx.pg :is(.grad,.card .grad){background:#2f302e;border-radius:2px;box-shadow:none;letter-spacing:4px}
+#phone[data-style=ink] #wx.pg :is(.soft,.pills button,.tiles button,input,textarea,select,.photo,.banner,.guard,.sheetp){border-radius:2px}
+#phone[data-style=ink] .ico{background:#f7f4ec!important;border:1.5px solid #333!important;border-radius:50%!important;box-shadow:none!important}
+#phone[data-style=ink] .ico svg{stroke:#222!important;color:#222!important}
+#phone[data-style=ink] :is(.widget,#dock){background:#f7f4ecdd!important;border:1px solid #3336!important;border-radius:2px!important;box-shadow:none!important;color:#222}
+
+/* ===== 黑白杂志 ===== */
+#phone[data-style=mag] #wx.pg :is(#wxh,#wxb){background:#fff!important}
+#phone[data-style=mag] #wx.pg :is(.card,.who){background:none;box-shadow:none;border:0;border-top:3px solid #111;border-radius:0;margin:18px 16px 0;padding:10px 0}
+#phone[data-style=mag] #wx.pg .duo .card{margin:0}
+#phone[data-style=mag] #wx.pg .card h3{font-family:serif;font-size:21px;font-weight:900}#phone[data-style=mag] #wx.pg .card h3::before{display:none}
+#phone[data-style=mag] #wx .hero{background:none;box-shadow:none;border-radius:0;border-bottom:1px solid #111;margin:4px 16px;padding:6px 0 14px}#phone[data-style=mag] #wx .hero :is(svg),#phone[data-style=mag] #wx .hero::after{display:none}
+#phone[data-style=mag] #wx .hero *{color:#111!important;-webkit-text-fill-color:#111!important}#phone[data-style=mag] #wx .hero h2{font:900 46px/1.1 serif;letter-spacing:0}
+#phone[data-style=mag] #wx.pg :is(.grad,.card .grad){background:#111;border-radius:0;box-shadow:none}
+#phone[data-style=mag] #wx.pg :is(.soft,.pills button,.tiles button,.opt,input,textarea,select,.photo,.banner,.guard,.sheetp,.nb,.cover){border-radius:0;box-shadow:none}
+#phone[data-style=mag] #wx.pg .stats b{color:#d7263d!important;-webkit-text-fill-color:#d7263d!important;font:900 34px serif}
+#phone[data-style=mag] .ico{background:#111!important;border-radius:0!important;box-shadow:none!important}#phone[data-style=mag] .ico svg{stroke:#fff!important;color:#fff!important}
+#phone[data-style=mag] :is(.widget,#dock){background:#fffffff2!important;border-radius:0!important;border:0!important;border-top:4px solid #111!important;box-shadow:none!important;color:#111}
+
+/* ===== 毛玻璃 ===== */
+#phone[data-style=glass] #wx.pg #wxb{background:radial-gradient(circle at 10% 10%,#ff9ecb,#0000 45%),radial-gradient(circle at 95% 35%,#7ecbff,#0000 50%),radial-gradient(circle at 25% 90%,#b79cff,#0000 55%),#e8e4ff!important}
+#phone[data-style=glass] #wx.pg #wxh{background:#e8e4ff!important}
+#phone[data-style=glass] #wx.pg :is(.card,.who,.hero,.duo .photo,.guard,.sheetp){background:#ffffff59;backdrop-filter:blur(18px) saturate(1.4);border:1px solid #ffffffcc;border-radius:26px;box-shadow:0 10px 30px #4b3f8a26}
+#phone[data-style=glass] #wx .hero *{color:#3d3570!important;-webkit-text-fill-color:#3d3570!important}
+#phone[data-style=glass] #wx.pg :is(.soft,.pills button,.tiles button,.opt,input,textarea,select){background:#ffffff70;border:1px solid #fff;border-radius:16px}
+#phone[data-style=glass] #wx.pg :is(.grad,.card .grad){background:linear-gradient(100deg,#ff7eb6,#8d7bff);border-radius:30px}
+#phone[data-style=glass] :is(.ico,.widget,#dock){background:#ffffff3d!important;backdrop-filter:blur(16px) saturate(1.6);border:1px solid #ffffffd9!important;box-shadow:inset 0 1px 8px #fff9,0 8px 18px #3b306024!important}
+#phone[data-style=glass] .ico{border-radius:50%!important}
+
+/* ===== 暗夜霓虹 ===== */
+#phone[data-style=neon] #wx.pg :is(#wxh,#wxb){background:#0b0b18!important;color:#e8e6ff}
+#phone[data-style=neon] #wx.pg :is(#wxh *,#wxb p,#wxb h3,#wxb h4,#wxb span,#wxb small,#wxb b,#wxb label,#wxb button){color:#e8e6ff!important;-webkit-text-fill-color:#e8e6ff!important}
+#phone[data-style=neon] #wx.pg :is(.card,.who,.hero,.duo .photo,.guard,.sheetp,.banner){background-color:#15152b;border:1.5px solid var(--ac);border-radius:14px;box-shadow:0 0 12px var(--ac),inset 0 0 14px #0006}
+#phone[data-style=neon] #wx.pg .sheetp{background:#15152b}#phone[data-style=neon] #wx .hero{background:linear-gradient(120deg,#1b1b36,#2a1640)}
+#phone[data-style=neon] #wx.pg :is(.soft,.pills button,.tiles button,.opt,input,textarea,select,.dial button){background:#1f1f3d;border:1px solid #6a63b8;color:#e8e6ff}
+#phone[data-style=neon] #wx.pg .opt.ok{border-color:#38f5a0;background:#0f3327}#phone[data-style=neon] #wx.pg .opt.no{border-color:#ff5c7a;background:#3a1420}
+#phone[data-style=neon] #wx.pg :is(.grad,.card .grad){background:#2a1650;border:1.5px solid #ff4fd8;box-shadow:0 0 12px #ff4fd8}
+#phone[data-style=neon] #wx.pg .ring i::before{background:#15152b}
+#phone[data-style=neon] .ico{background:#12122a!important;border:1.5px solid #6ef3ff!important;box-shadow:0 0 10px #6ef3ff!important}
+#phone[data-style=neon] .item.app:nth-child(even) .ico{border-color:#ff4fd8!important;box-shadow:0 0 10px #ff4fd8!important}
+#phone[data-style=neon] .ico svg{stroke:#fff!important;color:#fff!important}
+#phone[data-style=neon] :is(.widget,#dock){background:#12122ae6!important;border:1px solid #8d7bff!important;box-shadow:0 0 14px #8d7bff88!important}
+#phone[data-style=neon] :is(.widget,.widget *){color:#eceaff!important}
+#phone[data-style=neon] .item span{color:#fff;text-shadow:0 0 4px #000}
+#phone[data-style=neon] .widget .av{background-color:#2b2b55!important;border-color:#8d7bff!important}
+#phone[data-style=neon] .item:not(.widget)>span{background:#12122acc;border-radius:8px;padding:1px 7px;text-shadow:none}
+#phone #wxb .rule button.rtext{opacity:1}
+#phone #wxb .rule button.sorry{opacity:1}
+#phone[data-style=neon] .item:not(.widget)>span{color:#fff!important;-webkit-text-fill-color:#fff!important}
 </style>
 <style id="user"></style>
 <meta name="color-scheme" content="only light">
@@ -2628,7 +2718,8 @@ const today=()=>new Date().toLocaleDateString('sv');
 const X=()=>{const x=S.extra??={};x.cover??={};x.board??={};return x};
 const couple=r=>r&&S.love.role==r;
 const pic=id=>id&&PH[id]?`style="background-image:url(${PH[id]})"`:'';
-const pickPhoto=(done,max=1080)=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{done(await addMedia(await shrink(f,max)));save();wxBody()}catch{toast('这张图片读不了')}};i.click()};
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+const pickPhoto=(done,max=1080,moving=false)=>{const i=document.createElement('input');i.type='file';i.accept=moving?'image/*,video/*':'image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;const raw=moving&&(f.type=='image/gif'||f.type.startsWith('video/'));if(raw&&f.size>8*1048576)return toast('动图和视频要小于 8MB');try{done(await addMedia(raw?await readURL(f):await shrink(f,max)));save();wxBody()}catch{toast('这个文件读不了')}};i.click()};
 
 /* ---------- 日记 ---------- */
 const listBase=PAGES.diary;let dv='',who_='',page=0,opened=false;
@@ -2648,22 +2739,24 @@ const MOODS=[['开心','😊'],['心动','🥰'],['期待','🤩'],['平静','�
 /* ---------- 备忘录 ---------- */
 const memoBase=PAGES.memo;let mw='';
 const board=r=>X().board[r]??={rules:[],vios:[],memos:[],banner:'',photo:''};
-const items=(r,k,empty,del)=>board(r)[k].map((x,i)=>`<div class="rule"><span>${k=='rules'?i+1+'. ':''}${k=='memos'?`<input type="checkbox" data-done="${x.id}" ${x.done?'checked':''} aria-label="完成"> `:''}<span class="${x.done?'done':''}">${esc(x.text)}</span><small>${x.date.slice(5)} · ${x.by?esc(nameOf(x.by)):'我'}</small></span>${del?`<button data-a="bDel" data-v="${k}:${x.id}" aria-label="删除">×</button>`:''}</div>`).join('')||`<p class="dim">${empty}</p>`;
+const items=(r,k,empty,mine)=>board(r)[k].map((x,i)=>`<div class="rule"><span>${k=='memos'?`<input type="checkbox" data-done="${x.id}" ${x.done?'checked':''} aria-label="完成"> `:''}${mine?`<button class="rtext ${x.done?'done':''}" data-a="bEdit" data-v="${k}:${x.id}">${k=='rules'?i+1+'. ':''}${esc(x.text)}</button>`:`<span class="rtext ${x.done?'done':''}">${esc(x.text)}</span>`}<small>${x.date.slice(5)} · ${x.by?esc(nameOf(x.by)):'我'}${k=='vios'?` · <button class="sorry" data-a="bSorry" data-v="${x.id}">${x.done?'已认错 ✓':'认错'}</button>`:''}</small></span>${mine?`<button data-a="bDel" data-v="${k}:${x.id}" aria-label="删除">×</button>`:''}</div>`).join('')||`<p class="dim">${empty}</p>`;
 const head=(t,k,n)=>`<div class="bhead"><h3>${t}${n?` <em>${n}</em>`:''}</h3>${k?`<button data-a="bAdd" data-v="${k}" aria-label="添加">＋</button>`:''}</div>`;
-PAGES.memo=()=>{if(mw&&!S.roles.includes(mw))mw='';
-const tabs=`<div class="pills who-tabs">${[['','我的'],...S.roles.map(r=>[r,(couple(r)?'♥ ':'')+esc(nameOf(r))])].map(([r,n])=>`<button data-a="bWho" data-v="${esc(r)}" class="${mw==r?'on':''}">${n}</button>`).join('')}</div>`;
-if(!mw)return tabs+'<i class="mmine"></i>'+memoBase();
-const r=mw,b=board(r),c=couple(r);
+const photoHTML=id=>{const u=id&&PH[id];return !u?'<span>📷</span><small>点击添加<br>图片 / GIF / 短视频</small>':u.startsWith('data:video')?`<video src="${u}" autoplay muted loop playsinline></video>`:`<img src="${u}" alt="备忘录图片">`};
+PAGES.memo=()=>{if(mw&&!S.roles.includes(mw))mw='';const r=mw,b=board(r),c=couple(r),lock=`<p class="dim">和角色绑定情侣后开启</p>`;
+const tabs=`<div class="pills who-tabs">${[['','我的'],...S.roles.map(n=>[n,(couple(n)?'♥ ':'')+esc(nameOf(n))])].map(([n,l])=>`<button data-a="bWho" data-v="${esc(n)}" class="${mw==n?'on':''}">${l}</button>`).join('')}</div>`;
 return tabs+`<button class="banner" data-a="bPic" data-v="banner" ${pic(b.banner)}>${b.banner?'':'点击更换背景'}</button>`+
-(c?`<div class="duo top"><section class="card">${head('🐱 家规','rules')}${items(r,'rules','还没有家规',true)}</section><button class="photo" data-a="bPic" data-v="photo" ${pic(b.photo)}>${b.photo?'':'📷<small>点击添加图片</small>'}</button></div><div class="duo"><section class="card">${head('😾 违规记录','',b.vios.length)}${items(r,'vios','暂时很乖')}<p class="dim">只有 ${esc(nameOf(r))} 能记</p></section><section class="card">${head('💗 今日备忘','memos',b.memos.filter(x=>!x.done).length)}${items(r,'memos','点 ＋ 添加',true)}</section></div>${btn('bCheck',`请 ${esc(nameOf(r))} 查一下有没有违规`,'','soft wide')}<div class="guard">我的监护人是 → <b>${face(r)}</b> ${esc(nameOf(r))}</div>`
-:`<section class="card">${head('💗 和 TA 的备忘','memos')}${items(r,'memos','点 ＋ 添加',true)}</section>`+card('家规与违规记录',`<p class="dim">和 TA 绑定情侣关系后开启。</p>${btn('bBind','绑定情侣关系',r,'grad')}`))};
+`<div class="duo top"><section class="card">${head('🐱 家规',c?'rules':'')}${c?items(r,'rules','点 ＋ 定第一条家规',true):lock}</section><button class="photo" data-a="bPic" data-v="photo" aria-label="添加图片">${photoHTML(b.photo)}</button></div>`+
+`<div class="duo"><section class="card">${head('😾 违规记录','',c?b.vios.length:0)}${c?items(r,'vios','暂时很乖')+`<p class="dim">只有 ${esc(nameOf(r))} 能记</p>`:lock}</section><section class="card">${head('💗 今日备忘','memos',b.memos.filter(x=>!x.done).length)}${items(r,'memos','点 ＋ 添加',true)}</section></div>`+
+(c?btn('bCheck',`请 ${esc(nameOf(r))} 查一下有没有违规`,'','soft wide')+`<button class="guard" data-a="bGuard">我的监护人是 → ${face(r)} ${esc(nameOf(r))}</button>`:`<button class="guard" data-a="bGuard">我的监护人是 → <b class="q">?</b></button>`)+
+(r?'':'<h4 class="notes-title">全部笔记</h4><i class="mmine"></i>'+memoBase())};
 const add=(r,k,text,by)=>{text=String(text||'').trim().slice(0,120);const l=board(r)[k];if(!text||l.some(x=>x.text==text&&x.date==today()))return false;l.push({id:uid('k'),text,by,date:today()});return true};
 /* 人物聊天时可以记备忘、家规、违规 */
 const jsonHook=window.onAiJson;
 window.onAiJson=(r,j)=>{jsonHook?.(r,j);if(isG(r)||!j.state)return;const n=[];if(add(r,'memos',j.state.memo,r))n.push('一条备忘');if(couple(r)){if(add(r,'rules',j.state.rule,r))n.push('一条家规');if(add(r,'vios',j.state.violation,r))n.push('一条违规记录')}if(n.length){save();toast(nameOf(r)+' 记下了'+n.join('、'))}};
 const personaPrev=persona;
-persona=(r,q='')=>{let t=personaPrev(r,q);const b=X().board[r],list=(l,n)=>l?.length?`\n${n}：`+l.slice(-12).map(x=>x.text+(x.done?'（已完成）':'')).join('；'):'';
+persona=(r,q='')=>{let t=personaPrev(r,q);const b=X().board[r],list=(l,n)=>l?.length?`\n${n}：`+l.slice(-12).map(x=>x.text+(x.done?'（已完成/已认错）':'')).join('；'):'';
 if(b)t+=list(b.memos,'你们共用的备忘')+(couple(r)?list(b.rules,'你们的家规')+list(b.vios,'对方的违规记录'):'');
+const own=X().board[''];if(couple(r)&&own)t+=list(own.memos,'对方自己记的备忘');
 const cm=entries(r).filter(x=>x.comment).slice(0,3);if(cm.length)t+='\n对方给你日记写的评价：'+cm.map(x=>`${x.date}“${x.comment}”`).join('；');
 return t+`\n需要时可以在 state 里加 "memo"（要提醒对方或自己记住的事）${couple(r)?'、"rule"（新定的家规）、"violation"（对方确实违反了家规时记一笔）':''}，一句话；没有就不要加，不要重复记已有的。`};
 
@@ -2673,7 +2766,10 @@ dOpen:()=>{opened=true;wxBody()},dShut:()=>{opened=false;wxBody()},dTurn:n=>{con
 dCover:()=>{const r=who_;pickPhoto(id=>X().cover[r]=id)},
 dPen:()=>{if(!ready())return toast('请先在 设置 里填写 AI 接口');page=0;ACT.drole(who_);ACT.dWrite()},
 dNote:d=>{const x=(S.roleDiary[who_]||[]).find(e=>e.date==d);if(x)askValue('写下对 TA 这天的评价',[['评价（清空即删除）',x.comment||'','area']],v=>{x.comment=v.trim().slice(0,200);save();wxBody()})},
-bWho:r=>{mw=r;wxBody()},bPic:k=>{const r=mw;pickPhoto(id=>board(r)[k]=id)},
+bWho:r=>{mw=r;wxBody()},bPic:k=>{const r=mw;pickPhoto(id=>board(r)[k]=id,1080,k=='photo')},
+bEdit:v=>{const [k,id]=v.split(':'),x=board(mw)[k].find(e=>e.id==id);askValue('修改',[['内容',x.text]],t=>{if(t.trim()){x.text=t.trim().slice(0,120);save();wxBody()}})},
+bSorry:id=>{const x=board(mw).vios.find(e=>e.id==id);x.done=!x.done;save();wxBody()},
+bGuard:()=>{if(!S.roles.length)return toast('先在微信里添加一个人物');sheet('选监护人（同时绑定情侣关系）',S.roles.map(n=>[(couple(n)?'♥ ':'')+esc(nameOf(n)),()=>{S.love.role=n;mw=n;save();wxBody()}]).concat([['取消',()=>{}]]))},
 bAdd:k=>{const r=mw;askValue({rules:'添加家规',memos:'添加备忘'}[k],[['内容','']],v=>{if(add(r,k,v,'')){save();wxBody()}})},
 bDel:v=>{const [k,id]=v.split(':'),r=mw;sheet('删除这一条？',[['确认删除',()=>{board(r)[k]=board(r)[k].filter(x=>x.id!=id);save();wxBody()}],['取消',()=>{}]])},
 bBind:r=>sheet(`和 ${esc(nameOf(r))} 绑定情侣关系？`,[['确认绑定',()=>{S.love.role=r;save();wxBody()}],['取消',()=>{}]]),
@@ -2682,14 +2778,30 @@ try{const chat=(S.chats[r]||[]).filter(m=>!m.sys&&m.text).slice(-30).map(m=>`${m
 const a=await ask(persona(r)+'\n现在不是聊天。对照家规和最近聊天，只输出 JSON：{"violations":["一句话"]}。只记聊天里确实发生过的违反，没有就给空数组。',[{role:'user',content:`今天 ${today()}\n家规：${b.rules.map(x=>x.text).join('；')}\n最近聊天：\n${chat||'（没有）'}`}],AbortSignal.timeout(60000));
 const n=[].concat(JSON.parse(a.slice(a.indexOf('{'),a.lastIndexOf('}')+1)).violations||[]).filter(v=>add(r,'vios',v,r)).length;save();wxBody();toast(n?`记了 ${n} 条`:'这次没有违规')}catch(e){toast(friendly(e))}}
 });
-$('#wxb').addEventListener('change',e=>{const id=e.target.dataset?.done;if(!id||!mw)return;const x=board(mw).memos.find(m=>m.id==id);if(x){x.done=e.target.checked;save();wxBody()}});
+$('#wxb').addEventListener('change',e=>{const id=e.target.dataset?.done;if(!id)return;const x=board(mw).memos.find(m=>m.id==id);if(x){x.done=e.target.checked;save();wxBody()}});
 const bodyPrev=wxBody;
 wxBody=function(){bodyPrev();if($('#wx').hidden)return;if(view()[0]!='note')return;const p=$('#wxb [data-a=nMood]')?.parentElement;if(!p)return;const sel=p.querySelector('.on')?.dataset.v;p.className='pills moodpick';p.innerHTML=MOODS.map(([m,e])=>`<button data-a="nMood" data-v="${m}" class="${sel==m?'on':''}"><i>${e}</i>${m}</button>`).join('')};
 const openPrev=openApp;
-openApp=function(id){if(id=='diary'){dv='';opened=false}if(id=='memo')mw='';openPrev(id)};
+openApp=function(id){if(id=='diary'){dv='';opened=false}if(id=='memo')mw=S.roles.includes(S.love.role)?S.love.role:'';openPrev(id)};
 const renamePrev=rename,delPrev=deleteContact;
 rename=(o,n)=>{renamePrev(o,n);for(const k of ['cover','board'])if(X()[k][o]){X()[k][n]=X()[k][o];delete X()[k][o]}};
 deleteContact=n=>{delete X().cover[n];delete X().board[n];delPrev(n)};
+}
+
+/* ===== 整机风格 ===== */
+{
+const STYLES=[['','软萌卡片','圆角柔和色（原来的样子）'],['journal','手账拼贴','牛皮纸、胶带、拍立得'],['pixel','像素游戏','方块、粗黑边、复古掌机'],['ink','水墨国风','宣纸、宋体、朱红印章'],['mag','黑白杂志','大标题、细黑线、不用卡片'],['glass','毛玻璃','极光底、半透明'],['neon','暗夜霓虹','深色底、发光描边']];
+DEF.skin.style='';
+const apply=()=>{$('#phone').dataset.style=S.skin.style||''};
+const picker=()=>sheet('换一种风格',STYLES.map(([k,n,d])=>[`${(S.skin.style||'')==k?'✓ ':''}${n}<small class="sdesc">${d}</small>`,()=>ACT.setStyle(k)]).concat([['取消',()=>{}]]));
+ACT.stylePick=picker;
+ACT.setStyle=k=>{S.skin.style=k;save();apply();if(!$('#wx').hidden)wxBody();toast('已换成 '+STYLES.find(s=>s[0]==k)[1])};
+const bodyPrev=wxBody;
+wxBody=function(){bodyPrev();if($('#wx').hidden)return;const h=$('#wxb .hero')||$('#wxb .banner')&&$('#wxb .who-tabs');if(h&&h.classList.contains('hero')&&!h.querySelector('.stylebtn'))h.insertAdjacentHTML('beforeend','<button class="stylebtn" data-a="stylePick" aria-label="换风格">🎨</button>')};
+const settingsPrev=settings;
+settings=function(){settingsPrev();$('#xstore')?.insertAdjacentHTML('afterend','<button type="button" class="btn main" id="xstyle">🎨 换整机风格</button>');const b=$('#xstyle');if(b)b.onclick=()=>{close();picker()}};
+const loadPrev=afterLoad;
+afterLoad=async()=>{await loadPrev();apply()};
 }
 
 /* 长按拖动 */
